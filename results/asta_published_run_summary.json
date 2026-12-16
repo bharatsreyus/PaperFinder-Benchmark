@@ -1,0 +1,40 @@
+{
+  "task": "paper_finder_test",
+  "created": "2025-08-07T11:38:57+03:00",
+  "solver": [
+    {
+      "solver": "ai2i_paper_finder",
+      "params": {
+        "base_url": "http://35.247.123.160:8000"
+      }
+    }
+  ],
+  "official_metrics": {
+    "score_paper_finder": {
+      "semantic_f1": 0.3548065757925792,
+      "specific_f1": 0.38852963245259603,
+      "metadata_f1": 0.6415795645340046,
+      "adjusted_f1_micro_avg": 0.397198076762731,
+      "stderr": 0.015809227675204995
+    }
+  },
+  "model_usage": {
+    "openai/gpt-4o-2024-08-06": {
+      "input_tokens": 34939,
+      "output_tokens": 352,
+      "total_tokens": 35291
+    },
+    "gemini/gemini-2.0-flash": {
+      "input_tokens": 3235365,
+      "output_tokens": 641492,
+      "total_tokens": 3876857
+    },
+    "openai/gpt-4o-2024-11-20": {
+      "input_tokens": 644041,
+      "output_tokens": 96189,
+      "total_tokens": 740230,
+      "input_tokens_cache_read": 28288,
+      "reasoning_tokens": 0
+    }
+  }
+}

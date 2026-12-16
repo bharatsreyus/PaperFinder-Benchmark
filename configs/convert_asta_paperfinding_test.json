@@ -1,0 +1,8 @@
+{
+  "system": "asta_paper_finder",
+  "eval_log": "astabench-data/astabenc-data/submissions/1.0.0-dev1/test/aryeh_tiktinsky_ai2_Asta_Paper_Finder_2025-08-07T19-03-14/2025-08-07T11-38-57+03-00_paper-finder-test_RehFdy59yDeVR2qj9XaFu4.eval",
+  "keep_evidence": true,
+  "out_results": "data/converted/asta_paperfinding_test.jsonl",
+  "out_official_scores": "data/converted/asta_paperfinding_test_official_scores.csv",
+  "out_header_summary": "results/asta_published_run_summary.json"
+}

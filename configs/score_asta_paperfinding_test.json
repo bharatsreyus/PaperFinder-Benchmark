@@ -1,0 +1,11 @@
+{
+  "run_id": "exp_001_asta_paperfinding_test_exact",
+  "benchmark": "paperfinding",
+  "system": "asta_paper_finder",
+  "results": "data/converted/asta_paperfinding_test.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "official_scores": "data/converted/asta_paperfinding_test_official_scores.csv",
+  "tolerance": 1e-9,
+  "notes": "Ai2's published Asta Paper Finder run (2025-08-07), exact-answer queries only; scorer validated against the logged official scores"
+}

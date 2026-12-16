@@ -1,0 +1,16 @@
+{
+  "seed": 20261216,
+  "depth": 20,
+  "out_dir": "data/manual",
+  "litsearch": {
+    "dataset": "litsearch-data/litsearch_queries.jsonl",
+    "n": 50,
+    "systems": ["google_scholar", "asta_live"]
+  },
+  "paperfinding": {
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "quotas": {"specific": 15, "metadata": 15, "semantic": 20},
+    "systems": ["google_scholar"]
+  }
+}

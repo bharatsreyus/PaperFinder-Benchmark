@@ -1,0 +1,9 @@
+# Benchmark data: gated (asta-bench) or large. Never commit.
+astabench-data/
+litsearch-data/
+data/converted/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
