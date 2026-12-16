@@ -1,0 +1,27 @@
+{
+  "benchmark": "litsearch",
+  "system": "asta_live_standard",
+  "overall": {
+    "n": 50,
+    "mean": 0.74,
+    "stderr": 0.06266203485560373,
+    "n_zero": 13,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "broad": {
+      "n": 13,
+      "mean": 0.6923076923076923,
+      "stderr": 0.13323467750529827,
+      "n_zero": 4,
+      "n_unanswered": 0
+    },
+    "specific": {
+      "n": 37,
+      "mean": 0.7567567567567568,
+      "stderr": 0.07150679219093488,
+      "n_zero": 9,
+      "n_unanswered": 0
+    }
+  }
+}

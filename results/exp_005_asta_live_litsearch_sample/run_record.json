@@ -1,0 +1,24 @@
+{
+  "run_id": "exp_005_asta_live_litsearch_sample",
+  "created_utc": "2026-12-16T23:10:26+00:00",
+  "git": {
+    "commit": "483f2962354b9ea7c80fe66481ec5e0fe4e2244c",
+    "dirty": false
+  },
+  "config_path": "configs/score_asta_litsearch_sample.json",
+  "config": {
+    "run_id": "exp_005_asta_live_litsearch_sample",
+    "benchmark": "litsearch",
+    "system": "asta_live_standard",
+    "results": "data/converted/asta_live_litsearch_sample.jsonl",
+    "dataset": "litsearch-data/litsearch_queries.jsonl",
+    "only_answered": true,
+    "notes": "Live Asta website (Standard search) on the seeded 50-query LitSearch sample; top 20 kept; score = recall@5 (specific) / recall@20 (broad)"
+  },
+  "data_sha256": {
+    "data/converted/asta_live_litsearch_sample.jsonl": "1fdeeab92294710174ee730f5568902d8f3d1456deff3b875c081c8911f05759",
+    "litsearch-data/litsearch_queries.jsonl": "3061b1e849612ef81559b179cef911341861ca5c4046e6dc37f1c4fe25c9141b"
+  },
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+}
