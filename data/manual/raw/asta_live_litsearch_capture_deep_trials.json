@@ -1,0 +1,764 @@
+{
+ "litsearch_027": {
+  "q": "Could you direct me towards a study that explores the potential to predict a reader's native language based on their eye movement patterns while reading English texts?",
+  "mode": "Deep",
+  "url": "https://asta.allen.ai/chat/bf6acda3-8acc-41ec-b24a-b9985b3023f1",
+  "t": "2026-12-16T22:00:13.228Z",
+  "secs": 64,
+  "total": "59",
+  "conf": null,
+  "credits": "250 Asta credits",
+  "queryEcho": true,
+  "n": 50,
+  "rows": [
+   {
+    "rank": 1,
+    "corpus_id": "249067940",
+    "title": "Inferring Native and Non-Native Human Reading Comprehension and Subjective Text Difficulty from Scanpaths in Reading"
+   },
+   {
+    "rank": 2,
+    "corpus_id": "259370526",
+    "title": "Native Language Prediction from Gaze: a Reproducibility Study"
+   },
+   {
+    "rank": 3,
+    "corpus_id": "272918106",
+    "title": "Predicting First-Language and Second-Language Proficiency Using Eye Fixation Data and Demographic Information: Assumptions, Data Representations, and Methods"
+   },
+   {
+    "rank": 4,
+    "corpus_id": "14515265",
+    "title": "Predicting Native Language from Gaze"
+   },
+   {
+    "rank": 5,
+    "corpus_id": "289841585",
+    "title": "Native Language Identification from Gaze: Logistic Regression vs. BERT on MECO-L2"
+   },
+   {
+    "rank": 6,
+    "corpus_id": "268063564",
+    "title": "Trends, Applications, and Challenges in Human Attention Modelling"
+   },
+   {
+    "rank": 7,
+    "corpus_id": "218811245",
+    "title": "Eye-Tracking Based L2 Detection: Universal and Specific Eye Movement Patterns in L1 and L2 Reading"
+   },
+   {
+    "rank": 8,
+    "corpus_id": "247342238",
+    "title": "Text reading in English as a second language: Evidence from the Multilingual Eye-Movements Corpus"
+   },
+   {
+    "rank": 9,
+    "corpus_id": "250284137",
+    "title": "CELER: A 365-Participant Corpus of Eye Movements in L1 and L2 English Reading"
+   },
+   {
+    "rank": 10,
+    "corpus_id": "258914329",
+    "title": "Eye Movement Traces of Linguistic Knowledge in Native and Non-Native Reading"
+   },
+   {
+    "rank": 11,
+    "corpus_id": "291541747",
+    "title": "Language Proficiency Assessment from Eye Movements in Naturalistic Passage Reading"
+   },
+   {
+    "rank": 12,
+    "corpus_id": "252816092",
+    "title": "Every word counts: A multilingual analysis of individual human alignment with model attention"
+   },
+   {
+    "rank": 13,
+    "corpus_id": "5024893",
+    "title": "Assessing Language Proficiency from Eye Movements in Reading"
+   },
+   {
+    "rank": 14,
+    "corpus_id": "288820534",
+    "title": "Unsupervised Profiling of L2 Reading from Eye Tracking Data in the MECO-L2 Dataset."
+   },
+   {
+    "rank": 15,
+    "corpus_id": "293894188",
+    "title": "Bilingual Language Models Capture Cross-Linguistic Influence in Second-Language Reading"
+   },
+   {
+    "rank": 16,
+    "corpus_id": "278822647",
+    "title": "Estimating the level of ability of English learners using eye movement features during text reading"
+   },
+   {
+    "rank": 17,
+    "corpus_id": "196096238",
+    "title": "영어 학습자의 읽기 행동 분석을 위한 눈동자 운동 추적 장치 활용 방법 모색"
+   },
+   {
+    "rank": 18,
+    "corpus_id": "246488575",
+    "title": "Expanding horizons of cross-linguistic research on reading: The Multilingual Eye-movement Corpus (MECO)"
+   },
+   {
+    "rank": 19,
+    "corpus_id": "28343890",
+    "title": "Eye Movement Patterns in Natural Reading: A Comparison of Monolingual and Bilingual Reading of a Novel"
+   },
+   {
+    "rank": 20,
+    "corpus_id": "253762030",
+    "title": "Patterns of Text Readability in Human and Predicted Eye Movements"
+   },
+   {
+    "rank": 21,
+    "corpus_id": "288586108",
+    "title": "EyeBench: Predictive Modeling from Eye Movements in Reading"
+   },
+   {
+    "rank": 22,
+    "corpus_id": "270323106",
+    "title": "Eye-Tracking Researches in Reading and Second Language Acquisition: from Monolinguals to Bilinguals"
+   },
+   {
+    "rank": 23,
+    "corpus_id": "248780077",
+    "title": "Eye Gaze and Self-attention: How Humans and Transformers Attend Words in Sentences"
+   },
+   {
+    "rank": 24,
+    "corpus_id": "288861172",
+    "title": "Eyettention II: A dual-sequence architecture for modeling fixation location, within-word landing position, and fixation duration in reading"
+   },
+   {
+    "rank": 25,
+    "corpus_id": "203046342",
+    "title": "Is Information Density a Reliable Universal Predictor of Eye Movement Patterns in Silent Reading?"
+   },
+   {
+    "rank": 26,
+    "corpus_id": "269804423",
+    "title": "Reading Does Not Equal Reading: Comparing, Simulating and Exploiting Reading Behavior across Populations"
+   },
+   {
+    "rank": 27,
+    "corpus_id": "239445761",
+    "title": "Using Eye-Tracking Measures to Predict Reading Comprehension"
+   },
+   {
+    "rank": 28,
+    "corpus_id": "233210761",
+    "title": "Multilingual Language Models Predict Human Reading Behavior"
+   },
+   {
+    "rank": 29,
+    "corpus_id": "258291662",
+    "title": "Eyettention: An Attention-based Dual-Sequence Model for Predicting Human Scanpaths during Reading"
+   },
+   {
+    "rank": 30,
+    "corpus_id": "218831240",
+    "title": "Towards Predicting Reading Comprehension From Gaze Behavior"
+   },
+   {
+    "rank": 31,
+    "corpus_id": "283463864",
+    "title": "OneStop: A 360-Participant English Eye Tracking Dataset with Different Reading Regimes"
+   },
+   {
+    "rank": 32,
+    "corpus_id": "235097245",
+    "title": "CMCL 2021 Shared Task on Eye-Tracking Prediction"
+   },
+   {
+    "rank": 33,
+    "corpus_id": "264439625",
+    "title": "ScanDL: A Diffusion Model for Generating Synthetic Scanpaths on Texts"
+   },
+   {
+    "rank": 34,
+    "corpus_id": "273098477",
+    "title": "On the Proper Treatment of Tokenization in Psycholinguistics"
+   },
+   {
+    "rank": 35,
+    "corpus_id": "276975313",
+    "title": "New data on text reading in English as a second language"
+   },
+   {
+    "rank": 36,
+    "corpus_id": "273654464",
+    "title": "Decoding Reading Goals from Eye Movements"
+   },
+   {
+    "rank": 37,
+    "corpus_id": "257901212",
+    "title": "WebQAmGaze: A Multilingual Webcam Eye-Tracking-While-Reading Dataset"
+   },
+   {
+    "rank": 38,
+    "corpus_id": "67856532",
+    "title": "Entity Recognition at First Sight: Improving NER with Eye Movement Information"
+   },
+   {
+    "rank": 39,
+    "corpus_id": "279995710",
+    "title": "Wave 2 of the Multilingual Eye-Movement Corpus (MECO): New text reading data across languages"
+   },
+   {
+    "rank": 40,
+    "corpus_id": "257206134",
+    "title": "Cross-Lingual Transfer of Cognitive Processing Complexity"
+   },
+   {
+    "rank": 41,
+    "corpus_id": "285973553",
+    "title": "Eye-tracking-while-reading: A living survey of datasets with open library support"
+   },
+   {
+    "rank": 42,
+    "corpus_id": "248780271",
+    "title": "CMCL 2022 Shared Task on Multilingual and Crosslingual Prediction of Human Reading Behavior"
+   },
+   {
+    "rank": 43,
+    "corpus_id": "249648597",
+    "title": "Prediction as a basis for skilled reading: insights from modern language models"
+   },
+   {
+    "rank": 44,
+    "corpus_id": "247451263",
+    "title": "Measuring the Impact of (Psycho-)Linguistic and Readability Features and Their Spill Over Effects on the Prediction of Eye Movement Patterns"
+   },
+   {
+    "rank": 45,
+    "corpus_id": "271768937",
+    "title": "EMTeC: A corpus of eye movements on machine-generated texts"
+   },
+   {
+    "rank": 46,
+    "corpus_id": "278787525",
+    "title": "ScanDL 2.0: A Generative Model of Eye Movements in Reading Synthesizing Scanpaths and Fixation Durations"
+   },
+   {
+    "rank": 47,
+    "corpus_id": "278822988",
+    "title": "MultiplEYE: Creating a multilingual eye-tracking-while-reading corpus"
+   },
+   {
+    "rank": 48,
+    "corpus_id": "278357710",
+    "title": "College students’ mindsets and second-language academic text reading: an eye-movement study"
+   },
+   {
+    "rank": 49,
+    "corpus_id": "293891292",
+    "title": "Semantic Update as a Predictor of Reading Time: Moving Beyond Word-Level Surprisal"
+   },
+   {
+    "rank": 50,
+    "corpus_id": "278338871",
+    "title": "Decoding Open-Ended Information Seeking Goals from Eye Movements in Reading"
+   }
+  ]
+ },
+ "litsearch_021": {
+  "q": "Can you suggest any literature that explores the idea of training neural networks to translate text passages into related questions?",
+  "mode": "Deep",
+  "url": "https://asta.allen.ai/chat/7f2ff7f9-335f-4f37-b104-ee73f67db1a5",
+  "t": "2026-12-16T22:02:26.018Z",
+  "secs": 66,
+  "total": "70",
+  "conf": null,
+  "credits": "250 Asta credits",
+  "queryEcho": true,
+  "n": 50,
+  "rows": [
+   {
+    "rank": 1,
+    "corpus_id": "211010963",
+    "title": "Asking Questions the Human Way: Scalable Question-Answer Generation from Text Corpus"
+   },
+   {
+    "rank": 2,
+    "corpus_id": "53081407",
+    "title": "Paragraph-level Neural Question Generation with Maxout Pointer and Gated Self-attention Networks"
+   },
+   {
+    "rank": 3,
+    "corpus_id": "67856562",
+    "title": "Learning to Generate Questions by LearningWhat not to Generate"
+   },
+   {
+    "rank": 4,
+    "corpus_id": "53083677",
+    "title": "Answer-focused and Position-aware Neural Question Generation"
+   },
+   {
+    "rank": 5,
+    "corpus_id": "21702856",
+    "title": "Harvesting Paragraph-level Question-Answer Pairs from Wikipedia"
+   },
+   {
+    "rank": 6,
+    "corpus_id": "44178763",
+    "title": "Leveraging Context Information for Natural Question Generation"
+   },
+   {
+    "rank": 7,
+    "corpus_id": "52176706",
+    "title": "Improving Neural Question Generation using Answer Separation"
+   },
+   {
+    "rank": 8,
+    "corpus_id": "2172129",
+    "title": "Learning to Ask: Neural Question Generation for Reading Comprehension"
+   },
+   {
+    "rank": 9,
+    "corpus_id": "9745861",
+    "title": "Neural Question Generation from Text: A Preliminary Study"
+   },
+   {
+    "rank": 10,
+    "corpus_id": "7562142",
+    "title": "Machine Comprehension by Text-to-Text Neural Question Generation"
+   },
+   {
+    "rank": 11,
+    "corpus_id": "12241221",
+    "title": "Generating Factoid Questions With Recurrent Neural Networks: The 30M Factoid Question-Answer Corpus"
+   },
+   {
+    "rank": 12,
+    "corpus_id": "237495099",
+    "title": "Generating Usage-related Questions for Preference Elicitation in Conversational Recommender Systems"
+   },
+   {
+    "rank": 13,
+    "corpus_id": "147704286",
+    "title": "Unified Language Model Pre-training for Natural Language Understanding and Generation"
+   },
+   {
+    "rank": 14,
+    "corpus_id": "49302851",
+    "title": "QG-net: a data-driven question generation model for educational content"
+   },
+   {
+    "rank": 15,
+    "corpus_id": "258833431",
+    "title": "Exploring the Viability of Synthetic Query Generation for Relevance Prediction"
+   },
+   {
+    "rank": 16,
+    "corpus_id": "235662703",
+    "title": "Question answering with deep neural networks for semi-structured heterogeneous genealogical knowledge graphs"
+   },
+   {
+    "rank": 17,
+    "corpus_id": "20969045",
+    "title": "Identifying Where to Focus in Reading Comprehension for Neural Question Generation"
+   },
+   {
+    "rank": 18,
+    "corpus_id": "246131008",
+    "title": "Chinese Neural Question Generation: Augmenting Knowledge into Multiple Neural Encoders"
+   },
+   {
+    "rank": 19,
+    "corpus_id": "174802858",
+    "title": "Generating Question-Answer Hierarchies"
+   },
+   {
+    "rank": 20,
+    "corpus_id": "267289426",
+    "title": "Development of system for generating questions, answers, distractors using transformers"
+   },
+   {
+    "rank": 21,
+    "corpus_id": "291107134",
+    "title": "A Review of Deep Learning-Based Question Generation: Challenges, Methods, and Future Directions"
+   },
+   {
+    "rank": 22,
+    "corpus_id": "204959034",
+    "title": "Automatic question generation based on sentence structure analysis using machine learning approach"
+   },
+   {
+    "rank": 23,
+    "corpus_id": "276816986",
+    "title": "A Literature Review on Arabic Automatic Question Generation"
+   },
+   {
+    "rank": 24,
+    "corpus_id": "3830722",
+    "title": "Automating Reading Comprehension by Generating Question and Answer Pairs"
+   },
+   {
+    "rank": 25,
+    "corpus_id": "275405477",
+    "title": "A Novel Approach to Scalable and Automatic Topic-Controlled Question Generation in Education"
+   },
+   {
+    "rank": 26,
+    "corpus_id": "267069444",
+    "title": "Synergizing Machine Learning & Symbolic Methods: A Survey on Hybrid Approaches to Natural Language Processing"
+   },
+   {
+    "rank": 27,
+    "corpus_id": "52185631",
+    "title": "Neural Generation of Diverse Questions using Answer Focus, Contextual and Linguistic Features"
+   },
+   {
+    "rank": 28,
+    "corpus_id": "46937300",
+    "title": "A Semantic Role-based Approach to Open-Domain Automatic Question Generation"
+   },
+   {
+    "rank": 29,
+    "corpus_id": "204838005",
+    "title": "Capturing Greater Context for Question Generation"
+   },
+   {
+    "rank": 30,
+    "corpus_id": "269558095",
+    "title": "Towards automatic question generation using pre-trained model in academic field for Bahasa Indonesia"
+   },
+   {
+    "rank": 31,
+    "corpus_id": "240566458",
+    "title": "Answer-Aware Question Generation from Tabular and Textual Data using T5"
+   },
+   {
+    "rank": 32,
+    "corpus_id": "275954044",
+    "title": "Leveraging In-Context Learning and Retrieval-Augmented Generation for Automatic Question Generation in Educational Domains"
+   },
+   {
+    "rank": 33,
+    "corpus_id": "244604359",
+    "title": "Factual Question Generation System Using Pro Semantic Ranker"
+   },
+   {
+    "rank": 34,
+    "corpus_id": "273825107",
+    "title": "Adaptive Question–Answer Generation With Difficulty Control Using Item Response Theory and Pretrained Transformer Models"
+   },
+   {
+    "rank": 35,
+    "corpus_id": "7618554",
+    "title": "Neural Models for Key Phrase Detection and Question Generation"
+   },
+   {
+    "rank": 36,
+    "corpus_id": "52011757",
+    "title": "A framework for automatic question generation from text using deep reinforcement learning"
+   },
+   {
+    "rank": 37,
+    "corpus_id": "234743927",
+    "title": "Generating Instructive Questions from Multiple Articles to Guide Reading in E-Bibliotherapy"
+   },
+   {
+    "rank": 38,
+    "corpus_id": "202577993",
+    "title": "Putting the Horse before the Cart: A Generator-Evaluator Framework for Question Generation from Text"
+   },
+   {
+    "rank": 39,
+    "corpus_id": "256194609",
+    "title": "Weakly-Supervised Questions for Zero-Shot Relation Extraction"
+   },
+   {
+    "rank": 40,
+    "corpus_id": "281351414",
+    "title": "A literature review of research on question generation in education"
+   },
+   {
+    "rank": 41,
+    "corpus_id": "214354562",
+    "title": "Neural Question Generation with Answer Pivot"
+   },
+   {
+    "rank": 42,
+    "corpus_id": "291616481",
+    "title": "A Review of Neural Question Generation: Approaches, Challenges, and Future Directions"
+   },
+   {
+    "rank": 43,
+    "corpus_id": "292016595",
+    "title": "A Pipeline for Material-Grounded Single-Choice Item Writing with Chained Prompting and Retrieval Support"
+   },
+   {
+    "rank": 44,
+    "corpus_id": "251402004",
+    "title": "Question Generation and Answering for exploring Digital Humanities collections"
+   },
+   {
+    "rank": 45,
+    "corpus_id": "289783810",
+    "title": "Development of an automated question generation system from multimedia content using text-to-text transfer transformer with Bloom taxonomy classification"
+   },
+   {
+    "rank": 46,
+    "corpus_id": "269514932",
+    "title": "Development of a web service for creating tests based on text analysis using natural language processing technologies"
+   },
+   {
+    "rank": 47,
+    "corpus_id": "235324686",
+    "title": "Improving Neural Question Generation using Deep Linguistic Representation"
+   },
+   {
+    "rank": 48,
+    "corpus_id": "208158381",
+    "title": "Extended Answer and Uncertainty Aware Neural Question Generation"
+   },
+   {
+    "rank": 49,
+    "corpus_id": "242075660",
+    "title": "Multi-Hop Question Generation Using Hierarchical Encoding-Decoding and Context Switch Mechanism"
+   },
+   {
+    "rank": 50,
+    "corpus_id": "202539806",
+    "title": "ParaQG: A System for Generating Questions and Answers from Paragraphs"
+   }
+  ]
+ },
+ "litsearch_022": {
+  "q": "Can you suggest literature on a dataset that categorizes various emotions like anger, anticipation, fear, joy, and sadness in Facebook posts across multiple languages?",
+  "mode": "Deep",
+  "url": "https://asta.allen.ai/chat/a22c7a1f-9cd5-4f72-bbc0-f0f621c4d0f7",
+  "t": "2026-12-16T22:04:04.403Z",
+  "secs": 92,
+  "total": "44",
+  "conf": null,
+  "credits": "250 Asta credits",
+  "queryEcho": true,
+  "n": 44,
+  "rows": [
+   {
+    "rank": 1,
+    "corpus_id": "233364964",
+    "title": "Universal Joy A Data Set and Results for Classifying Emotions Across Languages"
+   },
+   {
+    "rank": 2,
+    "corpus_id": "279221520",
+    "title": "Review of recent emotion-annotated text corpora and resources"
+   },
+   {
+    "rank": 3,
+    "corpus_id": "258291453",
+    "title": "LEIA: Linguistic Embeddings for the Identification of Affect"
+   },
+   {
+    "rank": 4,
+    "corpus_id": "273901373",
+    "title": "Towards a new Benchmark for Emotion Detection in NLP: A Unifying Framework of Recent Corpora"
+   },
+   {
+    "rank": 5,
+    "corpus_id": "260063212",
+    "title": "The Paradox of Multilingual Emotion Detection"
+   },
+   {
+    "rank": 6,
+    "corpus_id": "256461004",
+    "title": "How Language-Dependent is Emotion Detection? Evidence from Multilingual BERT"
+   },
+   {
+    "rank": 7,
+    "corpus_id": "243591907",
+    "title": "Detecting Multi-label emotions from code-mixed Facebook Status Updates"
+   },
+   {
+    "rank": 8,
+    "corpus_id": "267114516",
+    "title": "Challenges and Opportunities of Text-Based Emotion Detection: A Survey"
+   },
+   {
+    "rank": 9,
+    "corpus_id": "199012710",
+    "title": "A New Arabic Dataset for Emotion Recognition"
+   },
+   {
+    "rank": 10,
+    "corpus_id": "207758390",
+    "title": "String-based Multinomial Naïve Bayes for Emotion Detection among Facebook Diabetes Community"
+   },
+   {
+    "rank": 11,
+    "corpus_id": "274992164",
+    "title": "Evaluating the Capabilities of Large Language Models for Multi-label Emotion Understanding"
+   },
+   {
+    "rank": 12,
+    "corpus_id": "255247901",
+    "title": "Leveraging feature-level fusion representations and attentional bidirectional RNN-CNN deep models for Arabic affect analysis on Twitter"
+   },
+   {
+    "rank": 13,
+    "corpus_id": "213842973",
+    "title": "A comparative analysis of detection mechanisms for emotion detection"
+   },
+   {
+    "rank": 14,
+    "corpus_id": "259212052",
+    "title": "Evaluation of Chinese-English Machine Translation of Emotion-Loaded Microblog Texts: A Human Annotated Dataset for the Quality Assessment of Emotion Translation"
+   },
+   {
+    "rank": 15,
+    "corpus_id": "274281737",
+    "title": "Large Language Models for Cross-lingual Emotion Detection"
+   },
+   {
+    "rank": 16,
+    "corpus_id": "282257493",
+    "title": "ApuEmo: Emotion Classification in Spanish Through a Hybrid Model With Transformer and Recurrent Layer"
+   },
+   {
+    "rank": 17,
+    "corpus_id": "276421688",
+    "title": "BRIGHTER: BRIdging the Gap in Human-Annotated Textual Emotion Recognition Datasets for 28 Languages"
+   },
+   {
+    "rank": 18,
+    "corpus_id": "276929090",
+    "title": "SemEval-2025 Task 11: Bridging the Gap in Text-Based Emotion Detection"
+   },
+   {
+    "rank": 19,
+    "corpus_id": "226237153",
+    "title": "XED: A Multilingual Dataset for Sentiment Analysis and Emotion Detection"
+   },
+   {
+    "rank": 20,
+    "corpus_id": "218974357",
+    "title": "EmoEvent: A Multilingual Emotion Corpus based on different Events"
+   },
+   {
+    "rank": 21,
+    "corpus_id": "253244054",
+    "title": "Using Emotion Embeddings to Transfer Knowledge between Emotions, Languages, and Annotation Formats"
+   },
+   {
+    "rank": 22,
+    "corpus_id": "253223989",
+    "title": "Leveraging Label Correlations in a Multi-Label Setting: a Case Study in Emotion"
+   },
+   {
+    "rank": 23,
+    "corpus_id": "259020260",
+    "title": "Emotion Classification in Texts Over Graph Neural Networks: Semantic Representation is Better Than Syntactic"
+   },
+   {
+    "rank": 24,
+    "corpus_id": "277553150",
+    "title": "Improving Multi-Label Emotion Classification on Imbalanced Social Media Data With BERT and Clipped Asymmetric Loss"
+   },
+   {
+    "rank": 25,
+    "corpus_id": "271769360",
+    "title": "Findings of the WASSA 2024 EXALT shared task on Explainability for Cross-Lingual Emotion in Tweets"
+   },
+   {
+    "rank": 26,
+    "corpus_id": "51943573",
+    "title": "Between the Lines: Machine Learning for Prediction of Psychological Traits - A Survey"
+   },
+   {
+    "rank": 27,
+    "corpus_id": "279070903",
+    "title": "MMAFFBen: A Multilingual and Multimodal Affective Analysis Benchmark for Evaluating LLMs and VLMs"
+   },
+   {
+    "rank": 28,
+    "corpus_id": "173188642",
+    "title": "Crowdsourcing and Validating Event-focused Emotion Corpora for German and English"
+   },
+   {
+    "rank": 29,
+    "corpus_id": "279244597",
+    "title": "Empaths at SemEval-2025 Task 11: Retrieval-Augmented Approach to Perceived Emotions Prediction"
+   },
+   {
+    "rank": 30,
+    "corpus_id": "245965298",
+    "title": "Multi-Label Emotion Classification on Code-Mixed Text: Data and Methods"
+   },
+   {
+    "rank": 31,
+    "corpus_id": "215415861",
+    "title": "Cross-lingual Emotion Intensity Prediction"
+   },
+   {
+    "rank": 32,
+    "corpus_id": "224978428",
+    "title": "Opinion Analysis Corpora Across Languages"
+   },
+   {
+    "rank": 33,
+    "corpus_id": "202402277",
+    "title": "Jointly Learning to Detect Emotions and Predict Facebook Reactions"
+   },
+   {
+    "rank": 34,
+    "corpus_id": "280797019",
+    "title": "Improving fine-grained emotion classification using LLMs through sequential learning of emotions"
+   },
+   {
+    "rank": 35,
+    "corpus_id": "53952106",
+    "title": "User emotion analysis in conflicting versus non-conflicting regions using online social networks"
+   },
+   {
+    "rank": 36,
+    "corpus_id": "248779963",
+    "title": "XLM-EMO: Multilingual Emotion Prediction in Social Media Text"
+   },
+   {
+    "rank": 37,
+    "corpus_id": "235097365",
+    "title": "WRIME: A New Dataset for Emotional Intensity Estimation with Subjective and Objective Annotations"
+   },
+   {
+    "rank": 38,
+    "corpus_id": "278342558",
+    "title": "Emotion Classification With Visibility Graphs"
+   },
+   {
+    "rank": 39,
+    "corpus_id": "290584355",
+    "title": "Enhancing Text-Based Emotion Detection in Turkish and English: A Sentence-Level Enrichment Approach Using BERT and DistilBERT"
+   },
+   {
+    "rank": 40,
+    "corpus_id": "261031015",
+    "title": "Decoding Emotions: A comprehensive Multilingual Study of Speech Models for Speech Emotion Recognition"
+   },
+   {
+    "rank": 41,
+    "corpus_id": "273162238",
+    "title": "A Multi-task Learning Framework for Evaluating Machine Translation of Emotion-loaded User-generated Content"
+   },
+   {
+    "rank": 42,
+    "corpus_id": "268692124",
+    "title": "The Strong Pull of Prior Knowledge in Large Language Models and Its Impact on Emotion Recognition"
+   },
+   {
+    "rank": 43,
+    "corpus_id": "251465164",
+    "title": "RED v2: Enhancing RED Dataset for Multi-Label Emotion Detection"
+   },
+   {
+    "rank": 44,
+    "corpus_id": "260063127",
+    "title": "Sentiment and Emotion Classification in Low-resource Settings"
+   }
+  ]
+ }
+}
