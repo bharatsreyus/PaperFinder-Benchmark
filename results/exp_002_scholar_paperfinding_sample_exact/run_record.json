@@ -1,0 +1,26 @@
+{
+  "run_id": "exp_002_scholar_paperfinding_sample_exact",
+  "created_utc": "2026-12-16T21:40:02+00:00",
+  "git": {
+    "commit": "cf84dcf2abcf3c52d155e0705d4f474e320c2397",
+    "dirty": false
+  },
+  "config_path": "configs/score_scholar_paperfinding_sample.json",
+  "config": {
+    "run_id": "exp_002_scholar_paperfinding_sample_exact",
+    "benchmark": "paperfinding",
+    "system": "google_scholar",
+    "results": "data/converted/google_scholar_paperfinding_sample.jsonl",
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "only_answered": true,
+    "notes": "Google Scholar, manual collection (incognito, top 20), exact-answer queries collected so far from the seeded sample"
+  },
+  "data_sha256": {
+    "data/converted/google_scholar_paperfinding_sample.jsonl": "d63c840ac6bb10c3ecb7f7d3028696723762bcaad45616c0233d52cbcdea2840",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json": "85b9e8084edc90fe88616d8eb4bb0a56d9d0e9d6c8b3647af53f2a8db70134ea",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json": "63d2e10859ae29222bf1a698183ef334514358b06f8e032be60126a248576200"
+  },
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+}

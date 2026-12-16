@@ -1,0 +1,28 @@
+{
+  "benchmark": "paperfinding",
+  "system": "google_scholar",
+  "overall": {
+    "n": 30,
+    "mean": 0.09540218115218115,
+    "stderr": 0.046185595891583754,
+    "n_zero": 20,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "metadata": {
+      "n": 15,
+      "mean": 0.032074203574203576,
+      "stderr": 0.019165923497122227,
+      "n_zero": 11,
+      "n_unanswered": 0
+    },
+    "specific": {
+      "n": 15,
+      "mean": 0.15873015873015872,
+      "stderr": 0.08886459013526467,
+      "n_zero": 9,
+      "n_unanswered": 0
+    }
+  },
+  "skipped_semantic_queries": 0
+}
