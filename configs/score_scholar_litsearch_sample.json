@@ -1,0 +1,9 @@
+{
+  "run_id": "exp_004_scholar_litsearch_sample",
+  "benchmark": "litsearch",
+  "system": "google_scholar",
+  "results": "data/converted/google_scholar_litsearch_sample.jsonl",
+  "dataset": "litsearch-data/litsearch_queries.jsonl",
+  "only_answered": true,
+  "notes": "Google Scholar on the seeded 50-query LitSearch sample; built-in browser, signed out, top 20; score = recall@5 (specific) / recall@20 (broad)"
+}

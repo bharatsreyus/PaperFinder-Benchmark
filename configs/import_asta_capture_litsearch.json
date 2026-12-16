@@ -1,0 +1,8 @@
+{
+  "system": "asta_live_standard",
+  "capture": "data/manual/raw/asta_live_litsearch_capture.json",
+  "sheet": "data/manual/collect_asta_live_litsearch.csv",
+  "depth": 20,
+  "collection_note": "asta.allen.ai Find papers, anonymous (not signed in), one fresh exploration per query, query pasted verbatim",
+  "out_results": "data/converted/asta_live_litsearch_sample.jsonl"
+}

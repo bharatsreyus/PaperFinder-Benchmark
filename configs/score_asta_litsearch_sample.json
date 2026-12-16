@@ -1,0 +1,9 @@
+{
+  "run_id": "exp_005_asta_live_litsearch_sample",
+  "benchmark": "litsearch",
+  "system": "asta_live_standard",
+  "results": "data/converted/asta_live_litsearch_sample.jsonl",
+  "dataset": "litsearch-data/litsearch_queries.jsonl",
+  "only_answered": true,
+  "notes": "Live Asta website (Standard search) on the seeded 50-query LitSearch sample; top 20 kept; score = recall@5 (specific) / recall@20 (broad)"
+}

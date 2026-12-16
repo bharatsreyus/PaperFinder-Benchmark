@@ -1,0 +1,11 @@
+{
+  "system": "google_scholar",
+  "sheet": "data/manual/collect_google_scholar_litsearch.csv",
+  "title_cache": "data/manual/cache/s2_title_cache.json",
+  "min_similarity": 0.9,
+  "gold_titles": "data/manual/cache/litsearch_gold_titles.json",
+  "api_lookup": false,
+  "method_note": "Results are matched to gold papers by title (similarity >= 0.90 after normalisation). Results that match no gold title get an unmatched ID and count as non-relevant. No per-result online lookup.",
+  "out_results": "data/converted/google_scholar_litsearch_sample.jsonl",
+  "out_match_report": "data/converted/google_scholar_litsearch_sample_match_report.csv"
+}

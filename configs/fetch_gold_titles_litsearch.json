@@ -1,0 +1,6 @@
+{
+  "benchmark": "litsearch",
+  "dataset": "litsearch-data/litsearch_queries.jsonl",
+  "query_ids_from": "data/manual/litsearch_sample.csv",
+  "out": "data/manual/cache/litsearch_gold_titles.json"
+}

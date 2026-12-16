@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 
 from _common import load_config, rel
-from paperbench.io import load_paperfinding, normalize_corpus_id
+from paperbench.io import load_litsearch, load_paperfinding, normalize_corpus_id
 from paperbench.tracking import write_json
 
 BATCH_URL = "https://api.semanticscholar.org/graph/v1/paper/batch?fields=corpusId,title,year"
@@ -43,11 +43,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     cfg = load_config(ap.parse_args().config)
-    dataset = load_paperfinding(rel(cfg["dataset"]), rel(cfg["normalizer"]))
     with open(rel(cfg["query_ids_from"]), encoding="utf-8-sig", newline="") as f:
         qids = [r["query_id"] for r in csv.DictReader(f)]
-    gold = {q: [normalize_corpus_id(c) for c in dataset[q]["criteria"]["corpus_ids"]]
-            for q in qids if dataset[q]["type"] in ("specific", "metadata")}
+    if cfg.get("benchmark", "paperfinding") == "litsearch":
+        dataset = load_litsearch(rel(cfg["dataset"]))
+        gold = {q: dataset[q]["gold"] for q in qids}
+    else:
+        dataset = load_paperfinding(rel(cfg["dataset"]), rel(cfg["normalizer"]))
+        gold = {q: [normalize_corpus_id(c) for c in dataset[q]["criteria"]["corpus_ids"]]
+                for q in qids if dataset[q]["type"] in ("specific", "metadata")}
     all_ids = sorted({c for ids in gold.values() for c in ids})
     titles = {}
     for i in range(0, len(all_ids), 500):
