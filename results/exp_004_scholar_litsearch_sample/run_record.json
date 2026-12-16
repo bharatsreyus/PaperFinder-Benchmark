@@ -1,0 +1,24 @@
+{
+  "run_id": "exp_004_scholar_litsearch_sample",
+  "created_utc": "2026-12-16T22:14:02+00:00",
+  "git": {
+    "commit": "2f8b40f274cfe12796b3ababa50a1cc8761a11d6",
+    "dirty": false
+  },
+  "config_path": "configs/score_scholar_litsearch_sample.json",
+  "config": {
+    "run_id": "exp_004_scholar_litsearch_sample",
+    "benchmark": "litsearch",
+    "system": "google_scholar",
+    "results": "data/converted/google_scholar_litsearch_sample.jsonl",
+    "dataset": "litsearch-data/litsearch_queries.jsonl",
+    "only_answered": true,
+    "notes": "Google Scholar on the seeded 50-query LitSearch sample; built-in browser, signed out, top 20; score = recall@5 (specific) / recall@20 (broad)"
+  },
+  "data_sha256": {
+    "data/converted/google_scholar_litsearch_sample.jsonl": "4462fe1de7fb223b0a57386cd5b3e22fb2b553ac4ed2883a156e4d1479c8a5a5",
+    "litsearch-data/litsearch_queries.jsonl": "3061b1e849612ef81559b179cef911341861ca5c4046e6dc37f1c4fe25c9141b"
+  },
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+}

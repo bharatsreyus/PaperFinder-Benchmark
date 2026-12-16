@@ -1,0 +1,27 @@
+{
+  "benchmark": "litsearch",
+  "system": "google_scholar",
+  "overall": {
+    "n": 50,
+    "mean": 0.38,
+    "stderr": 0.06934092056863769,
+    "n_zero": 31,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "broad": {
+      "n": 13,
+      "mean": 0.15384615384615385,
+      "stderr": 0.10415433852097386,
+      "n_zero": 11,
+      "n_unanswered": 0
+    },
+    "specific": {
+      "n": 37,
+      "mean": 0.4594594594594595,
+      "stderr": 0.08305895907471071,
+      "n_zero": 20,
+      "n_unanswered": 0
+    }
+  }
+}
