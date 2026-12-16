@@ -1,0 +1,13 @@
+old_commit,new_commit,subject
+f04ee472f6e36bcb5ca099cc70fcbb4c97ee7f5c,ecee84ab6d90655337ef9ae8dbbbdcef53c572cd,"Add benchmark scoring pipeline with Asta log converter"
+d2f1f3b761dc54be399028cc6b1ab6f90dbd2fd1,9e40a74106dafaa2129a70c90f9c22f5a1e24957,"Record exp_001 Asta exact-answer scores and manual collection sheets"
+69330e4a23698e12219db836cc1d15669b399e93,7605830a5a3954832d7889dac5fd4dc3ae75a329,"Add manual-sheet converter with cached Semantic Scholar title matching"
+57b8a5f0f872f8bc31e20d5660b17c331e1f0041,f295a75b8740840123b78cb4b970c68cb34f174f,"Record exp_003: Asta on the seeded PaperFindingBench sample"
+2a8930e09f29a95c166ea625d20542193f651356,253c2ea8d0d02e1979b8c2344f356ac34b92f6a8,"Make title lookup resumable when Semantic Scholar rate-limits"
+cf84dcf2abcf3c52d155e0705d4f474e320c2397,ef5ed19ef412b82e3d91361b6ec87c5bad6a6f41,"Add Scholar capture import and gold-title matching for manual sheets"
+a6cbf1f1ba4e9ff5045c441577c55a06130d962e,d446d20a93fe364ab1eb6b63e065ca94decaa95f,"Record exp_002: Google Scholar on the seeded PaperFindingBench sample"
+2f8b40f274cfe12796b3ababa50a1cc8761a11d6,b597a86c511e8b2c0d4f4bcc100ee2fa0fdcb7b3,"Add LitSearch collection for Google Scholar and live Asta import"
+1f68fde21d2498d8da47986eeac9237a31382ae8,93a8f7e877200c5bbce6661347226fdbb3923456,"Record exp_004: Google Scholar on the seeded LitSearch sample"
+6500e2850bf39734e72644eab09be2b0d690a449,c0fc35ed756027fcfcc168a41aa026b284bf700e,"Add live Asta LitSearch capture (Standard search) and configs"
+483f2962354b9ea7c80fe66481ec5e0fe4e2244c,881a9f1498375e00c76d8b713c761de55383e5f6,"Fill the Asta LitSearch collection sheet from the capture"
+3b56299561ab48d4b80803ea334a126295b8c5cc,3759dce89091a33903c2478d448d181088264f38,"Record exp_005: live Asta (Standard search) on the seeded LitSearch sample"
