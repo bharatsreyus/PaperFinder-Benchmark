@@ -139,9 +139,36 @@ def started_queries(path) -> list[str]:
     return seen
 
 
-def resolve_row(row: dict, lookup, cache: TitleCache, min_similarity: float) -> dict:
-    """Return the row plus paper_id, match status and what it matched to."""
+def match_gold(title: str, gold: dict, min_similarity: float):
+    """Best gold paper of this query whose title matches, or None."""
+    best_id, best_sim = None, 0.0
+    for cid, info in gold.items():
+        names = [info.get("title") or ""] + list(info.get("aliases") or [])
+        sim = max(title_similarity(title, n) for n in names)
+        if sim > best_sim:
+            best_id, best_sim = cid, sim
+    return (best_id, best_sim) if best_sim >= min_similarity else None
+
+
+def resolve_row(row: dict, lookup, cache: TitleCache, min_similarity: float,
+                gold: dict | None = None) -> dict:
+    """Return the row plus paper_id, match status and what it matched to.
+
+    With `gold` (corpus ID -> {"title"} for this query) the title is first
+    compared with the gold titles. With `lookup` set to None nothing is looked
+    up online: a result that is not a gold paper gets an "unmatched:" ID, which
+    scores exactly like any other non-gold paper.
+    """
+    if gold:
+        hit = match_gold(row["title"], gold, min_similarity)
+        if hit:
+            return dict(row, paper_id=hit[0], status="matched_gold", similarity=round(hit[1], 3),
+                        matched_title=gold[hit[0]].get("title") or "",
+                        matched_year=gold[hit[0]].get("year") or "")
     cached = cache.get(row["title"])
+    if cached is None and lookup is None:
+        return dict(row, paper_id=unmatched_id(row["title"]), status="not_gold",
+                    matched_title="", matched_year="", similarity="")
     if cached is None:
         found = lookup(row["title"])
         cached = {"found": found}
@@ -163,10 +190,12 @@ def resolve_row(row: dict, lookup, cache: TitleCache, min_similarity: float) -> 
 
 
 def convert_sheet(sheet_path, system: str, lookup, cache: TitleCache,
-                  min_similarity: float = DEFAULT_MIN_SIMILARITY):
+                  min_similarity: float = DEFAULT_MIN_SIMILARITY, gold_titles: dict | None = None):
     """Return (shared-format rows, per-result match report)."""
     rows = read_sheet(sheet_path)
-    report = [resolve_row(r, lookup, cache, min_similarity) for r in rows]
+    gold_titles = gold_titles or {}
+    report = [resolve_row(r, lookup, cache, min_similarity, gold_titles.get(r["query_id"]))
+              for r in rows]
     by_query: dict[str, list[dict]] = {q: [] for q in started_queries(sheet_path)}
     for r in sorted(report, key=lambda r: r["rank"]):
         by_query[r["query_id"]].append(r)

@@ -60,6 +60,24 @@ class ManualConverterTest(unittest.TestCase):
         self.assertEqual(status["Unknown paper"], "not_found")
         self.assertEqual(status["BERT"], "low_similarity")
 
+    def test_gold_title_matching_without_lookup(self):
+        self.write([
+            {"query_id": "q1", "rank": 1, "title": "Attention is all you need"},
+            {"query_id": "q1", "rank": 2, "title": "Some other paper"},
+        ])
+        gold = {"q1": {"13756489": {"title": "Attention Is All You Need", "year": 2017}}}
+        shared, report = convert_sheet(self.sheet, "s", None, TitleCache(self.cache_path), gold_titles=gold)
+        self.assertEqual([r["paper_id"] for r in shared[0]["results"]],
+                         ["13756489", unmatched_id("Some other paper")])
+        self.assertEqual([r["status"] for r in report], ["matched_gold", "not_gold"])
+        self.assertEqual(self.calls, [])
+
+    def test_gold_alias(self):
+        self.write([{"query_id": "q1", "rank": 1, "title": "A renamed paper"}])
+        gold = {"q1": {"7": {"title": "Original title of it", "aliases": ["A Renamed Paper"]}}}
+        shared, _ = convert_sheet(self.sheet, "s", None, TitleCache(self.cache_path), gold_titles=gold)
+        self.assertEqual(shared[0]["results"][0]["paper_id"], "7")
+
     def test_no_results_note_gives_empty_answer(self):
         self.write([{"query_id": "q1", "rank": 1, "title": "", "notes": "no results"}])
         shared, _ = convert_sheet(self.sheet, "google_scholar", self.lookup, TitleCache(self.cache_path))

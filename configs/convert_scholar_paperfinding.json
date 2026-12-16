@@ -2,7 +2,18 @@
   "system": "google_scholar",
   "sheet": "data/manual/collect_google_scholar_paperfinding.csv",
   "title_cache": "data/manual/cache/s2_title_cache.json",
-  "min_similarity": 0.90,
+  "min_similarity": 0.9,
   "out_results": "data/converted/google_scholar_paperfinding_sample.jsonl",
-  "out_match_report": "data/converted/google_scholar_paperfinding_sample_match_report.csv"
+  "out_match_report": "data/converted/google_scholar_paperfinding_sample_match_report.csv",
+  "gold_titles": "data/manual/cache/paperfinding_gold_titles.json",
+  "api_lookup": false,
+  "method_note": "Results are matched to gold papers by title (similarity >= 0.90 after normalisation). Results that match no gold title get an unmatched ID and count as returned, non-relevant papers. No per-result online lookup.",
+  "title_aliases": [
+    {
+      "query_id": "metadata_44",
+      "paper_id": "259164722",
+      "alias": "MiniLLM: Knowledge Distillation of Large Language Models",
+      "reason": "Same paper (Gu et al.); the ICLR 2024 version was retitled from the arXiv title 'MiniLLM: On-Policy Distillation of Large Language Models'. Title similarity was 0.89, just under the 0.90 threshold. Checked by hand on 2026-12-16."
+    }
+  ]
 }

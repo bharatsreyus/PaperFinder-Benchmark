@@ -10,3 +10,6 @@ __pycache__/
 
 # Sheets that contain gated PaperFindingBench query text (regenerate with scripts/make_samples.py)
 data/manual/*paperfinding*.csv
+# Derived from gated PaperFindingBench data (query text, gold papers)
+data/manual/raw/*paperfinding*
+data/manual/cache/

@@ -1,0 +1,5 @@
+{
+  "capture": "data/manual/raw/google_scholar_paperfinding_capture.json",
+  "sheet": "data/manual/collect_google_scholar_paperfinding.csv",
+  "collection_note": "Claude desktop built-in browser, not signed in to Google, default settings, query pasted verbatim, result pages 1 and 2"
+}

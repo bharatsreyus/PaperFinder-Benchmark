@@ -35,9 +35,18 @@ def main():
             print(f"  looked up {done[0]} titles...")
         return s2_title_lookup(title, api_key=api_key)
 
+    gold_titles = None
+    if cfg.get("gold_titles"):
+        gold_titles = load_config(rel(cfg["gold_titles"]))["gold_titles"]
+        # Hand-checked alternative titles of a gold paper, each with a reason.
+        for a in cfg.get("title_aliases", []):
+            gold_titles[a["query_id"]][a["paper_id"]].setdefault("aliases", []).append(a["alias"])
+    if not cfg.get("api_lookup", True):
+        lookup = None
+
     try:
         shared, report = convert_sheet(rel(cfg["sheet"]), cfg["system"], lookup, cache,
-                                       cfg.get("min_similarity", DEFAULT_MIN_SIMILARITY))
+                                       cfg.get("min_similarity", DEFAULT_MIN_SIMILARITY), gold_titles)
     except RuntimeError as e:
         cache.save()
         sys.exit(f"STOPPED: {e}\nSemantic Scholar is rate-limiting. Nothing was written. Wait a few "
@@ -53,7 +62,8 @@ def main():
     status = Counter(r["status"] for r in report)
     print(f"converted {len(shared)} queries, {len(report)} results -> {cfg['out_results']}")
     print(f"match status: {dict(status)}")
-    needs_review = sum(v for k, v in status.items() if not k.startswith("matched"))
+    needs_review = sum(v for k, v in status.items()
+                       if not k.startswith("matched") and not k.startswith("not_gold"))
     if needs_review:
         print(f"REVIEW: {needs_review} results were not matched to a paper ID. They count as "
               f"wrong answers. Check them in {cfg['out_match_report']} before trusting the score.")
