@@ -1,0 +1,27 @@
+{
+  "run_id": "exp_003_asta_paperfinding_sample_exact",
+  "created_utc": "2026-12-16T21:13:00+00:00",
+  "git": {
+    "commit": "69330e4a23698e12219db836cc1d15669b399e93",
+    "dirty": false
+  },
+  "config_path": "configs/score_asta_paperfinding_sample.json",
+  "config": {
+    "run_id": "exp_003_asta_paperfinding_sample_exact",
+    "benchmark": "paperfinding",
+    "system": "asta_paper_finder",
+    "results": "data/converted/asta_paperfinding_test.jsonl",
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+    "notes": "Ai2's published Asta run restricted to the seeded 50-query sample (30 exact-answer), for a like-for-like comparison with Google Scholar"
+  },
+  "data_sha256": {
+    "data/converted/asta_paperfinding_test.jsonl": "64683d4182cfe76848991ba962f24b062f8d59c2279e3e9c21595ea18d836915",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json": "85b9e8084edc90fe88616d8eb4bb0a56d9d0e9d6c8b3647af53f2a8db70134ea",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json": "63d2e10859ae29222bf1a698183ef334514358b06f8e032be60126a248576200",
+    "data/manual/paperfinding_sample.csv": "f2f2fa789417621f24d7bf236db882714e6f27609127a2875c3241e02b2d251e"
+  },
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+}

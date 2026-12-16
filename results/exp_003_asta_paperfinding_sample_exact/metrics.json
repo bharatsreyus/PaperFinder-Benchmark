@@ -1,0 +1,28 @@
+{
+  "benchmark": "paperfinding",
+  "system": "asta_paper_finder",
+  "overall": {
+    "n": 30,
+    "mean": 0.5070772225568708,
+    "stderr": 0.07242525082741177,
+    "n_zero": 6,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "metadata": {
+      "n": 15,
+      "mean": 0.5797201027112717,
+      "stderr": 0.10509401393488194,
+      "n_zero": 2,
+      "n_unanswered": 0
+    },
+    "specific": {
+      "n": 15,
+      "mean": 0.43443434240246986,
+      "stderr": 0.09966145649379272,
+      "n_zero": 4,
+      "n_unanswered": 0
+    }
+  },
+  "skipped_semantic_queries": 20
+}
