@@ -71,7 +71,7 @@ class TitleCache:
 
 
 def s2_title_lookup(title: str, api_key: str | None = None, pause: float = 1.1,
-                    max_retries: int = 6) -> dict | None:
+                    max_retries: int = 8) -> dict | None:
     """Ask Semantic Scholar for the best title match. None means no match."""
     url = S2_MATCH_URL + "?" + urllib.parse.urlencode({"query": title, "fields": S2_FIELDS})
     headers = {"User-Agent": "paperbench-research-script"}

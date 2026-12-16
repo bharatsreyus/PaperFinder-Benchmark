@@ -8,6 +8,7 @@ key is read from the S2_API_KEY environment variable; none is required.
 """
 import argparse
 import os
+import sys
 from collections import Counter
 
 from _common import load_config, rel
@@ -37,6 +38,10 @@ def main():
     try:
         shared, report = convert_sheet(rel(cfg["sheet"]), cfg["system"], lookup, cache,
                                        cfg.get("min_similarity", DEFAULT_MIN_SIMILARITY))
+    except RuntimeError as e:
+        cache.save()
+        sys.exit(f"STOPPED: {e}\nSemantic Scholar is rate-limiting. Nothing was written. Wait a few "
+                 f"minutes and run the same command again; finished lookups are cached.")
     finally:
         cache.save()
 
