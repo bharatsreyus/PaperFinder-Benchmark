@@ -1,0 +1,51 @@
+query_id,query
+litsearch_021,Can you suggest any literature that explores the idea of training neural networks to translate text passages into related questions?
+litsearch_022,"Can you suggest literature on a dataset that categorizes various emotions like anger, anticipation, fear, joy, and sadness in Facebook posts across multiple languages?"
+litsearch_027,Could you direct me towards a study that explores the potential to predict a reader's native language based on their eye movement patterns while reading English texts?
+litsearch_060,"In the context of natural language processing, I am looking for research that explores the relationship between a model's prediction entropy and its tendencies to copy existing text versus generating novel content. Can you recommend a paper?"
+litsearch_087,"Where can I find information on self-attentive parsers that have been trained in a few-shot learning setting, including their official code and hyperparameters?"
+litsearch_094,Which paper specifies the typical configurations used in fine-tuning deep bidirectional transformers like BERT and RoBERTa for language understanding tasks?
+litsearch_114,Could you point me to research that tackles the issue of disambiguating word senses in infrequent and zero-shot scenarios?
+litsearch_161,Could you recommend research that examines the challenges faced by pre-trained language models in learning inferential commonsense knowledge when the context is sparse?
+litsearch_165,Could you recommend research that has introduced a dual-phase method for sentence paraphrasing?
+litsearch_185,Could you recommend studies which explore how to optimally select demonstrations for few-shot in-context learning?
+litsearch_186,"Could you suggest a dataset containing diverse, intricate natural language queries that necessitate multi-step reasoning, comparing attributes, and performing set operations for answering questions from a knowledge base, without depending on entity linking?"
+litsearch_189,Could you suggest a study examining how transformer models utilize feed-forward neural networks (FFNs) to encode factual information?
+litsearch_194,Could you suggest a study that explores data annotation paradigms that help assuage concerns in lack of annotator expertise when using crowdsourcing?
+litsearch_201,"Could you suggest a thorough comparative analysis or review of the performance of different pretrained transformer architectures, such as BERT, in text ranking applications?"
+litsearch_202,Could you suggest a triplet-formatted structured dataset suitable for training table-to-text generation models?
+litsearch_224,Could you suggest research that explores generating synthetic labels for sentences within a vast text collection to pre-train models for few-shot learning applications?
+litsearch_230,Could you suggest research that investigates across multiple languages how dictionary definitions and word embedding models compare?
+litsearch_239,Could you suggest research that investigates how hierarchical structures within transformers enhance task-oriented dialogue systems?
+litsearch_243,Could you suggest research that investigates improving retrieval-based conversational systems using by combining masked language modeling and relevance classification objectives?
+litsearch_263,Have any research papers critically analyzed the performance speed of non-autoregressive translation models compared to autoregressive models
+litsearch_264,"Have any research papers examined the efficacy of multilingual text-to-text transformers across various languages, particularly those less represented in pretraining corpora?"
+litsearch_281,"Is there a benchmark designed to assess language models' social biases within question answering frameworks, specifically one encompassing diverse categories of social bias and offering instances of ambiguity and its resolution?"
+litsearch_282,Is there a comprehensive dataset available for summarizing broad-spectrum conversational dialogues?
+litsearch_296,What are some scholarly articles that explore scaling laws for parameter-efficient prompt tuning techniques for fine-tuning language models?
+litsearch_303,"What difficulties do neural conversational models face, particularly concerning the decoder's ability to produce precise and fact-based replies?"
+litsearch_329,What resources or toolkits are available to facilitate prompt-based learning model development in PyTorch?
+litsearch_330,What sources offer research on maintaining factual accuracy at the entity level in abstractive summary generation?
+litsearch_337,"Where can I read about the using soft embeddings to elicit knowledge from large pre-trained models, at small tuning cost?"
+litsearch_348,Which work suggests that machine translation models might get too confident and generate coherent but inadequant translations?
+litsearch_363,Is there a dataset that allows to perform aspect-based sentiment classification on French news?
+litsearch_367,Is there a method that measures the information provided in a (model generated) rationale beyond what the original context provided?
+litsearch_392,Is there any paper that attempts to evaluate the similarity of meaning representations without using annotated data?
+litsearch_394,Is there any paper that combines causal inference and finetuning for language models?
+litsearch_396,Is there any paper that employs code LLMs to iteratively generate and refine code with execution results to improve the performance?
+litsearch_411,Is there any paper that utilizes Gaussian processes to analyze the vulnerability of text-conditioned generative models?
+litsearch_456,Which paper first proposed a cross-domain language model to automatically generate much labeled data for a unlabeled target domain?
+litsearch_468,"Which paper highlights the need for leveraging all available resources, including dictionaries, machine translation systems, and language learners, to construct NLP data in low-resource languages?"
+litsearch_480,Which paper proposed decomposing the logit update of each of the attention blocks’ inputs to analyze how the context influences the prediction?
+litsearch_485,Which paper proposes to use rewriting based approaches to defending against adversarial attacks in text classification?
+litsearch_486,Which paper showed that social relationships were helpful for identifying inappropriate messages?
+litsearch_500,Which vision-language model paper in 2023 developed techniques that reduce input tokens to improve model inference speed?
+litsearch_516,I'm using Local SGD with a decaying learning rate for distributed training. Which paper offers guidance on setting the synchronization period in Local SGD to optimize test accuracy?
+litsearch_521,Is there a paper which proposes a general data selection method based on information theory?
+litsearch_524,Is there a theory paper that explains why sometimes tuning momentum does not boost performance for training a neural network?
+litsearch_527,"Is there any paper applies off-shelf GPT-2 model in D4RL tasks, using PEFT techniques?"
+litsearch_535,Name a paper which proposes a probabilsitic formulation of retrosynthesis.
+litsearch_561,What work first uses LLM to code robotic simulation tasks and show sim-to-real benefits with policy pre-training in simulation?
+litsearch_567,Which machine learning paper proposed certified robustness in the malware detection domain?
+litsearch_578,Which paper first proposes a unified framework for black-box and white-box detection of AI-written text with explanations?
+litsearch_580,Which paper first showed that task-specific knowledge embedded in parameters can be extracted from one LLM using seed samples and transferred to another via parameter-efficient fine-tuning?

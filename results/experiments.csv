@@ -1,0 +1,2 @@
+run_id,created_utc,git_commit,git_dirty,config,benchmark,system,n_scored,mean_score,by_type,notes
+exp_001_asta_paperfinding_test_exact,2026-12-16T21:01:08+00:00,f04ee472f6e36bcb5ca099cc70fcbb4c97ee7f5c,False,configs/score_asta_paperfinding_test.json,paperfinding,asta_paper_finder,73,0.5099,metadata=0.6416 (n=35); specific=0.3885 (n=38),"Ai2's published Asta Paper Finder run (2025-08-07), exact-answer queries only; scorer validated against the logged official scores"

@@ -1,0 +1,40 @@
+{
+  "benchmark": "paperfinding",
+  "system": "asta_paper_finder",
+  "overall": {
+    "n": 73,
+    "mean": 0.5098549423546412,
+    "stderr": 0.04866770032651935,
+    "n_zero": 16,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "metadata": {
+      "n": 35,
+      "mean": 0.6415795645340046,
+      "stderr": 0.06608143687998803,
+      "n_zero": 4,
+      "n_unanswered": 0
+    },
+    "specific": {
+      "n": 38,
+      "mean": 0.3885296324525961,
+      "stderr": 0.06579193181214356,
+      "n_zero": 12,
+      "n_unanswered": 0
+    }
+  },
+  "skipped_semantic_queries": 194,
+  "validation_against_official": {
+    "n_compared": 73,
+    "tolerance": 1e-09,
+    "n_mismatches": 0,
+    "max_abs_diff": 0.0,
+    "mismatched_queries": [],
+    "official_mean_by_type": {
+      "metadata": 0.6415795645340047,
+      "specific": 0.38852963245259603
+    },
+    "passed": true
+  }
+}

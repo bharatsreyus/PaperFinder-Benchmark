@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .venv/
 .env
+
+# Sheets that contain gated PaperFindingBench query text (regenerate with scripts/make_samples.py)
+data/manual/*paperfinding*.csv
