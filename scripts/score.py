@@ -55,6 +55,12 @@ def main():
         data_files += [cfg["dataset"], cfg["normalizer"]]
         if cfg.get("only_answered"):
             dataset = {q: v for q, v in dataset.items() if q in results}
+        if cfg.get("restrict_to_queries_in"):
+            with open(rel(cfg["restrict_to_queries_in"]), encoding="utf-8-sig", newline="") as f:
+                keep = {r["query_id"] for r in csv.DictReader(f)}
+            dataset = {q: v for q, v in dataset.items() if q in keep}
+            results = {q: v for q, v in results.items() if q in keep}
+            data_files.append(cfg["restrict_to_queries_in"])
         rows, summary = score_paperfinding(results, dataset)
     elif cfg["benchmark"] == "litsearch":
         dataset = load_litsearch(rel(cfg["dataset"]))

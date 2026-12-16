@@ -1,0 +1,10 @@
+{
+  "run_id": "exp_003_asta_paperfinding_sample_exact",
+  "benchmark": "paperfinding",
+  "system": "asta_paper_finder",
+  "results": "data/converted/asta_paperfinding_test.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+  "notes": "Ai2's published Asta run restricted to the seeded 50-query sample (30 exact-answer), for a like-for-like comparison with Google Scholar"
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "exp_002_scholar_paperfinding_sample_exact",
+  "benchmark": "paperfinding",
+  "system": "google_scholar",
+  "results": "data/converted/google_scholar_paperfinding_sample.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "only_answered": true,
+  "notes": "Google Scholar, manual collection (incognito, top 20), exact-answer queries collected so far from the seeded sample"
+}

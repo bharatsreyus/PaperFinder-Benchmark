@@ -1,0 +1,8 @@
+{
+  "system": "google_scholar",
+  "sheet": "data/manual/collect_google_scholar_paperfinding.csv",
+  "title_cache": "data/manual/cache/s2_title_cache.json",
+  "min_similarity": 0.90,
+  "out_results": "data/converted/google_scholar_paperfinding_sample.jsonl",
+  "out_match_report": "data/converted/google_scholar_paperfinding_sample_match_report.csv"
+}
