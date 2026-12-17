@@ -1,0 +1,95 @@
+{
+  "run_id": "exp_007_asta_paperfinding_sample_semantic",
+  "created_utc": "2026-12-17T22:04:33+00:00",
+  "git": {
+    "commit": "81f0b801b4e488ef89cab2bc5918f12965fdc422",
+    "dirty": true
+  },
+  "config_path": "configs/judge_run_asta_paperfinding_sample.json",
+  "config": {
+    "run_id": "exp_007_asta_paperfinding_sample_semantic",
+    "tasks": "data/converted/judge_tasks_asta_paperfinding_sample.jsonl",
+    "out_judgements": "data/converted/judgements_asta_paperfinding_sample_qwen38_27b.jsonl",
+    "endpoint": {
+      "base_url": "http://127.0.0.1:8000/v1",
+      "model": "Qwen/Qwen3.8-27B",
+      "vllm_args": [
+        "--max-model-len",
+        "32768",
+        "--reasoning-parser",
+        "qwen3",
+        "--seed",
+        "0",
+        "--max-num-seqs",
+        "128"
+      ]
+    },
+    "request": {
+      "temperature": 0,
+      "seed": 0,
+      "max_tokens": 1024,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "concurrency": 64,
+    "max_retries": 3
+  },
+  "data_sha256": {
+    "data/converted/judge_tasks_asta_paperfinding_sample.jsonl": "5aff0b06ce51122ec7590f4582285456bb1411d3976180b7623ee2403c6c253d"
+  },
+  "python": "3.12.9",
+  "platform": "Linux-6.4.0-150700.53.90-64kb-aarch64-with-glibc2.38",
+  "judge": {
+    "model": "Qwen/Qwen3.8-27B",
+    "base_url": "http://127.0.0.1:38709/v1",
+    "server_version": {
+      "version": "0.35.0"
+    },
+    "served_models": [
+      {
+        "id": "Qwen/Qwen3.8-27B",
+        "object": "model",
+        "created": 1797544345,
+        "owned_by": "vllm",
+        "root": "Qwen/Qwen3.8-27B",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-94798844e7b13300",
+            "object": "model_permission",
+            "created": 1797544345,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ],
+    "n_tasks": 3536,
+    "n_ok": 3535,
+    "n_unparsed": 1,
+    "n_error": 0,
+    "n_missing": 0,
+    "this_invocation": {
+      "ran": 3536,
+      "ok": 3535,
+      "unparsed": 1,
+      "error": 0,
+      "prompt_tokens": 5020500,
+      "completion_tokens": 612834,
+      "seconds": 728.7
+    },
+    "slurm_job_id": "3804800",
+    "limit": null
+  }
+}

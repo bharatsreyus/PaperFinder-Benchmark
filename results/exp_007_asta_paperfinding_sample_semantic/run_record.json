@@ -1,0 +1,31 @@
+{
+  "run_id": "exp_007_asta_paperfinding_sample_semantic",
+  "created_utc": "2026-12-17T22:14:58+00:00",
+  "git": {
+    "commit": "81f0b801b4e488ef89cab2bc5918f12965fdc422",
+    "dirty": true
+  },
+  "config_path": "configs/score_asta_paperfinding_sample_semantic.json",
+  "config": {
+    "run_id": "exp_007_asta_paperfinding_sample_semantic",
+    "benchmark": "paperfinding",
+    "system": "asta_paper_finder",
+    "results": "data/converted/asta_paperfinding_test.jsonl",
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "judgements": "data/converted/judgements_asta_paperfinding_sample_qwen38_27b.jsonl",
+    "official_scores": "data/converted/asta_paperfinding_test_official_scores.csv",
+    "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+    "notes": "Ai2's published Asta run, semantic queries of the seeded sample, regraded with the open judge"
+  },
+  "data_sha256": {
+    "data/converted/asta_paperfinding_test.jsonl": "64683d4182cfe76848991ba962f24b062f8d59c2279e3e9c21595ea18d836915",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json": "85b9e8084edc90fe88616d8eb4bb0a56d9d0e9d6c8b3647af53f2a8db70134ea",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json": "63d2e10859ae29222bf1a698183ef334514358b06f8e032be60126a248576200",
+    "data/converted/judgements_asta_paperfinding_sample_qwen38_27b.jsonl": "fcd358b750f23e7a3f3668518d9ea15159cf7a92c7c0c74ec217fc886aabc0e6",
+    "data/manual/paperfinding_sample.csv": "f2f2fa789417621f24d7bf236db882714e6f27609127a2875c3241e02b2d251e",
+    "data/converted/asta_paperfinding_test_official_scores.csv": "3ec23fcc1c96bd806dbfb105ad7ee8b7eae60f3d4e27fc8ebf443064607996d1"
+  },
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+}

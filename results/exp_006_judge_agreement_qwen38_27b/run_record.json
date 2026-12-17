@@ -1,0 +1,22 @@
+{
+  "run_id": "exp_006_judge_agreement_qwen38_27b",
+  "created_utc": "2026-12-17T22:14:54+00:00",
+  "git": {
+    "commit": "81f0b801b4e488ef89cab2bc5918f12965fdc422",
+    "dirty": false
+  },
+  "config_path": "configs/judge_agreement.json",
+  "config": {
+    "run_id": "exp_006_judge_agreement_qwen38_27b",
+    "reference": "data/converted/judge_reference_gpt4o.jsonl",
+    "reference_model": "openai/gpt-4o-2024-11-20",
+    "judgements": "data/converted/judgements_agreement_qwen38_27b.jsonl",
+    "notes": "Agreement of the open judge with GPT-4o on 1,000 seeded (query, paper) pairs from Ai2's Asta log"
+  },
+  "data_sha256": {
+    "data/converted/judge_reference_gpt4o.jsonl": "9c9bca8b288c96672b18e234da0ab186e689f528c86e1c3f3dd17634c8c4a96b",
+    "data/converted/judgements_agreement_qwen38_27b.jsonl": "a7fcae80833621b2fece53159920bfd3aa46bc7da09acf4f08e9e17d88a2473a"
+  },
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+}

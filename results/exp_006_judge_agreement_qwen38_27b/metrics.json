@@ -1,0 +1,47 @@
+{
+  "reference_model": "openai/gpt-4o-2024-11-20",
+  "judge_model": "Qwen/Qwen3.8-27B",
+  "n_tasks_answered_by_our_judge": 1000,
+  "n_our_judge_failed": 0,
+  "n_pairs": 1000,
+  "level_exact_agreement": 0.614,
+  "level_within_one": 0.922,
+  "level_cohen_kappa": 0.4328133632698168,
+  "level_weighted_kappa": 0.5962273455800768,
+  "level_confusion": [
+    [
+      205,
+      4,
+      0,
+      0
+    ],
+    [
+      178,
+      299,
+      7,
+      7
+    ],
+    [
+      46,
+      98,
+      61,
+      10
+    ],
+    [
+      7,
+      18,
+      11,
+      49
+    ]
+  ],
+  "perfect_vs_rest": {
+    "agreement": 0.947,
+    "cohen_kappa": 0.6208327371583922,
+    "precision": 0.7424242424242424,
+    "recall": 0.5764705882352941,
+    "reference_rate": 0.085,
+    "our_rate": 0.066
+  },
+  "criterion_label_agreement": 0.6532646048109966,
+  "n_criterion_labels": 2910
+}

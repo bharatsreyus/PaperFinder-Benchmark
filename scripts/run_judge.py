@@ -70,6 +70,9 @@ def main():
     base_url = os.environ.get("JUDGE_BASE_URL") or ep["base_url"]
     limit = int(os.environ["JUDGE_LIMIT"]) if os.environ.get("JUDGE_LIMIT") else cfg.get("limit")
 
+    # Taken before anything is written, so our own output files do not make the tree look modified.
+    record = make_run_record(REPO_ROOT, cfg["run_id"], args.config, cfg, [cfg["tasks"]])
+
     tasks = read_jsonl(rel(cfg["tasks"]))
     if limit:
         tasks = tasks[:limit]
@@ -135,7 +138,6 @@ def main():
               for r in wanted]
     out_dir = REPO_ROOT / "results" / cfg["run_id"]
     write_csv(out_dir / "judgement_levels.csv", levels)
-    record = make_run_record(REPO_ROOT, cfg["run_id"], args.config, cfg, [cfg["tasks"]])
     try:
         version = http_json(base_url.rsplit("/v1", 1)[0] + "/version", timeout=30)
     except Exception:

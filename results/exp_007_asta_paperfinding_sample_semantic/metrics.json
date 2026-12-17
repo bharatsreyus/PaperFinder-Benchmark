@@ -1,0 +1,32 @@
+{
+  "benchmark": "paperfinding_semantic",
+  "system": "asta_paper_finder",
+  "judge_models": [
+    "Qwen/Qwen3.8-27B"
+  ],
+  "overall": {
+    "n": 20,
+    "mean": 0.38683902528798403,
+    "stderr": 0.0474526860980823,
+    "n_zero": 0,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "semantic": {
+      "n": 20,
+      "mean": 0.38683902528798403,
+      "stderr": 0.0474526860980823,
+      "n_zero": 0,
+      "n_unanswered": 0
+    }
+  },
+  "n_papers_not_judged": 1,
+  "n_papers_judged": 3541,
+  "compared_with_official": {
+    "n": 20,
+    "our_mean": 0.38683902528798403,
+    "official_mean": 0.43841935925397896,
+    "mean_abs_diff": 0.12236309421626851,
+    "pearson_r": 0.7068477023673215
+  }
+}
