@@ -1,0 +1,29 @@
+{
+  "run_id": "exp_008_scholar_paperfinding_sample_semantic",
+  "created_utc": "2026-12-17T23:37:28+00:00",
+  "git": {
+    "commit": "876b99ef4121570f7fc11d7ab51ad533667fef35",
+    "dirty": false
+  },
+  "config_path": "configs/score_scholar_paperfinding_sample_semantic.json",
+  "config": {
+    "run_id": "exp_008_scholar_paperfinding_sample_semantic",
+    "benchmark": "paperfinding",
+    "system": "google_scholar",
+    "results": "data/converted/google_scholar_paperfinding_sample_semantic.jsonl",
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "judgements": "data/converted/judgements_scholar_paperfinding_sample_qwen38_27b.jsonl",
+    "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+    "notes": "Google Scholar on the 20 semantic queries of the seeded sample (top 20 results), graded with the open judge"
+  },
+  "data_sha256": {
+    "data/converted/google_scholar_paperfinding_sample_semantic.jsonl": "e7664c9e983a2108a65c28a65280d7856d004a3040901c23519b624c4bf534d3",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json": "85b9e8084edc90fe88616d8eb4bb0a56d9d0e9d6c8b3647af53f2a8db70134ea",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json": "63d2e10859ae29222bf1a698183ef334514358b06f8e032be60126a248576200",
+    "data/converted/judgements_scholar_paperfinding_sample_qwen38_27b.jsonl": "533a5050d3cdc9aca62b813a710814361b710cb046276245dfb9c72476496337",
+    "data/manual/paperfinding_sample.csv": "f2f2fa789417621f24d7bf236db882714e6f27609127a2875c3241e02b2d251e"
+  },
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+}

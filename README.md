@@ -36,7 +36,7 @@ Higher is better. 1.0 would be perfect.
 | LitSearch, overall | **0.74** | 0.38 |
 | PaperFindingBench, find an exact paper | **0.43** | 0.16 |
 | PaperFindingBench, find by author or venue | **0.58** | 0.03 |
-| PaperFindingBench, find by topic | **0.39** | not run yet |
+| PaperFindingBench, find by topic | **0.39** | 0.09 |
 
 Asta wins everywhere. These are the scores our own agent has to beat.
 

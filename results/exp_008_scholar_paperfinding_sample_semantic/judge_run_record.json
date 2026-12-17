@@ -1,0 +1,95 @@
+{
+  "run_id": "exp_008_scholar_paperfinding_sample_semantic",
+  "created_utc": "2026-12-17T23:34:25+00:00",
+  "git": {
+    "commit": "876b99ef4121570f7fc11d7ab51ad533667fef35",
+    "dirty": false
+  },
+  "config_path": "configs/judge_run_scholar_paperfinding_sample.json",
+  "config": {
+    "run_id": "exp_008_scholar_paperfinding_sample_semantic",
+    "tasks": "data/converted/judge_tasks_scholar_paperfinding_sample.jsonl",
+    "out_judgements": "data/converted/judgements_scholar_paperfinding_sample_qwen38_27b.jsonl",
+    "endpoint": {
+      "base_url": "http://127.0.0.1:8000/v1",
+      "model": "Qwen/Qwen3.8-27B",
+      "vllm_args": [
+        "--max-model-len",
+        "32768",
+        "--reasoning-parser",
+        "qwen3",
+        "--seed",
+        "0",
+        "--max-num-seqs",
+        "128"
+      ]
+    },
+    "request": {
+      "temperature": 0,
+      "seed": 0,
+      "max_tokens": 1024,
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "concurrency": 64,
+    "max_retries": 3
+  },
+  "data_sha256": {
+    "data/converted/judge_tasks_scholar_paperfinding_sample.jsonl": "2086245123d2de482a4eb979d45e4dca131bb7af7b7d6299803fadfd62b97598"
+  },
+  "python": "3.12.9",
+  "platform": "Linux-6.4.0-150700.53.90-64kb-aarch64-with-glibc2.38",
+  "judge": {
+    "model": "Qwen/Qwen3.8-27B",
+    "base_url": "http://127.0.0.1:34244/v1",
+    "server_version": {
+      "version": "0.35.0"
+    },
+    "served_models": [
+      {
+        "id": "Qwen/Qwen3.8-27B",
+        "object": "model",
+        "created": 1797550465,
+        "owned_by": "vllm",
+        "root": "Qwen/Qwen3.8-27B",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-81a895dbf1d80715",
+            "object": "model_permission",
+            "created": 1797550465,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ],
+    "n_tasks": 391,
+    "n_ok": 391,
+    "n_unparsed": 0,
+    "n_error": 0,
+    "n_missing": 0,
+    "this_invocation": {
+      "ran": 391,
+      "ok": 391,
+      "unparsed": 0,
+      "error": 0,
+      "prompt_tokens": 360727,
+      "completion_tokens": 66077,
+      "seconds": 62.4
+    },
+    "slurm_job_id": "3806563",
+    "limit": null
+  }
+}

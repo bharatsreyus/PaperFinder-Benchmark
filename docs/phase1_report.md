@@ -36,7 +36,7 @@ flowchart LR
 
 - **Asta on PaperFindingBench:** Ai2's published result log for its own run. We did not rerun the search. We rescored it with our scorer.
 - **Asta on LitSearch:** the live Asta website, "Standard search" mode, top 20 results kept.
-- **Google Scholar, both benchmarks:** searched in a signed-out browser, top 20 results kept. Scholar shows titles, not paper IDs, so each title was matched to the answer list by title similarity (at least 0.90).
+- **Google Scholar, both benchmarks:** searched in a signed-out browser, top 20 results kept. Scholar shows titles, not paper IDs, so each title was matched to the answer list by title similarity (at least 0.90). For semantic questions the judge needs the abstract, which was looked up in OpenAlex: found for 337 of 400 results, and the other 63 were judged on Scholar's own snippet.
 
 **Check on the scorer.** For the 73 fixed-answer questions, our scores match Ai2's official per-question scores exactly (0 mismatches).
 
@@ -72,8 +72,10 @@ Reading: agreement is moderate and our judge is **stricter** than GPT-4o. Becaus
 |---|---|---|---|
 | Navigational | 0.434 | 0.159 | 15 (sample) |
 | Metadata | 0.580 | 0.032 | 15 (sample) |
-| Semantic, our judge | 0.387 | not yet run | 20 (sample) |
+| Semantic, our judge | 0.387 | 0.092 | 20 (sample) |
 Note: on all 73 navigational and metadata questions of the full test set, Asta scores 0.510 (from Ai2's published run; Scholar was only run on the sample). Ai2's GPT-4o gives Asta 0.438 on the same 20 semantic questions (ours: 0.387, correlation across questions 0.71).
+
+On semantic questions Scholar was read to 20 results while Asta returns up to 250, and the score rewards finding many relevant papers. Cutting Asta to its top 20 as well gives 0.220 against Scholar's 0.092, and 54% of Asta's top 20 are judged perfectly relevant against 21% of Scholar's. Asta is ahead at equal depth too.
 
 **LitSearch** (50-question sample)
 
@@ -87,13 +89,13 @@ Note: on all 73 navigational and metadata questions of the full test set, Asta s
 
 1. Asta beats Google Scholar on every question kind measured so far, by a wide margin on metadata and broad questions.
 2. Scholar is weakest when a question needs filtering (authors, venues) or many right papers. It was built for keyword lookup.
-3. **Targets for our agent:** LitSearch overall 0.74 (headline), PaperFindingBench navigational 0.43, metadata 0.58, semantic 0.39 with our judge.
+3. **Targets for our agent:** LitSearch overall 0.74 (headline), PaperFindingBench navigational 0.43, metadata 0.58, semantic 0.39 with our judge (0.22 if only the top 20 results count).
 
 ## 5. Limits and what is left
 
 - Samples are small (15 to 37 questions per group), so small differences are not reliable.
 - PaperFindingBench's semantic answer estimates were built with Ai2's own tool, which favours Asta.
 - Our judge is stricter than GPT-4o (section 3). A thinking-mode variant of the judge is untested.
-- Not done yet: Google Scholar on the 20 semantic questions, and the small hand-built question set.
+- Not done yet: the small hand-built question set.
 
 Every number above is traceable: `results/experiments.csv` lists each run with its code version, settings file and data fingerprints.

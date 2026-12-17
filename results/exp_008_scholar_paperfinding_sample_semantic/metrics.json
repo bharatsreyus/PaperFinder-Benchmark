@@ -1,0 +1,25 @@
+{
+  "benchmark": "paperfinding_semantic",
+  "system": "google_scholar",
+  "judge_models": [
+    "Qwen/Qwen3.8-27B"
+  ],
+  "overall": {
+    "n": 20,
+    "mean": 0.09165994321080918,
+    "stderr": 0.019856971468796756,
+    "n_zero": 4,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "semantic": {
+      "n": 20,
+      "mean": 0.09165994321080918,
+      "stderr": 0.019856971468796756,
+      "n_zero": 4,
+      "n_unanswered": 0
+    }
+  },
+  "n_papers_not_judged": 0,
+  "n_papers_judged": 395
+}
