@@ -1,0 +1,10 @@
+{
+  "eval_log": "astabench-data/astabenc-data/submissions/1.0.0-dev1/test/aryeh_tiktinsky_ai2_Asta_Paper_Finder_2025-08-07T19-03-14/2025-08-07T11-38-57+03-00_paper-finder-test_RehFdy59yDeVR2qj9XaFu4.eval",
+  "grader_model": "openai/gpt-4o-2024-11-20",
+  "out_reference": "data/converted/judge_reference_gpt4o.jsonl",
+  "sample": {
+    "seed": 20261217,
+    "n": 1000,
+    "out_tasks": "data/converted/judge_tasks_agreement.jsonl"
+  }
+}

@@ -17,10 +17,11 @@ Every system's answers are converted to one shared format
 
 | Path | What it holds | In git? |
 | --- | --- | --- |
-| `src/paperbench/` | Reusable code: I/O, scoring rules, Asta log converter, run tracking | yes |
+| `src/paperbench/` | Reusable code: I/O, scoring rules, judge prompt and parsing, Asta log converter, run tracking | yes |
 | `scripts/` | Command-line entry points. Each takes `--config` | yes |
 | `configs/` | One JSON file per run. Change experiments here, not in code | yes |
 | `tests/` | Unit tests for the scoring rules | yes |
+| `jobs/` | Batch job files for the cluster (DeltaAI) | yes |
 | `results/` | One folder per run, plus `experiments.csv` (the run log) | yes |
 | `data/manual/` | Query samples and collection sheets for hand-run systems | yes |
 | `data/converted/` | Systems' answers in the shared format | no |
@@ -64,9 +65,46 @@ and appends one line to `results/experiments.csv`.
 - **PaperFindingBench, navigational and metadata queries:** the official
   AstaBench rule. F1 of precision and recall against the exact answer key,
   using at most the first 250 results.
-- **PaperFindingBench, semantic queries:** need an AI judge. Not scored by
-  `score.py` yet.
+- **PaperFindingBench, semantic queries:** the official AstaBench rule
+  (harmonic mean of estimated recall and a rank score), with the judge model
+  swapped for an open one. See "Semantic queries and the judge" below.
 - **LitSearch:** recall@5 for specific questions, recall@20 for broad ones.
 
 The scorer is checked against Ai2's own logged scores for Asta Paper Finder:
 `score.py` fails if any per-query score differs from the official one.
+
+## Semantic queries and the judge
+
+A semantic query has no fixed answer list. The official scorer shows each
+returned paper to GPT-4o (`openai/gpt-4o-2024-11-20`) together with the
+query's relevance criteria and turns the replies into a 0-3 relevance level.
+We keep the official prompt, parsing and scoring (`src/paperbench/judge.py`,
+`src/paperbench/semantic.py`, copied from astabench 0.5.4) and replace only
+the model: `Qwen/Qwen3.8-27B` (Apache 2.0), served with vLLM on one DeltaAI
+GPU, thinking switched off, temperature 0. Every system is graded by this
+same judge.
+
+How much the open judge can be trusted is measured, not assumed: Ai2's log of
+the Asta run contains 9,206 judge requests with GPT-4o's replies. We replay a
+seeded sample of 1,000 of them through our judge and report the agreement.
+
+Steps (the judge steps run on DeltaAI, the rest anywhere):
+
+    # 1. GPT-4o's judgements from Ai2's log, and the 1,000 sampled requests
+    python scripts/extract_judge_reference.py --config configs/judge_reference_asta_test.json
+    # 2. judge tasks for a system's results
+    python scripts/build_judge_tasks.py --config configs/judge_tasks_asta_paperfinding_sample.json
+    # 3. on DeltaAI: load the model once and run the judge configs
+    mkdir -p logs
+    sbatch --account=YOUR_ACCOUNT jobs/deltaai_judge.sbatch configs/judge_run_agreement.json configs/judge_run_asta_paperfinding_sample.json
+    # 4. agreement with GPT-4o, and the semantic score
+    python scripts/judge_agreement.py --config configs/judge_agreement.json
+    python scripts/score_semantic.py --config configs/score_asta_paperfinding_sample_semantic.json
+
+DeltaAI setup, once: `python3 -m venv judge-env; source judge-env/bin/activate;
+pip install vllm` in `/work/nvme/<account>/$USER`. The job file finds that
+folder by itself and keeps the model download under `hf/` next to it.
+
+Known difference from Ai2's own numbers: Ai2 reuses a private cache of earlier
+GPT-4o judgements, which is not published, so their per-paper judgements for
+cached papers cannot be compared; only the newly judged ones in the log can.

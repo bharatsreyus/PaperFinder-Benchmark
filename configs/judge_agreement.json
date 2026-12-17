@@ -1,0 +1,7 @@
+{
+  "run_id": "exp_006_judge_agreement_qwen38_27b",
+  "reference": "data/converted/judge_reference_gpt4o.jsonl",
+  "reference_model": "openai/gpt-4o-2024-11-20",
+  "judgements": "data/converted/judgements_agreement_qwen38_27b.jsonl",
+  "notes": "Agreement of the open judge with GPT-4o on 1,000 seeded (query, paper) pairs from Ai2's Asta log"
+}

@@ -13,3 +13,9 @@ data/manual/*paperfinding*.csv
 # Derived from gated PaperFindingBench data (query text, gold papers)
 data/manual/raw/*paperfinding*
 data/manual/cache/
+
+# Cluster job logs
+logs/
+
+# Data bundles for upload to the cluster (derived from gated data)
+deltaai_upload*.zip

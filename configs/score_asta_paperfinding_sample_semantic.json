@@ -1,0 +1,12 @@
+{
+  "run_id": "exp_007_asta_paperfinding_sample_semantic",
+  "benchmark": "paperfinding",
+  "system": "asta_paper_finder",
+  "results": "data/converted/asta_paperfinding_test.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "judgements": "data/converted/judgements_asta_paperfinding_sample_qwen38_27b.jsonl",
+  "official_scores": "data/converted/asta_paperfinding_test_official_scores.csv",
+  "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+  "notes": "Ai2's published Asta run, semantic queries of the seeded sample, regraded with the open judge"
+}

@@ -1,0 +1,7 @@
+{
+  "results": "data/converted/asta_paperfinding_test.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "out_tasks": "data/converted/judge_tasks_asta_paperfinding_sample.jsonl",
+  "restrict_to_queries_in": "data/manual/paperfinding_sample.csv"
+}
