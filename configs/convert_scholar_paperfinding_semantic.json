@@ -1,0 +1,10 @@
+{
+  "system": "google_scholar",
+  "capture": "data/manual/raw/google_scholar_paperfinding_semantic_capture.json",
+  "cache": "data/manual/cache/scholar_semantic_openalex_lookup.json",
+  "depth": 20,
+  "out_results": "data/converted/google_scholar_paperfinding_sample_semantic.jsonl",
+  "out_match_report": "data/converted/google_scholar_paperfinding_sample_semantic_match_report.csv",
+  "collection_note": "Claude desktop built-in browser, not signed in to Google, default settings, query pasted verbatim, result pages 1 and 2, collected 2026-12-17",
+  "method_note": "Scholar titles are looked up in OpenAlex (title similarity >= 0.90) for abstract and identifiers; corpus IDs come from Semantic Scholar's batch endpoint by DOI or arXiv id. The judge reads the abstract when found, otherwise Scholar's snippet."
+}

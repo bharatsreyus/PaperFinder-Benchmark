@@ -1,0 +1,11 @@
+{
+  "run_id": "exp_008_scholar_paperfinding_sample_semantic",
+  "benchmark": "paperfinding",
+  "system": "google_scholar",
+  "results": "data/converted/google_scholar_paperfinding_sample_semantic.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "judgements": "data/converted/judgements_scholar_paperfinding_sample_qwen38_27b.jsonl",
+  "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+  "notes": "Google Scholar on the 20 semantic queries of the seeded sample (top 20 results), graded with the open judge"
+}

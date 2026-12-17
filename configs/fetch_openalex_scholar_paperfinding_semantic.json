@@ -1,0 +1,6 @@
+{
+  "capture": "data/manual/raw/google_scholar_paperfinding_semantic_capture.json",
+  "cache": "data/manual/cache/scholar_semantic_openalex_lookup.json",
+  "min_similarity": 0.9,
+  "pause_seconds": 1.0
+}

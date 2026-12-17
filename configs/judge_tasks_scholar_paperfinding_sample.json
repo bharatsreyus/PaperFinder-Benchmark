@@ -1,0 +1,6 @@
+{
+  "results": "data/converted/google_scholar_paperfinding_sample_semantic.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "out_tasks": "data/converted/judge_tasks_scholar_paperfinding_sample.jsonl"
+}

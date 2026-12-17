@@ -73,9 +73,7 @@ Reading: agreement is moderate and our judge is **stricter** than GPT-4o. Becaus
 | Navigational | 0.434 | 0.159 | 15 (sample) |
 | Metadata | 0.580 | 0.032 | 15 (sample) |
 | Semantic, our judge | 0.387 | not yet run | 20 (sample) |
-| Navigational + metadata, full test set | 0.510 | not run | 73 |
-
-For reference, Ai2's GPT-4o gives Asta 0.438 on the same 20 semantic questions (ours: 0.387, correlation across questions 0.71).
+Note: on all 73 navigational and metadata questions of the full test set, Asta scores 0.510 (from Ai2's published run; Scholar was only run on the sample). Ai2's GPT-4o gives Asta 0.438 on the same 20 semantic questions (ours: 0.387, correlation across questions 0.71).
 
 **LitSearch** (50-question sample)
 
