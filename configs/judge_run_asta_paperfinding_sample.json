@@ -11,7 +11,9 @@
       "--reasoning-parser",
       "qwen3",
       "--seed",
-      "0"
+      "0",
+      "--max-num-seqs",
+      "128"
     ]
   },
   "request": {
