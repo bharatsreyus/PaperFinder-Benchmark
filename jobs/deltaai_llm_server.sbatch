@@ -26,7 +26,7 @@ source "${PF_VENV:-$PF_WORK/judge-env}/bin/activate"
 PORT=$((20000 + RANDOM % 20000))
 KEY=$(python -c "import secrets; print(secrets.token_hex(16))")  # so other cluster users cannot use the server
 vllm serve "$MODEL" --host 0.0.0.0 --port "$PORT" --api-key "$KEY" \
-    --max-model-len 32768 --reasoning-parser qwen3 --seed 0 > "logs/vllm_${SLURM_JOB_ID}.log" 2>&1 &
+    --max-model-len 32768 --max-num-seqs 64 --reasoning-parser qwen3 --seed 0 > "logs/vllm_${SLURM_JOB_ID}.log" 2>&1 &
 SERVER_PID=$!
 trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
 
