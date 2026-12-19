@@ -1,0 +1,9 @@
+{
+  "run_id": "exp_009_paperfinder_router_litsearch_sample",
+  "benchmark": "litsearch",
+  "system": "paperfinder_router",
+  "results": "data/converted/paperfinder_router_litsearch_sample.jsonl",
+  "dataset": "litsearch-data/litsearch_queries.jsonl",
+  "only_answered": true,
+  "notes": "Our Paper Finder agent, fixed router, Qwen3.8-27B on DeltaAI, on the seeded 50-query LitSearch sample; score = recall@5 (specific) / recall@20 (broad)"
+}

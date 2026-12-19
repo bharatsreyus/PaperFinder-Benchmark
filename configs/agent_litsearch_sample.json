@@ -8,7 +8,6 @@
     "rounds": 2,
     "use_citations": true,
     "use_gap_check": true,
-    "max_judged": 150,
-    "max_results": 100
+    "published_before": "2024-07-01"
   }
 }

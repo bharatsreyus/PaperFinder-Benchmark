@@ -1,0 +1,31 @@
+query_id,query
+litsearch_002,Are there any studies that explore post-hoc techniques for hallucination detection at both the token- and sentence-level in neural sequence generation tasks?
+litsearch_011,"Can you point me to studies discussing methods for evaluating text generation models on various dimensions? I'm particularly interested in models like T5 and FLAN-T5, and how to assess their performance on summary-level and turn-level tasks."
+litsearch_082,"Where can I find a discourse treebank tailored to Chinese newswire articles that's large enough to make training, development, and test splits?"
+litsearch_086,Where can I find guidelines on standard practices for probing machine learning models to discern what information the models have captured without training them on a new task?
+litsearch_097,"Which work should I explore to understand the techniques that expand the scope of open infomation extraction beyond verbs, to include various parts of speech such as nouns and adjectives?"
+litsearch_106,Are there studies that investigate debiasing language models automatically using prompting?
+litsearch_111,Can you suggest research that deals with the multiple input sources in clinical text processing by combining several recurrent modules which are each responsible for a single source of information?
+litsearch_120,Could you recommend a study that examines the intricacies of few-shot relation extraction challenges and introduces an approach integrating both global and local attributes alongside external descriptions of relations?
+litsearch_128,Could you recommend a study that initializes embeddings in multilingual transformer for subwords common with original vocabulary with original embeddings?
+litsearch_232,"Could you suggest research that investigates aspect-based sentiment analysis across different languages, incorporating methods such as code-switching of aspect terms?"
+litsearch_247,Could you suggest research that shows multilingual language models can understand plural/singular verb agreement across multiple languages?
+litsearch_266,"Have any research papers explored methods to improve BERT's efficiency on long-text tasks, such as early exiting or self-distillation strategies?"
+litsearch_278,"I know about prompt tuning, but have any works tried learning embeddings that are inputted to every transformer layer in a language model?"
+litsearch_319,What research has been conducted on determining the ideal segment length for unsupervised keyphrase extraction?
+litsearch_324,What research has been conducted on the impact of intervening at intermediate layers in pretrained language models to alter the resulting text?
+litsearch_350,ould you direct me to research that shows that the transfer of specialized knowledge between various ABSA tasks if trained under the same paradigm?
+litsearch_356,Give me a paper proposing to circumvent a single-truth target in training generative language models.
+litsearch_379,Is there a paper that uses the tree structure of math equations in autoregressive language models?
+litsearch_387,Is there any paper leverages knowledge distillation of language models for textual out-of-distribution detection or anomaly detection?
+litsearch_399,"Is there any paper that investigates backdoor attacks across various types of tasks, not limited to classification, in language models?"
+litsearch_420,"Is there such a reading comprehension dataset in understanding a snippet from a long story book, while it requires to integrate the necessary long history texts before the snippet to full understand it?"
+litsearch_441,Which paper enables interactive semantic parsing by training an error correction model with simulated human feedback instead of human annotations?
+litsearch_466,Which paper first used structural information for coherence modeling?
+litsearch_491,Which paper surveyed the datasets and tasks of asking clarification questions in conversational systems??
+litsearch_501,Which was the first paper to explore the online adaptation of neural MT metrics for use during the inference stage?
+litsearch_509,Are there any papers that study whether you can identify if a LLM has been instructed to hide some information?
+litsearch_548,What paper first proposed a robust perceptual similarity metric with certificates?
+litsearch_560,What research first proposed a new kind of cascaded diffusion of a Markov process?
+litsearch_572,Which paper examined the scalability of instruction-tuning with respect to Mixture of Expert models?
+litsearch_573,Which paper first applied the chain of thought concepts in 3D localization problem?

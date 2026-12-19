@@ -30,9 +30,7 @@ if args.orchestrator:
     settings["orchestrator"] = args.orchestrator
 
 if args.query:
-    results, state = run(args.query, settings)
-    for step in state.trace:
-        print(f"  [{step['tool']}] {step['note']}")
+    results, state = run(args.query, {**settings, "show_steps": True})
     for rank, paper in enumerate(results, 1):
         print(f"{rank:3}. ({paper['score']}) {paper['title']} ({paper['year']})  id={paper['corpus_id']}\n       {paper['reason']}")
     print("calls:", stats)

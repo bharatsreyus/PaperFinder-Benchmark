@@ -20,6 +20,7 @@ import json
 import os
 import sqlite3
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -31,6 +32,7 @@ MIN_SECONDS_BETWEEN_ASTA_CALLS = 0.15  # the Asta key allows 10 requests per sec
 MAX_TRIES = 3
 
 _db = None
+_db_lock = threading.Lock()  # LLM calls may run side by side, the cache file is shared
 _last_asta_call = 0.0
 stats = {"asta_calls": 0, "llm_calls": 0, "cache_hits": 0}
 
@@ -38,18 +40,20 @@ stats = {"asta_calls": 0, "llm_calls": 0, "cache_hits": 0}
 def _cached(kind: str, request: dict, fetch):
     """Return the stored answer for this exact request, or fetch and store it."""
     global _db
-    if _db is None:
-        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        _db = sqlite3.connect(CACHE_PATH)
-        _db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT)")
     key = hashlib.sha256(json.dumps([kind, request], sort_keys=True).encode()).hexdigest()
-    row = _db.execute("SELECT value FROM cache WHERE key = ?", (key,)).fetchone()
+    with _db_lock:
+        if _db is None:
+            CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+            _db = sqlite3.connect(CACHE_PATH, check_same_thread=False)
+            _db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT)")
+        row = _db.execute("SELECT value FROM cache WHERE key = ?", (key,)).fetchone()
     if row:
         stats["cache_hits"] += 1
         return json.loads(row[0])
     value = fetch()
-    _db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, json.dumps(value)))
-    _db.commit()
+    with _db_lock:
+        _db.execute("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, json.dumps(value)))
+        _db.commit()
     return value
 
 

@@ -1,0 +1,9 @@
+{
+  "run_id": "dev_paperfinder_router_litsearch",
+  "benchmark": "litsearch",
+  "system": "paperfinder_router",
+  "results": "data/converted/paperfinder_router_litsearch_dev.jsonl",
+  "dataset": "litsearch-data/litsearch_queries.jsonl",
+  "only_answered": true,
+  "notes": "Tuning set: 30 seeded LitSearch questions (seed 2026) that are NOT in the 50-question sample. Used to tune the agent, never reported as a result."
+}

@@ -13,13 +13,16 @@ The fixed router and the LLM agent (agent.py) both call these same functions.
 """
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 from .clients import asta, chat_json
 
 PAPER_FIELDS = "title,corpusId,abstract,year,venue,citationCount,authors"
 DEFAULTS = {
-    "max_judged": 150,          # most papers the LLM may judge per question
+    "max_judged": 240,          # most papers the LLM may judge per question
+    "judged_per_round": 80,     # most papers judged in one judging step, so later rounds keep some budget
+    "parallel_llm_calls": 8,    # judging requests sent side by side
     "results_per_search": 30,   # papers asked from each search call
     "citation_seeds": 5,        # how many top papers get their citations followed
     "max_results": 100,         # longest list we return
@@ -47,6 +50,8 @@ class State:
 
     def log(self, tool, note):
         self.trace.append({"tool": tool, "note": note})
+        if self.config.get("show_steps"):
+            print(f"  [{tool}] {note}", flush=True)
 
 
 # ---------------------------------------------------------------- helpers
@@ -147,7 +152,9 @@ title_guess: for known_paper, your best guess of the paper's exact title. Otherw
 authors: author names mentioned, else [].
 year_from, year_to: publication year limits if stated, else null.
 keyword_query: 3 to 8 keywords for a search engine.
-criteria: 1 to 4 short conditions a paper must meet to be a good answer.
+criteria: 1 to 4 short conditions a paper must meet, taken only from what the user wrote.
+          Do not add conditions the user did not ask for. Read terms broadly, the way a researcher
+          would (for example "large language models" includes BERT-style pre-trained models).
 
 Request: {state.query}""", ANALYSIS_SCHEMA)
     state.log("analyze", f"type={state.analysis['type']}, criteria={state.analysis['criteria']}")
@@ -263,12 +270,12 @@ JUDGE_SCHEMA = {
 
 def judge_relevance(state: State, batch_size: int = 8) -> None:
     """LLM scores the not-yet-judged candidates, strongest search hits first, within the budget."""
-    budget = state.setting("max_judged") - len(state.judged())
+    budget = min(state.setting("judged_per_round"), state.setting("max_judged") - len(state.judged()))
     waiting = sorted((p for p in state.papers.values() if p["score"] is None), key=lambda p: -p["rank_score"])[:max(budget, 0)]
     _fill_details(state, [p["corpus_id"] for p in waiting if not p["abstract"]])
     criteria = "\n".join(f"- {c}" for c in state.analysis.get("criteria", []))
-    for start in range(0, len(waiting), batch_size):
-        batch = waiting[start:start + batch_size]
+
+    def judge_batch(batch):
         listing = "\n\n".join(_describe(paper, number) for number, paper in enumerate(batch))
         answer = chat_json(f"""A user wants: {state.query}
 
@@ -289,6 +296,10 @@ Give a reason of at most 15 words. Judge only from the text shown.
         for paper in batch:
             if paper["score"] is None:
                 paper.update(score=0, reason="not judged by the model")
+
+    batches = [waiting[start:start + batch_size] for start in range(0, len(waiting), batch_size)]
+    with ThreadPoolExecutor(state.setting("parallel_llm_calls")) as pool:
+        list(pool.map(judge_batch, batches))
     state.log("judge_relevance", f"judged {len(waiting)}, relevant so far {len(state.relevant())}")
 
 
