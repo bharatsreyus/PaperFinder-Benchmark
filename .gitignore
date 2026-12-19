@@ -19,3 +19,6 @@ logs/
 
 # Data bundles for upload to the cluster (derived from gated data)
 deltaai_upload*.zip
+
+# Paper Finder agent: cached API and LLM answers
+.cache/

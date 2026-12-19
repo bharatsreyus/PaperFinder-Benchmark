@@ -1,0 +1,14 @@
+{
+  "run_id": "exp_009_paperfinder_router_litsearch_sample",
+  "system": "paperfinder_router",
+  "queries": "data/manual/litsearch_sample.csv",
+  "output": "data/converted/paperfinder_router_litsearch_sample.jsonl",
+  "agent": {
+    "orchestrator": "router",
+    "rounds": 2,
+    "use_citations": true,
+    "use_gap_check": true,
+    "max_judged": 150,
+    "max_results": 100
+  }
+}
