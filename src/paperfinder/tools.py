@@ -20,9 +20,10 @@ from .clients import asta, chat_json
 
 PAPER_FIELDS = "title,corpusId,abstract,year,venue,citationCount,authors"
 DEFAULTS = {
-    "max_judged": 240,          # most papers the LLM may judge per question
-    "judged_per_round": 80,     # most papers judged in one judging step, so later rounds keep some budget
+    "max_judged": 300,          # most papers the LLM may judge per question
+    "judged_per_round": 100,    # most papers judged in one judging step, so later rounds keep some budget
     "parallel_llm_calls": 8,    # judging requests sent side by side
+    "parallel_searches": 4,     # Asta searches sent side by side (the key allows 10 per second)
     "results_per_search": 30,   # papers asked from each search call
     "citation_seeds": 5,        # how many top papers get their citations followed
     "max_results": 100,         # longest list we return
@@ -85,34 +86,39 @@ def _date_range(state: State) -> str:
     return f"{start}:{end}" if start or end else ""
 
 
-def _keyword_search(state: State, query: str, source: str) -> None:
-    papers = asta("search_papers_by_relevance", keyword=query, fields=PAPER_FIELDS,
-                  limit=state.setting("results_per_search"), publication_date_range=_date_range(state))
-    for rank, paper in enumerate(papers):
-        _add(state, paper, source, rank)
+def _search(state: State, kind: str, query: str) -> list[dict]:
+    """One search call. kind is "keyword" (titles and abstracts) or "snippet" (inside paper bodies)."""
+    if kind == "keyword":
+        return asta("search_papers_by_relevance", keyword=query, fields=PAPER_FIELDS,
+                    limit=state.setting("results_per_search"), publication_date_range=_date_range(state))
+    return asta("snippet_search", query=query, limit=state.setting("results_per_search"))["data"]
 
 
-def _snippet_search(state: State, query: str, source: str) -> None:
-    """Search inside paper bodies. Papers cited inside a matching passage are remembered too."""
-    args = {"query": query, "limit": state.setting("results_per_search")}
-    if state.setting("published_before"):
-        args["inserted_before"] = state.setting("published_before")
-    for rank, hit in enumerate(asta("snippet_search", **args)["data"]):
-        _add(state, hit["paper"], source, rank, hit["snippet"]["text"])
-        for mention in (hit["snippet"].get("annotations") or {}).get("refMentions") or []:
-            cited = mention.get("matchedPaperCorpusId")
-            if cited:
-                state.analysis.setdefault("cited_in_snippets", {}).setdefault(str(cited), 0)
-                state.analysis["cited_in_snippets"][str(cited)] += 1
+def _run_searches(state: State, searches: list[tuple[str, str]]) -> None:
+    """Run (kind, query) searches side by side, then add their hits to the candidate pool in order."""
+    with ThreadPoolExecutor(state.setting("parallel_searches")) as pool:
+        all_hits = list(pool.map(lambda search: _search(state, *search), searches))
+    for (kind, query), hits in zip(searches, all_hits):
+        for rank, hit in enumerate(hits):
+            if kind == "keyword":
+                _add(state, hit, f"keyword: {query}", rank)
+                continue
+            _add(state, hit["paper"], f"snippet: {query}", rank, hit["snippet"]["text"])
+            # Papers cited inside a matching passage are remembered: they are often relevant too.
+            for mention in (hit["snippet"].get("annotations") or {}).get("refMentions") or []:
+                if mention.get("matchedPaperCorpusId"):
+                    cited = state.analysis.setdefault("cited_in_snippets", {})
+                    cited[str(mention["matchedPaperCorpusId"])] = cited.get(str(mention["matchedPaperCorpusId"]), 0) + 1
 
 
 def _fill_details(state: State, corpus_ids: list[str]) -> None:
     """Fetch title, abstract, year and venue for papers we only know by ID or title."""
     for start in range(0, len(corpus_ids), 100):
         batch = corpus_ids[start:start + 100]
-        for paper in asta("get_paper_batch", ids=[f"CorpusId:{i}" for i in batch], fields=PAPER_FIELDS):
-            if paper:
-                record = state.papers[str(paper["corpusId"])]
+        answers = asta("get_paper_batch", ids=[f"CorpusId:{i}" for i in batch], fields=PAPER_FIELDS)
+        for corpus_id, paper in zip(batch, answers):  # answers come back in the order asked; a merged paper
+            if paper:                                 # can carry a different ID, so match by position
+                record = state.papers[corpus_id]
                 record.update(title=paper.get("title") or record["title"], abstract=paper.get("abstract") or "",
                               year=paper.get("year"), venue=paper.get("venue") or "",
                               citations=paper.get("citationCount") or 0,
@@ -120,7 +126,9 @@ def _fill_details(state: State, corpus_ids: list[str]) -> None:
 
 
 def _describe(paper: dict, number: int) -> str:
-    text = paper["abstract"][:1200] or " ... ".join(paper["snippets"])[:800] or "(no abstract)"
+    text = paper["abstract"][:1200] or "(no abstract)"
+    if paper["snippets"]:  # passages from inside the paper that matched a search: details abstracts leave out
+        text += "\nPassages from the paper: " + " ... ".join(paper["snippets"])[:800]
     authors = ", ".join(paper["authors"][:6])
     return f"[{number}] {paper['title']} ({paper['year']}, {paper['venue'] or 'venue unknown'}; {authors})\n{text}"
 
@@ -167,8 +175,7 @@ def find_known_paper(state: State) -> None:
             _add(state, asta("search_paper_by_title", title=title, fields=PAPER_FIELDS), "title_match")
         except RuntimeError:
             pass  # no paper with that title
-    _keyword_search(state, state.analysis["keyword_query"], "keyword")
-    _snippet_search(state, state.query, "snippet")
+    _run_searches(state, [("keyword", state.analysis["keyword_query"]), ("snippet", state.query)])
     state.log("find_known_paper", f"{len(state.papers)} candidates")
 
 
@@ -200,7 +207,12 @@ QUERIES_SCHEMA = {"type": "object", "properties": {"queries": {"type": "array", 
 
 def search_topic(state: State, queries: list[str] | None = None) -> None:
     """Search the topic with several phrasings, by keywords and inside paper bodies."""
+    titles = []
     if not queries:
+        titles = chat_json(f"""Name up to 5 existing research papers that you already know and that may be what
+this request is looking for. Give only their exact titles. If you know none, return an empty list.
+
+Request: {state.query}""", QUERIES_SCHEMA)["queries"][:5]
         queries = chat_json(f"""Write 4 different search queries to find papers for this request.
 Make 2 short keyword queries using different terminology (synonyms, the field's own jargon)
 and 2 full sentences describing what such a paper does, as it might appear in an abstract.
@@ -208,11 +220,13 @@ and 2 full sentences describing what such a paper does, as it might appear in an
 Request: {state.query}""", QUERIES_SCHEMA)["queries"][:5]
         queries.append(state.query)
     before = len(state.papers)
-    for query in queries:
-        if len(query.split()) <= 8:
-            _keyword_search(state, query, f"keyword: {query}")
-        _snippet_search(state, query, f"snippet: {query}")
-    state.log("search_topic", f"{len(queries)} queries, {len(state.papers) - before} new candidates")
+    searches = [("snippet", query) for query in queries]
+    searches += [("keyword", query) for query in queries if len(query.split()) <= 8]  # keyword search suits short queries
+    searches += [("keyword", title) for title in titles]  # a wrong guess is harmless: the judge filters it out
+    if state.analysis.get("keyword_query") and not state.papers:  # first search of this question
+        searches.append(("keyword", state.analysis["keyword_query"]))
+    _run_searches(state, searches)
+    state.log("search_topic", f"{len(queries)} queries, {len(titles)} known titles, {len(state.papers) - before} new candidates")
 
 
 PICK_SCHEMA = {"type": "object", "properties": {"relevant": {"type": "array", "items": {"type": "integer"}}},
@@ -227,19 +241,25 @@ def expand_citations(state: State) -> None:
     """
     seeds = [p for p in state.relevant() if not p.get("expanded")][:state.setting("citation_seeds")]
     before = len(state.papers)
-    for seed in seeds:
-        seed["expanded"] = True
+
+    def connected_papers(seed):
+        """All papers linked to the seed by a citation, each with the text the LLM will see."""
         seed_id = f"CorpusId:{seed['corpus_id']}"
-        options = []  # (paper, text shown to the LLM)
-        for citation in asta("get_citations", paper_id=seed_id, fields="title,corpusId,year,contexts", limit=60,
-                             publication_date_range=_date_range(state)):
-            sentence = (citation.get("contexts") or ["(citing sentence not available)"])[0][:300]
-            options.append((citation["citingPaper"], f"{citation['citingPaper'].get('title')} | cites it here: {sentence}"))
-        references = asta("get_paper", paper_id=seed_id, fields="references.corpusId,references.title").get("references") or []
-        options += [(ref, f"{ref.get('title')} | is cited by it") for ref in references[:60]]
-        options = [(paper, text) for paper, text in options if paper.get("corpusId") and str(paper["corpusId"]) not in state.papers]
+        options = []
+        try:  # Asta fails on a few papers: skip that seed's links instead of failing the whole question
+            for citation in asta("get_citations", paper_id=seed_id, fields="title,corpusId,year,contexts", limit=60,
+                                 publication_date_range=_date_range(state)):
+                sentence = (citation.get("contexts") or ["(citing sentence not available)"])[0][:300]
+                options.append((citation["citingPaper"], f"{citation['citingPaper'].get('title')} | cites it here: {sentence}"))
+            references = asta("get_paper", paper_id=seed_id, fields="references.corpusId,references.title").get("references") or []
+            options += [(ref, f"{ref.get('title')} | is cited by it") for ref in references[:60]]
+        except RuntimeError as error:
+            state.log("expand_citations", f"skipped links of {seed['corpus_id']}: {str(error)[:80]}")
+        return [(paper, text) for paper, text in options if paper.get("corpusId") and str(paper["corpusId"]) not in state.papers]
+
+    def pick_relevant(seed, options):
         if not options:
-            continue
+            return []
         listing = "\n".join(f"[{n}] {text}" for n, (_, text) in enumerate(options))
         picked = chat_json(f"""A user wants: {state.query}
 
@@ -249,9 +269,15 @@ by the sentence in which the citation is made: a citation about an unrelated sid
 Return an empty list if none fit.
 
 {listing}""", PICK_SCHEMA)["relevant"]
-        for number in picked:
-            if 0 <= number < len(options):
-                _add(state, options[number][0], f"citation of {seed['corpus_id']}")
+        return [options[n][0] for n in picked if 0 <= n < len(options)]
+
+    with ThreadPoolExecutor(state.setting("parallel_searches")) as pool:
+        options_per_seed = list(pool.map(connected_papers, seeds))
+        picked_per_seed = list(pool.map(pick_relevant, seeds, options_per_seed))
+    for seed, picked in zip(seeds, picked_per_seed):
+        seed["expanded"] = True
+        for paper in picked:
+            _add(state, paper, f"citation of {seed['corpus_id']}")
     for corpus_id, count in state.analysis.get("cited_in_snippets", {}).items():
         if count >= 2:  # cited in two or more passages that matched the request
             _add(state, {"corpusId": corpus_id}, "cited in matching passages")
@@ -270,9 +296,15 @@ JUDGE_SCHEMA = {
 
 def judge_relevance(state: State, batch_size: int = 8) -> None:
     """LLM scores the not-yet-judged candidates, strongest search hits first, within the budget."""
-    budget = min(state.setting("judged_per_round"), state.setting("max_judged") - len(state.judged()))
-    waiting = sorted((p for p in state.papers.values() if p["score"] is None), key=lambda p: -p["rank_score"])[:max(budget, 0)]
+    waiting = [p for p in state.papers.values() if p["score"] is None]
     _fill_details(state, [p["corpus_id"] for p in waiting if not p["abstract"]])
+    cutoff_year = int(state.setting("published_before")[:4] or 9999)  # snippet search has no date filter, so check here
+    for paper in waiting:  # done before the budget is spent, so too-new papers do not use it up
+        if (paper["year"] or 0) > cutoff_year:
+            paper.update(score=0, reason="published after the cutoff date")
+    used = sum(p["reason"] != "published after the cutoff date" for p in state.judged())
+    budget = min(state.setting("judged_per_round"), state.setting("max_judged") - used)
+    waiting = sorted((p for p in waiting if p["score"] is None), key=lambda p: -p["rank_score"])[:max(budget, 0)]
     criteria = "\n".join(f"- {c}" for c in state.analysis.get("criteria", []))
 
     def judge_batch(batch):
@@ -287,7 +319,9 @@ Score each paper below:
 2 = clearly relevant, meets most conditions
 1 = related to the subject but not what was asked
 0 = not relevant
-Give a reason of at most 15 words. Judge only from the text shown.
+Give a reason of at most 15 words. Use the text shown and also what you already know about the paper.
+The text is just an abstract (sometimes missing) and a few passages: when a paper fits the subject and
+the text does not say whether a detailed condition holds, assume it probably does and give 2, not 1.
 
 {listing}""", JUDGE_SCHEMA)
         for judgement in answer["judgements"]:
@@ -318,15 +352,39 @@ would find the missing papers. If the list already covers the request well, retu
     return queries
 
 
+RATE_SCHEMA = {
+    "type": "object",
+    "properties": {"judgements": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"number": {"type": "integer"}, "reason": {"type": "string"}, "score": {"type": "integer"}},
+        "required": ["number", "reason", "score"]}}},
+    "required": ["judgements"],
+}
+
+
 def finish(state: State) -> list[dict]:
-    """The final ranked list: best score first, then how strongly the searches agreed on the paper."""
-    kind = state.analysis.get("type")
-    if kind == "known_paper":
-        results = state.relevant(min_score=3)[:3] or state.relevant()[:1]
-    elif kind == "metadata":
+    """The final ranked list: the LLM compares the best candidates side by side, the rest follow by score."""
+    if state.analysis.get("type") == "metadata":
         results = state.relevant(min_score=3) or state.relevant()
     else:
         results = state.relevant()
+        near_misses = sorted((p for p in state.judged() if p["score"] == 1), key=lambda p: -p["rank_score"])
+        top = results[:20]
+        top += near_misses[:30 - len(top)]  # the first judge is strict, so strong search hits get a second chance
+        if len(top) > 1:  # scores 0-3 leave many ties, so one more LLM call compares the best candidates
+            listing = "\n\n".join(_describe(paper, number) for number, paper in enumerate(top))
+            answer = chat_json(f"""A user wants: {state.query}
+
+Rate how likely each paper below is the one the user is looking for, from 0 to 10.
+Compare the papers with each other and use the whole scale: give 9 or 10 only to the few best.
+Check every detail of the request. You may also use what you already know about a paper.
+Rate a paper that does what is asked above surveys and above papers that only mention it.
+For each paper give its number, a reason of at most 8 words, and the score. Rate all {len(top)} papers.
+
+{listing}""", RATE_SCHEMA)
+            ratings = {j["number"]: j["score"] for j in answer["judgements"]}
+            order = sorted(range(len(top)), key=lambda n: -ratings.get(n, 0))  # ties keep the earlier order
+            results = [top[n] for n in order] + results[20:]
     results = results[:state.setting("max_results")]
     state.log("finish", f"{len(results)} papers returned out of {len(state.papers)} candidates")
     return results

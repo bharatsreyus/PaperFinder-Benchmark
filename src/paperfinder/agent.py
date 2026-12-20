@@ -22,7 +22,7 @@ def run_router(query: str, config: dict) -> tuple[list[dict], State]:
     elif kind == "metadata":
         tools.search_by_metadata(state)
         tools.judge_relevance(state)
-    if kind == "topic" or not state.relevant():  # also the fallback when the first route found nothing
+    if kind != "metadata" or not state.relevant():  # "which paper did X" questions need the topic search too
         tools.search_topic(state)
         tools.judge_relevance(state)
         for _ in range(config.get("rounds", 2) - 1):

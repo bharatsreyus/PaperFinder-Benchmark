@@ -53,9 +53,11 @@ else:
             row = {"query_id": question["query_id"], "system": config["system"],
                    "results": [{"paper_id": p["corpus_id"], "evidence": p["reason"]} for p in results],
                    "seconds": round(time.time() - started, 1),
-                   "llm_calls": stats["llm_calls"] - calls_before["llm_calls"],
-                   "asta_calls": stats["asta_calls"] - calls_before["asta_calls"],
-                   "trace": state.trace}
+                   **{name: round(stats[name] - calls_before[name], 1) for name in
+                      ("llm_calls", "asta_calls", "llm_seconds", "asta_seconds")},
+                   "trace": state.trace,
+                   # every candidate with its score (None = found but not judged), to see where answers get lost
+                   "candidates": [[p["corpus_id"], p["score"]] for p in state.papers.values()]}
             out.write(json.dumps(row, ensure_ascii=False) + "\n")
             out.flush()
             print(f"{question['query_id']}: {len(results)} papers in {row['seconds']}s", flush=True)

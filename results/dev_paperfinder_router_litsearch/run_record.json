@@ -1,0 +1,24 @@
+{
+  "run_id": "dev_paperfinder_router_litsearch",
+  "created_utc": "2026-12-20T19:29:42+00:00",
+  "git": {
+    "commit": "98762c0070d754ef9911116cb58ebd13bc423dbc",
+    "dirty": true
+  },
+  "config_path": "configs/score_paperfinder_router_litsearch_dev.json",
+  "config": {
+    "run_id": "dev_paperfinder_router_litsearch",
+    "benchmark": "litsearch",
+    "system": "paperfinder_router",
+    "results": "data/converted/paperfinder_router_litsearch_dev.jsonl",
+    "dataset": "litsearch-data/litsearch_queries.jsonl",
+    "only_answered": true,
+    "notes": "Tuning set: 30 seeded LitSearch questions (seed 2026) that are NOT in the 50-question sample. Used to tune the agent, never reported as a result."
+  },
+  "data_sha256": {
+    "data/converted/paperfinder_router_litsearch_dev.jsonl": "878d982f1a89ce62671567a8d778301ec1f83fc6b59471e7a4b8e72a59c9e179",
+    "litsearch-data/litsearch_queries.jsonl": "3061b1e849612ef81559b179cef911341861ca5c4046e6dc37f1c4fe25c9141b"
+  },
+  "python": "3.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

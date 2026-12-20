@@ -34,7 +34,8 @@ MAX_TRIES = 3
 _db = None
 _db_lock = threading.Lock()  # LLM calls may run side by side, the cache file is shared
 _last_asta_call = 0.0
-stats = {"asta_calls": 0, "llm_calls": 0, "cache_hits": 0}
+_asta_lock = threading.Lock()
+stats = {"asta_calls": 0, "llm_calls": 0, "cache_hits": 0, "asta_seconds": 0.0, "llm_seconds": 0.0}
 
 
 def _cached(kind: str, request: dict, fetch):
@@ -64,7 +65,13 @@ def _post(url: str, body: dict, headers: dict, timeout: int = 30) -> str:
     for attempt in range(MAX_TRIES):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=timeout) as response:
-                return response.read().decode()
+                lines = []
+                for line in response:
+                    line = line.decode()
+                    if line.startswith("data: "):  # event stream: the answer is on this line, so stop
+                        return line[6:]            # here and do not wait for the server to hang up
+                    lines.append(line)
+                return "".join(lines)
         except urllib.error.HTTPError as error:
             if error.code != 429 and error.code < 500:
                 raise RuntimeError(f"{url} answered {error.code}: {error.read().decode()[:300]}") from error
@@ -80,17 +87,21 @@ def asta(tool: str, **args):
     """Call one Asta tool, e.g. asta("snippet_search", query="...", limit=20)."""
     def fetch():
         global _last_asta_call
-        time.sleep(max(0.0, _last_asta_call + MIN_SECONDS_BETWEEN_ASTA_CALLS - time.time()))
-        _last_asta_call = time.time()
+        with _asta_lock:  # calls may come from several threads: space them out to respect the rate limit
+            time.sleep(max(0.0, _last_asta_call + MIN_SECONDS_BETWEEN_ASTA_CALLS - time.time()))
+            _last_asta_call = time.time()
         stats["asta_calls"] += 1
         headers = {"Accept": "application/json, text/event-stream"}
         if os.environ.get("ASTA_API_KEY"):
             headers["x-api-key"] = os.environ["ASTA_API_KEY"]
         body = {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": args}}
-        text = _post(ASTA_URL, body, headers)
-        # The server answers as an event stream: the JSON sits on the line starting with "data: ".
-        payload = next((line[6:] for line in text.splitlines() if line.startswith("data: ")), text)
-        result = json.loads(payload)["result"]
+        started = time.time()
+        for attempt in range(MAX_TRIES):  # Asta's own servers fail now and then: ask again before giving up
+            result = json.loads(_post(ASTA_URL, body, headers))["result"]
+            if not result.get("isError"):
+                break
+            time.sleep(2 ** attempt)
+        stats["asta_seconds"] += time.time() - started  # summed over parallel calls
         if result.get("isError"):
             raise RuntimeError(f"Asta tool {tool} failed: {result['content'][0]['text'][:300]}")
         if "structuredContent" in result:
@@ -115,8 +126,14 @@ def chat(messages: list[dict], json_schema: dict | None = None, tools: list[dict
     def fetch():
         stats["llm_calls"] += 1
         headers = {"Authorization": f"Bearer {os.environ.get('LLM_API_KEY') or os.environ.get('HF_TOKEN') or 'none'}"}
+        started = time.time()
         text = _post(os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions", body, headers, timeout=600)
-        return json.loads(text)["choices"][0]["message"]
+        stats["llm_seconds"] += time.time() - started
+        choice = json.loads(text)["choices"][0]
+        if not choice["message"].get("content") and not choice["message"].get("tool_calls"):
+            raise RuntimeError(f"the model gave an empty answer (finish_reason={choice.get('finish_reason')}); "
+                               "if it is a thinking model, switch thinking off with LLM_EXTRA_BODY or raise max_tokens")
+        return choice["message"]
 
     return _cached("chat", body, fetch)
 
