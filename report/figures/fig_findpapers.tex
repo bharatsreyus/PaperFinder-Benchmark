@@ -1,0 +1,22 @@
+% Figure: how Asta Find Papers works (fixed pipeline).
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=3.2mm,
+  llm/.style={draw=llmc!75!black, fill=llmc!14, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=0.62cm},
+  code/.style={draw=black!60, fill=black!6, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=0.62cm},
+  flow/.style={draw=toolc!75!black, fill=toolc!12, rounded corners=2pt, align=center, inner sep=2pt, text width=2.0cm, minimum height=1.25cm, font=\tiny},
+  edge/.style={draw=black!65, line width=0.5pt, -{Latex[length=1.6mm]}},
+]
+\node[code, text width=6.9cm] (q) at (0,0) {User request in plain language};
+\node[llm, text width=6.9cm] (an) at (0,-0.95) {\textbf{Query analyzer} (LLM): intent, filters, sub-criteria};
+\node[code, text width=6.9cm] (pl) at (0,-1.9) {\textbf{Planner} (code): picks one flow};
+\node[flow] (k) at (-2.45,-3.25) {\textbf{Known-paper flow}\\title search, LLM title guess, citing-sentence search};
+\node[flow] (m) at (0,-3.25) {\textbf{Metadata flow}\\author lookup, venue and year filters in code};
+\node[flow] (t) at (2.45,-3.25) {\textbf{Topic flow}\\query rewrites, keyword, dense and snippet search, citations};
+\node[llm, text width=6.9cm] (j) at (0,-4.6) {\textbf{Relevance judge} (LLM): one call per paper, per sub-criterion};
+\node[code, text width=6.9cm] (r) at (0,-5.55) {\textbf{Ranker} (formula): judge score, plus recency or citations};
+\node[code, text width=6.9cm] (o) at (0,-6.5) {Ranked list with a reason for each paper};
+\draw[edge] (q) -- (an); \draw[edge] (an) -- (pl);
+\foreach \n in {k,m,t} { \draw[edge] (pl.south -| \n) -- (\n.north); \draw[edge] (\n.south) -- (\n.south |- j.north); }
+\draw[edge] (j) -- (r); \draw[edge] (r) -- (o);
+\draw[edge, dashed] (j.east) -- ++(0.28,0) |- node[pos=0.25, font=\tiny, inner sep=1pt, rotate=90, anchor=north, yshift=-1pt] {repeat} (t.east);
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Appendix figure: the LLM-driven mode (implemented, not scored).
+\begin{tikzpicture}[
+  font=\scriptsize,
+  bx/.style={rounded corners=2pt, align=center, inner sep=3pt, minimum height=0.95cm},
+  llm/.style={bx, draw=llmc!75!black, fill=llmc!13},
+  code/.style={bx, draw=black!60, fill=black!6},
+  tool/.style={bx, draw=toolc!70!black, fill=toolc!10, text width=2.35cm, minimum height=0.7cm, font=\tiny},
+  edge/.style={draw=black!65, line width=0.6pt, -{Latex[length=1.8mm]}},
+  lab/.style={font=\tiny, inner sep=1.5pt, text=black!80},
+]
+\node[llm, text width=1.9cm] (an) at (0.6,0) {\textbf{analyze}\\[1pt]{\tiny request type and conditions}};
+\node[llm, text width=3.5cm, line width=0.9pt] (pick) at (4.3,0) {\textbf{LLM picks the next tool}\\[1pt]{\tiny It reads the request, the steps so far, the counts, and the 15 best papers found, and answers with a tool, a reason, and its own queries.}};
+\node[tool] (t1) at (8.9,1.2) {\textbf{find\_known\_paper}};
+\node[tool] (t2) at (8.9,0.4) {\textbf{search\_by\_metadata}};
+\node[tool] (t3) at (8.9,-0.4) {\textbf{search\_topic} with the LLM's own queries};
+\node[tool] (t4) at (8.9,-1.2) {\textbf{expand\_citations}};
+\node[llm, text width=1.9cm] (jd) at (12.3,0) {\textbf{judge\_ relevance}\\[1pt]{\tiny score 0--3 per new paper}};
+\node[llm, text width=1.9cm] (fin) at (15.0,0) {\textbf{finish}\\[1pt]{\tiny rate the 30 best 0--10, return the list}};
+\draw[edge] (-1.2,0) -- node[lab, above] {request} (an.west);
+\draw[edge] (an) -- (pick);
+\foreach \t in {t1,t2,t3,t4} {\draw[edge] (pick.east) -- (\t.west); \draw[edge] (\t.east) -- (jd.west);}
+\draw[edge] (jd.south) -- ++(0,-1.35) -| node[lab, pos=0.25, below] {next step (at most 8): the LLM sees the new state} (pick.south);
+\draw[edge] (pick.north) -- ++(0,1.25) -| node[lab, pos=0.25, above] {stop: the LLM chooses \emph{finish}, repeats one tool three times, or reaches 8 steps} (fin.north);
+\end{tikzpicture}

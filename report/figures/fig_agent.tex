@@ -1,0 +1,40 @@
+% Figure: our Paper Finder agent in six stages, with a real example run underneath.
+% Grey = same idea as Find Papers, blue = changed, orange = new (O3).
+\begin{tikzpicture}[
+  font=\scriptsize,
+  stage/.style={rounded corners=2pt, align=center, inner sep=3pt, text width=2.42cm, minimum height=1.72cm, anchor=north},
+  same/.style={stage, draw=black!60, fill=black!6},
+  chg/.style={stage, draw=llmc!75!black, fill=llmc!13},
+  new/.style={stage, draw=newc!80!black, fill=newc!18},
+  ex/.style={align=center, inner sep=2pt, text width=2.5cm, anchor=north, font=\tiny, text=black!85},
+  edge/.style={draw=black!65, line width=0.6pt, -{Latex[length=1.8mm]}},
+  num/.style={circle, fill=black!70, text=white, font=\tiny\bfseries, inner sep=1.2pt},
+]
+\def\dx{2.86}
+\node[same] (s1) at (0*\dx,0) {\textbf{Understand}\\[1pt]{\tiny One LLM call fills a form: request type and 1--4 conditions a paper must meet.}};
+\node[chg]  (s2) at (1*\dx,0) {\textbf{Search}\\[1pt]{\tiny The type starts one flow: \emph{known paper}, \emph{metadata}, or \emph{topic} (4 rewrites, keyword and full-text search).}};
+\node[chg]  (s3) at (2*\dx,0) {\textbf{Judge}\\[1pt]{\tiny The LLM reads each new candidate and scores it 0--3. Score $\ge 2$ means relevant.}};
+\node[chg]  (s4) at (3*\dx,0) {\textbf{Dig deeper}\\[1pt]{\tiny Follow citations of the 5 best papers. Ask the LLM what is still missing and search for it. Judge again.}};
+\node[new]  (s5) at (4*\dx,0) {\textbf{Enough found?}\\[1pt]{\tiny Estimate the share of relevant papers found so far, $\hat c_t$. If $\hat c_t \ge 0.8$: stop.}};
+\node[chg]  (s6) at (5*\dx,0) {\textbf{Rank, answer}\\[1pt]{\tiny The LLM rates the 30 best side by side from 0 to 10. Return the list with reasons.}};
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5} \draw[edge] (\a.east) -- (\b.west);
+\draw[edge] (s5.east) -- (s6.west);
+\draw[edge, draw=newc!80!black] (s5.north) -- ++(0,0.32) -| node[pos=0.25, above, font=\tiny, text=newc!55!black, inner sep=1.5pt] {below 0.8: another round} (s4.north);
+\foreach \n/\i in {s1/1,s2/2,s3/3,s4/4,s5/5,s6/6} \node[num] at ([xshift=6pt,yshift=-6pt]\n.north west) {\i};
+% example strip
+\node[anchor=north west, font=\tiny\bfseries, text=black!70] (exl) at ([xshift=-1.33cm,yshift=-0.12cm]s1.south west |- s1.south) {};
+\draw[black!30, line width=0.4pt] ([xshift=-1.3cm,yshift=-0.1cm]s1.south) -- ([xshift=1.3cm,yshift=-0.1cm]s6.south);
+\node[ex] at ([yshift=-0.16cm]s1.south) {\textbf{Example.} ``studies on post-hoc hallucination detection at token and sentence level'' $\to$ type \emph{topic}, 4 conditions};
+\node[ex] at ([yshift=-0.16cm]s2.south) {5 queries find\\122 candidates};
+\node[ex] at ([yshift=-0.16cm]s3.south) {58 judged,\\24 relevant};
+\node[ex] at ([yshift=-0.16cm]s4.south) {Round 2: $+$144 candidates, 53 relevant.\\Round 3: $+$97 candidates, 83 relevant};
+\node[ex] at ([yshift=-0.16cm]s5.south) {Round 2: 53 of about 96 (55\%), go on.\\Round 3: 83 of about 104 (80\%), stop};
+\node[ex] at ([yshift=-0.16cm]s6.south) {93 papers returned; the benchmark's answer paper is at rank 1};
+% legend
+\node[draw=black!60, fill=black!6, rounded corners=1pt, minimum width=0.3cm, minimum height=0.22cm, anchor=west] (l1) at ([xshift=-1.25cm,yshift=0.42cm]s1.north) {};
+\node[font=\tiny, anchor=west] (l1t) at (l1.east) {as in Find Papers};
+\node[draw=llmc!75!black, fill=llmc!13, rounded corners=1pt, minimum width=0.3cm, minimum height=0.22cm, anchor=west] (l2) at ([xshift=3mm]l1t.east) {};
+\node[font=\tiny, anchor=west] (l2t) at (l2.east) {changed by us};
+\node[draw=newc!80!black, fill=newc!18, rounded corners=1pt, minimum width=0.3cm, minimum height=0.22cm, anchor=west] (l3) at ([xshift=3mm]l2t.east) {};
+\node[font=\tiny, anchor=west] at (l3.east) {new (O3)};
+\end{tikzpicture}

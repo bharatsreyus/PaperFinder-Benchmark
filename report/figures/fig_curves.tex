@@ -1,0 +1,41 @@
+% Figure: three curves. All numbers are typed in below, so they are easy to update.
+\pgfplotsset{
+  small plot/.style={width=5.6cm, height=3.75cm, tick label style={font=\tiny}, label style={font=\scriptsize},
+    title style={font=\scriptsize\bfseries, yshift=-4pt}, legend style={font=\tiny, draw=black!30, inner sep=1.5pt, row sep=-2pt},
+    legend cell align=left, grid=major, grid style={black!10}, axis line style={black!60}, tick style={black!60},
+    every axis plot/.append style={line width=0.9pt, mark size=1.4pt}},
+}
+\begin{tikzpicture}
+% (a) Recall@k on the 50 LitSearch questions
+\begin{axis}[small plot, name=a, title={(a) LitSearch: recall at rank $k$},
+  xlabel={$k$ (top-$k$ results kept)}, ylabel={Recall@$k$}, xmin=1, xmax=20, ymin=0, ymax=1.05,
+  xtick={1,5,10,15,20}, ytick={0,0.2,0.4,0.6,0.8,1.0}]
+\addplot[color=oursc, mark=*] coordinates {(1,0.64)(2,0.68)(3,0.72)(4,0.76)(5,0.82)(6,0.84)(7,0.84)(8,0.86)(9,0.86)(10,0.86)(11,0.86)(12,0.86)(13,0.86)(14,0.86)(15,0.86)(16,0.86)(17,0.86)(18,0.86)(19,0.86)(20,0.86)};
+\addplot[color=astac, mark=square*] coordinates {(1,0.30)(2,0.38)(3,0.48)(4,0.60)(5,0.68)(6,0.74)(7,0.76)(8,0.78)(9,0.80)(10,0.80)(11,0.80)(12,0.80)(13,0.80)(14,0.80)(15,0.82)(16,0.84)(17,0.84)(18,0.84)(19,0.86)(20,0.86)};
+\addplot[color=gsc, mark=triangle*] coordinates {(1,0.28)(2,0.32)(3,0.36)(4,0.38)(5,0.38)(6,0.38)(7,0.38)(8,0.38)(9,0.38)(10,0.38)(11,0.38)(12,0.38)(13,0.38)(14,0.38)(15,0.38)(16,0.38)(17,0.38)(18,0.38)(19,0.38)(20,0.38)};
+\node[font=\tiny, text=oursc, anchor=south west] at (axis cs:1.2,0.88) {Our agent};
+\node[font=\tiny, text=astac, anchor=north west] at (axis cs:6.5,0.72) {Find Papers};
+\node[font=\tiny, text=gsc!70!black, anchor=north west] at (axis cs:6.5,0.34) {Google Scholar};
+\end{axis}
+% (b) Tuning on the 30 practice questions
+\begin{axis}[small plot, name=b, at={(a.east)}, anchor=west, xshift=1.25cm, title={(b) Tuning on 30 practice questions},
+  xlabel={Agent version}, ylabel={Score}, ymin=0.3, ymax=0.8, xmin=0.7, xmax=6.3,
+  xtick={1,2,3,4,5,6}, xticklabels={v1,v2,R1,R2,R3,R4}, ytick={0.3,0.4,0.5,0.6,0.7,0.8}, legend pos=south east]
+\addplot[color=oursc, mark=*] coordinates {(1,0.552)(2,0.517)(3,0.600)(4,0.700)(5,0.700)(6,0.667)};
+\addplot[color=astac, mark=square*, dashed] coordinates {(1,0.545)(2,0.478)(3,0.565)(4,0.696)(5,0.696)(6,0.652)};
+\addplot[color=gsc, mark=triangle*, dashed] coordinates {(1,0.571)(2,0.643)(3,0.714)(4,0.714)(5,0.714)(6,0.714)};
+\node[font=\tiny, anchor=south, text=oursc] at (axis cs:4,0.715) {final};
+\draw[oursc, line width=0.6pt] (axis cs:4,0.700) circle[radius=2.6pt];
+\legend{Overall, Specific, Broad}
+\end{axis}
+% (c) Part 3: estimated against actual coverage
+\begin{axis}[small plot, name=c, at={(b.east)}, anchor=west, xshift=1.25cm, title={(c) Part 3: is the estimate right?},
+  xlabel={Search round $t$}, ylabel={Coverage}, ymin=0.3, ymax=1.0, xmin=1.7, xmax=4.3,
+  xtick={2,3,4}, ytick={0.4,0.6,0.8,1.0}, legend pos=south east]
+\addplot[color=newc!85!black, mark=*] coordinates {(2,0.65)(3,0.82)(4,0.88)};
+\addplot[color=black!70, mark=square*] coordinates {(2,0.50)(3,0.69)(4,0.86)};
+\addplot[color=black!45, dashed, line width=0.6pt, mark=none] coordinates {(1.7,0.8)(4.3,0.8)};
+\node[font=\tiny, anchor=south west, text=black!60] at (axis cs:1.72,0.8) {target $\theta=0.8$};
+\legend{Estimated $\hat c_t$, Actual share found}
+\end{axis}
+\end{tikzpicture}

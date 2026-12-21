@@ -1,0 +1,12 @@
+% Plot: recall at rank k on the 50 LitSearch questions. Numbers are typed in below.
+\begin{tikzpicture}
+\begin{axis}[small plot, xlabel={$k$ (top-$k$ results kept)}, ylabel={Recall@$k$}, xmin=1, xmax=20, ymin=0, ymax=1.05,
+  xtick={1,5,10,15,20}, ytick={0,0.2,0.4,0.6,0.8,1.0}]
+\addplot[color=oursc, mark=*] coordinates {(1,0.64)(2,0.68)(3,0.72)(4,0.76)(5,0.82)(6,0.84)(7,0.84)(8,0.86)(9,0.86)(10,0.86)(11,0.86)(12,0.86)(13,0.86)(14,0.86)(15,0.86)(16,0.86)(17,0.86)(18,0.86)(19,0.86)(20,0.86)};
+\addplot[color=astac, mark=square*] coordinates {(1,0.30)(2,0.38)(3,0.48)(4,0.60)(5,0.68)(6,0.74)(7,0.76)(8,0.78)(9,0.80)(10,0.80)(11,0.80)(12,0.80)(13,0.80)(14,0.80)(15,0.82)(16,0.84)(17,0.84)(18,0.84)(19,0.86)(20,0.86)};
+\addplot[color=gsc, mark=triangle*] coordinates {(1,0.28)(2,0.32)(3,0.36)(4,0.38)(5,0.38)(6,0.38)(7,0.38)(8,0.38)(9,0.38)(10,0.38)(11,0.38)(12,0.38)(13,0.38)(14,0.38)(15,0.38)(16,0.38)(17,0.38)(18,0.38)(19,0.38)(20,0.38)};
+\node[font=\tiny, text=oursc, anchor=south west, fill=white, inner sep=1pt] at (axis cs:9,0.89) {Our agent};
+\node[font=\tiny, text=astac, anchor=north west] at (axis cs:6.5,0.72) {Find Papers};
+\node[font=\tiny, text=gsc!70!black, anchor=north west] at (axis cs:6.5,0.34) {Google Scholar};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Plot: practice-set score for each agent version.
+\begin{tikzpicture}
+\begin{axis}[small plot, xlabel={Agent version}, ylabel={Score}, ymin=0.3, ymax=0.8, xmin=0.7, xmax=6.3,
+  xtick={1,2,3,4,5,6}, xticklabels={v1,v2,R1,R2,R3,R4}, ytick={0.3,0.4,0.5,0.6,0.7,0.8}, legend pos=south east]
+\addplot[color=tunA, mark=*] coordinates {(1,0.552)(2,0.517)(3,0.600)(4,0.700)(5,0.700)(6,0.667)};
+\addplot[color=tunB, mark=diamond*, densely dashed] coordinates {(1,0.545)(2,0.478)(3,0.565)(4,0.696)(5,0.696)(6,0.652)};
+\addplot[color=tunC, mark=x, densely dotted, mark options={solid}] coordinates {(1,0.571)(2,0.643)(3,0.714)(4,0.714)(5,0.714)(6,0.714)};
+\draw[tunA, line width=0.6pt] (axis cs:4,0.700) circle[radius=2.8pt];
+\node[font=\tiny, anchor=south east, text=tunA] at (axis cs:3.9,0.705) {final agent};
+\legend{Overall, Specific, Broad}
+\end{axis}
+\end{tikzpicture}

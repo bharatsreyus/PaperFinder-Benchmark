@@ -1,103 +1,112 @@
-# PaperFinder Benchmark
+# PaperFinder-Benchmark
 
-**What is this?** A small toolkit that measures how good a tool is at finding research papers.
+Code, configs and results for the report **"Finding Papers Like an Expert: Studying Asta Find Papers,
+Building a Paper Finder Agent, and Teaching It When to Stop"** ([`report/main_v4.pdf`](report/main_v4.pdf)).
 
-We used it to test two existing tools, **Asta Paper Finder** and **Google Scholar**. Next we will build our own paper-finding agent and test it the same way.
+- **Part 1:** a 100-question evaluation set (50 LitSearch + 50 PaperFindingBench) and one scoring
+  pipeline, used to measure Asta Find Papers and Google Scholar.
+- **Part 2:** our own paper-finding agent on one open model (Qwen3.8-27B), tuned on 30 separate
+  practice questions and tested once on the same 100 questions.
+- **Part 3:** the agent estimates how complete its search is (capture-recapture) and keeps searching
+  until about 80% of the relevant papers are estimated to be found.
 
-Full write-up: [`docs/phase1_report.md`](docs/phase1_report.md)
+## Results
 
-## The idea in one picture
+Same questions and same scoring for every system (higher is better).
 
-```mermaid
-flowchart LR
-    Q[A search question] --> S[A tool searches]
-    S --> R[Its list of papers]
-    R --> G[We grade the list]
-    G --> N[A score from 0 to 1]
+| Questions (metric) | n | Our agent | Asta Find Papers | Google Scholar |
+|---|---|---|---|---|
+| LitSearch, specific (Recall@5) | 37 | **0.892** | 0.757 | 0.459 |
+| LitSearch, broad (Recall@20) | 13 | 0.615 | **0.692** | 0.154 |
+| LitSearch, overall | 50 | **0.820** | 0.740 | 0.380 |
+| PaperFindingBench, navigational (F1) | 15 | **0.911** | 0.434 | 0.159 |
+| PaperFindingBench, metadata (F1) | 15 | 0.083 | **0.580** | 0.032 |
+| PaperFindingBench, semantic (LLM-judged) | 20 | 0.331 | **0.387** | 0.092 |
+
+Part 3, on the 20 broad LitSearch questions: stopping at 80% estimated coverage scores 0.700 against
+0.650 for the fixed two rounds, and finds 46% more relevant papers. Every run is one line in
+[`results/experiments.csv`](results/experiments.csv), with its config file and code version.
+
+## How to run
+
+Python 3.10 or newer, no extra packages. Set these environment variables (names only; never put
+keys in files):
+
+| Variable | Value |
+|---|---|
+| `LLM_BASE_URL` | Any OpenAI-compatible endpoint, e.g. `https://router.huggingface.co/v1` |
+| `LLM_MODEL` | e.g. `Qwen/Qwen3.8-27B` |
+| `HF_TOKEN` or `LLM_API_KEY` | Key for that endpoint |
+| `LLM_EXTRA_BODY` | Optional, e.g. `{"reasoning":{"enabled":false}}` to switch thinking off |
+| `ASTA_API_KEY` | Optional key for the Asta corpus tools (higher rate limits) |
+
+```
+python scripts/check_llm.py                                   # check the LLM endpoint
+python scripts/serve.py                                       # web page: open http://127.0.0.1:8000
+python scripts/run_agent.py --query "papers on ..."           # one question on the command line
+python scripts/run_agent.py --config configs/agent_litsearch_sample.json             # a benchmark sample
+python scripts/score.py --config configs/score_paperfinder_router_litsearch_sample.json
+python scripts/run_agent.py --config configs/part3_agent_coverage.json                # Part 3
 ```
 
-We ask each tool the same questions, grade its answers the same way, and compare the scores.
+A new question takes a few minutes, mostly waiting for the search service. Every search and LLM
+answer is cached in `.cache/`, so a repeated question returns in seconds.
 
-## The questions
-
-We use two public sets of test questions.
-
-| Set | What the questions look like | How answers are graded |
-|---|---|---|
-| **PaperFindingBench** | "Find this exact paper", "Find papers by these authors", "Find papers about this topic" | Against a known answer list. For topic questions, an AI judge reads each paper |
-| **LitSearch** | Questions a researcher would ask while writing a paper | Against a known answer list |
-
-## Results so far
-
-Higher is better. 1.0 would be perfect.
-
-| Test | Asta | Google Scholar |
-|---|---|---|
-| LitSearch, overall | **0.74** | 0.38 |
-| PaperFindingBench, find an exact paper | **0.43** | 0.16 |
-| PaperFindingBench, find by author or venue | **0.58** | 0.03 |
-| PaperFindingBench, find by topic | **0.39** | 0.09 |
-
-Asta wins everywhere. These are the scores our own agent has to beat.
-
-These come from a random sample of 50 questions per set, so treat small differences with care.
-
-## The AI judge
-
-Topic questions have no fixed answer list, so a language model reads each paper and decides how relevant it is. The benchmark's authors used GPT-4o. We use an open model, **Qwen3.8-27B**, running on a university GPU cluster, with the same instructions.
-
-We checked it against 1,000 of GPT-4o's own decisions. It gives the same "relevant or not" verdict 95% of the time, and it is a little stricter than GPT-4o.
-
-## What is in this folder
-
-| Folder | What it holds |
-|---|---|
-| `src/paperbench/` | The grading code |
-| `scripts/` | Commands you run. Each one reads a settings file |
-| `configs/` | Settings files, one per experiment |
-| `results/` | Scores for every experiment, plus `experiments.csv`, the log of all runs |
-| `data/manual/` | The sampled questions and what the websites returned |
-| `jobs/` | The job file for the GPU cluster |
-| `tests/` | Checks that the grading code is correct |
-| `docs/` | The plan and the report |
-
-## Try it yourself
-
-You need Python 3.10 or newer. Nothing else to install for grading.
-
-**1. Check the code works**
-
-    python -m unittest discover -s tests
-
-**2. Get the test questions.** They are not stored here because of their license. Accept the terms for `allenai/asta-bench` and `allenai/asta-bench-submissions` on Hugging Face, then:
+**Benchmark data** (needed only to run or score the benchmarks; not stored here because of its
+license). Accept the terms for `allenai/asta-bench` and `allenai/asta-bench-submissions` on Hugging
+Face, then:
 
     pip install huggingface_hub
     python -c "from huggingface_hub import login; login()"
-    python -c "from huggingface_hub import snapshot_download; snapshot_download('allenai/asta-bench-submissions', repo_type='dataset', allow_patterns=['1.0.0-dev1/test/aryeh_tiktinsky_ai2_Asta_Paper_Finder_2025-08-07T19-03-14/*paper-finder-test*'], local_dir='astabench-data/astabenc-data/submissions')"
     python -c "from huggingface_hub import snapshot_download; snapshot_download('allenai/asta-bench', repo_type='dataset', allow_patterns=['tasks/paper_finder_bench/*'], local_dir='astabench-data/astabenc-data/benchmark')"
+    python -c "from huggingface_hub import snapshot_download; snapshot_download('allenai/asta-bench-submissions', repo_type='dataset', allow_patterns=['1.0.0-dev1/test/aryeh_tiktinsky_ai2_Asta_Paper_Finder_2025-08-07T19-03-14/*paper-finder-test*'], local_dir='astabench-data/astabenc-data/submissions')"
     python -c "from huggingface_hub import snapshot_download; snapshot_download('princeton-nlp/LitSearch', repo_type='dataset', allow_patterns=['query/*'], local_dir='litsearch-data')"
 
-`litsearch-data/litsearch_queries.jsonl` is the LitSearch query file converted to JSON lines, with a `query_id` (`litsearch_000`, ...) added in file order.
-
-**3. Grade Asta's published answers**
+`litsearch-data/litsearch_queries.jsonl` is the LitSearch query file as JSON lines, with a `query_id`
+(`litsearch_000`, ...) added in file order. To score Ai2's published Find Papers run (Part 1; this
+also checks our scorer against Ai2's own scores):
 
     python scripts/convert_asta_log.py --config configs/convert_asta_paperfinding_test.json
     python scripts/score.py --config configs/score_asta_paperfinding_test.json
 
-The score appears on screen and in `results/`. This step also checks our grading against the benchmark authors' own scores, and stops if they differ.
+Semantic PaperFindingBench questions are graded by an LLM judge on a GPU: see
+[`docs/deltaai_grading_steps.md`](docs/deltaai_grading_steps.md).
 
-**4. Grade topic questions with the AI judge** (needs a GPU; we used NCSA DeltaAI)
+Tests: `python -m unittest discover -s tests`
 
-    python scripts/extract_judge_reference.py --config configs/judge_reference_asta_test.json
-    python scripts/build_judge_tasks.py --config configs/judge_tasks_asta_paperfinding_sample.json
-    sbatch --account=YOUR_ACCOUNT jobs/deltaai_judge.sbatch configs/judge_run_agreement.json configs/judge_run_asta_paperfinding_sample.json
-    python scripts/judge_agreement.py --config configs/judge_agreement.json
-    python scripts/score_semantic.py --config configs/score_asta_paperfinding_sample_semantic.json
+## Repository
 
-One-time cluster setup: `python3 -m venv judge-env; source judge-env/bin/activate; pip install vllm` in your project storage folder, and `mkdir -p logs` in this folder.
+| Folder | Contents |
+|---|---|
+| `src/paperfinder/` | The agent: clients (Asta tools, LLM, cache), tools, router |
+| `src/paperbench/` | Scoring and the LLM judge |
+| `scripts/` | Commands: `run_agent.py`, `serve.py`, `score.py`, `check_llm.py`, judge and data scripts |
+| `configs/` | One settings file per experiment |
+| `results/` | Scores of every run and `experiments.csv` |
+| `data/manual/` | The sampled question lists and Google Scholar / Asta captures |
+| `jobs/` | GPU cluster job for the judge |
+| `docs/` | Notes behind the report |
+| `report/` | The report (LaTeX and PDF) |
 
-## How we keep results trustworthy
+More detail: [`docs/agent_evaluation_log.md`](docs/agent_evaluation_log.md) (tuning and results),
+[`docs/part3_coverage.md`](docs/part3_coverage.md) (Part 3), [`docs/demo_script.md`](docs/demo_script.md)
+(video demo), [`docs/phase1_report.md`](docs/phase1_report.md) (Part 1).
 
-- Every experiment is defined by a settings file, not by editing code.
-- Every run saves which code version, settings and data it used (`run_record.json`).
-- The benchmark data and anything derived from it stay out of this repository.
+## Limitations
+
+Small samples (13 to 37 questions per class), so the LitSearch lead over Find Papers is not
+significant (p = 0.42). One open model is both agent and semantic judge, and our judge is stricter
+than the official GPT-4o, so semantic scores compare our three systems only. The agent has no exact
+metadata filters, and the Part 3 estimate runs about 15 points too high.
+
+## Attribution
+
+This work uses the **Asta Scientific Corpus tools** from the Allen Institute for AI (Ai2), under a
+non-commercial research key, and the Semantic Scholar data behind them. Find Papers results,
+PaperFindingBench and its scoring come from AstaBench; LitSearch questions come from
+`princeton-nlp/LitSearch`. Please cite:
+
+> Jonathan Bragg, Mike D'Arcy, Nishant Balepur, Dan Bareket, Bhavana Dalvi, Sergey Feldman, Dany
+> Haddad, Jena D. Hwang, et al. AstaBench: Rigorous Benchmarking of AI Agents with a Scientific
+> Research Suite. In *International Conference on Learning Representations (ICLR)*, 2026.
+> arXiv:2510.21652.

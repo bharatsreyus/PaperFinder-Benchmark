@@ -1,0 +1,42 @@
+% Figure 4, draft C: the agent drawn as layers (driver, tools, resources).
+\begin{tikzpicture}[
+  font=\scriptsize,
+  bx/.style={rounded corners=2pt, align=center, inner sep=3pt},
+  tool/.style={bx, draw=llmc!75!black, fill=llmc!13, text width=1.42cm, minimum height=1.25cm, font=\tiny},
+  toolsame/.style={tool, draw=black!60, fill=black!6},
+  toolnew/.style={tool, draw=newc!80!black, fill=newc!18},
+  res/.style={bx, draw=toolc!70!black, fill=toolc!10, text width=3.25cm, minimum height=0.85cm, font=\tiny},
+  drv/.style={bx, draw=black!70, fill=white, text width=6.45cm, minimum height=1.0cm},
+  band/.style={font=\scriptsize\bfseries, text=black!60, rotate=90},
+  edge/.style={draw=black!55, line width=0.6pt, -{Latex[length=1.8mm]}},
+]
+% drivers
+\node[drv, line width=0.9pt] (r) at (4.45,0) {\textbf{Fixed router} (evaluated in this report)\\[1pt]{\tiny Code calls the tools in a fixed order; the request type picks the flow.}};
+\node[drv, dashed] (a) at (11.55,0) {\textbf{LLM-driven} (implemented, not yet scored)\\[1pt]{\tiny After each step the LLM reads the state and picks the next tool, at most 8 steps.}};
+% tools
+\def\y{-1.75}
+\node[toolsame] (t1) at (1.65,\y) {\textbf{analyze}\\request type, conditions};
+\node[tool] (t2) at (3.35,\y) {\textbf{find\_known\_ paper}\\title and passage search};
+\node[tool] (t3) at (5.05,\y) {\textbf{search\_by\_ metadata}\\papers of named authors};
+\node[tool] (t4) at (6.75,\y) {\textbf{search\_topic}\\rewrites, keyword and full text};
+\node[tool] (t5) at (8.45,\y) {\textbf{judge\_ relevance}\\score 0--3 per paper};
+\node[tool] (t6) at (10.15,\y) {\textbf{expand\_ citations}\\from the 5 best papers};
+\node[tool] (t7) at (11.85,\y) {\textbf{check\_gaps}\\what is still missing?};
+\node[toolnew] (t8) at (13.55,\y) {\textbf{estimate\_ coverage}\\share found, stop at 0.8};
+\node[tool] (t9) at (15.25,\y) {\textbf{finish}\\rate the 30 best 0--10};
+% resources
+\def\z{-3.45}
+\node[res] (q1) at (2.55,\z) {\textbf{Asta search tools}\\keyword, full-text snippets, citations};
+\node[res] (q2) at (6.5,\z) {\textbf{One open LLM}\\Qwen3.8-27B, JSON answers, temperature 0};
+\node[res] (q3) at (10.45,\z) {\textbf{Shared state}\\candidates $C_t$, scores, relevant set $R_t$, log};
+\node[res, text width=2.3cm] (q4) at (14.05,\z) {\textbf{Cache}\\every search and LLM answer};
+% frames and arrows
+\draw[black!30, rounded corners=3pt] (0.8,\y-0.82) rectangle (16.1,\y+0.82);
+\draw[edge] (r.south) -- (r.south |- 0,\y+0.82);
+\draw[edge, dashed] (a.south) -- (a.south |- 0,\y+0.82);
+\foreach \x in {2.55,6.5,10.45,14.05} \draw[edge, {Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (\x,\y-0.82) -- (\x,\z+0.47);
+\node[band] at (0.35,0) {Driver};
+\node[band] at (0.35,\y) {Tools};
+\node[band] at (0.35,\z) {Resources};
+\node[font=\tiny, anchor=north west, align=left, text width=15.3cm, text=black!80] at (0.8,\z-0.6) {Grey: as in Find Papers. Blue: changed by us. Orange: new (O3). Both drivers call the same tools on the same state, so only the decision of \emph{what to do next} differs. The LLM-driven mode writes its own follow-up queries and decides itself when to finish.};
+\end{tikzpicture}

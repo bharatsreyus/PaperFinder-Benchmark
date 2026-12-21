@@ -1,0 +1,45 @@
+% Figure 4, draft D: worked flow. Left: the step and its exact rule. Right: what it produces for one real request.
+\begin{tikzpicture}[
+  font=\scriptsize,
+  step/.style={rounded corners=2pt, align=left, inner sep=3pt, text width=2.55cm, minimum height=#1, anchor=north west},
+  same/.style={step=#1, draw=black!60, fill=black!6},
+  chg/.style={step=#1, draw=llmc!75!black, fill=llmc!13},
+  new/.style={step=#1, draw=newc!80!black, fill=newc!18},
+  rule/.style={align=left, inner sep=2pt, text width=6.0cm, anchor=north west, font=\tiny},
+  ex/.style={align=left, inner sep=3pt, text width=5.75cm, anchor=north west, font=\tiny, fill=black!3, draw=black!25, rounded corners=1.5pt, minimum height=#1},
+  edge/.style={draw=black!65, line width=0.6pt, -{Latex[length=1.8mm]}},
+  num/.style={circle, fill=black!70, text=white, font=\tiny\bfseries, inner sep=1.2pt},
+  hd/.style={font=\scriptsize\bfseries, text=black!65, anchor=south west, inner sep=2pt},
+]
+\def\xa{0}\def\xb{3.05}\def\xc{9.45}
+\node[hd] at (\xa,0.05) {Step (tool)};
+\node[hd] at (\xb,0.05) {Rule};
+\node[hd] at (\xc,0.05) {Example: one real request};
+% row 1
+\node[same=0.95cm] (s1) at (\xa,0) {\textbf{1\ \ Understand}\\{\tiny\texttt{analyze}}};
+\node[rule] at (\xb,0) {One LLM call turns the request $q$ into a form: type $\in$ \{known paper, metadata, topic\} and conditions $c_1,\dots,c_k$ ($k\le 4$) that a paper must meet.};
+\node[ex=0.95cm] at (\xc,0) {$q$ = ``studies that explore post-hoc techniques for hallucination detection at both the token and sentence level in neural sequence generation''\\ type = topic;\ \ $c_1$ post-hoc technique, $c_2$ hallucination detection, $c_3$ token and sentence level, $c_4$ neural sequence generation};
+% row 2
+\node[chg=1.2cm] (s2) at (\xa,-1.2) {\textbf{2\ \ Search}\\{\tiny\texttt{search\_topic} (or \texttt{find\_known\_paper}, \texttt{search\_by\_metadata})}};
+\node[rule] at (\xb,-1.2) {The type picks the flow. Topic flow: $Q_1$ = $q$ plus 4 LLM rewrites; every query runs a keyword search and a full-text snippet search. All hits join the candidate pool $C_t$.};
+\node[ex=0.95cm] at (\xc,-1.2) {5 queries\\ $|C_1|$ = 122 candidates};
+% row 3
+\node[chg=0.95cm] (s3) at (\xa,-2.65) {\textbf{3\ \ Judge}\\{\tiny\texttt{judge\_relevance}}};
+\node[rule] at (\xb,-2.65) {The LLM reads each new candidate, 8 per call, and gives a score $j(p)\in\{0,1,2,3\}$ against $c_1,\dots,c_k$. Relevant set $R_t=\{p: j(p)\ge 2\}$. At most 100 papers per round.};
+\node[ex=0.95cm] at (\xc,-2.65) {58 judged\\ $|R_1|$ = 24 relevant};
+% row 4
+\node[chg=1.15cm] (s4) at (\xa,-3.85) {\textbf{4\ \ Dig deeper}\\{\tiny\texttt{expand\_citations}, \texttt{check\_gaps}, then steps 2 and 3 again}};
+\node[rule] at (\xb,-3.85) {Add papers that cite, or are cited by, the 5 best papers in a fitting context. Ask the LLM what is still missing and get up to 3 new queries $Q_t$. Search and judge again.};
+\node[ex=1.15cm] at (\xc,-3.85) {Round 2: $+$86 by citations; new query ``reference-free hallucination detection token sentence level NMT summarization'' and 2 more, $+$58; 100 judged, $|R_2|$ = 53.\\ Round 3: $+$72 and $+$25; 88 judged, $|R_3|$ = 83.};
+% row 5
+\node[new=1.05cm] (s5) at (\xa,-5.25) {\textbf{5\ \ Enough found?}\\{\tiny\texttt{estimate\_coverage} (O3)}};
+\node[rule] at (\xb,-5.25) {Estimate how many relevant papers exist, $\hat N_t$ (Eq.~4), and the share found, $\hat c_t = |R_t|/\hat N_t$. If $\hat c_t \ge 0.8$ or $t=5$: go to step 6. Otherwise: step 4 again. (Without O3: always stop after round 2.)};
+\node[ex=1.05cm] at (\xc,-5.25) {Round 2: $\hat N_2\approx 96$, $\hat c_2 = 53/96 = 0.55 < 0.8$, so another round.\\ Round 3: $\hat N_3\approx 104$, $\hat c_3 = 83/104 = 0.80$, so stop.};
+% row 6
+\node[chg=0.95cm] (s6) at (\xa,-6.55) {\textbf{6\ \ Rank, answer}\\{\tiny\texttt{finish}}};
+\node[rule] at (\xb,-6.55) {The LLM rates the best 30 papers side by side from 0 to 10; the rest follow by judge score. Return at most 100 papers, each with a reason.};
+\node[ex=0.95cm] at (\xc,-6.55) {93 papers returned from 363 candidates.\\ Rank 1: ``Detecting Hallucinated Content in Conditional Neural Sequence Generation'', the benchmark's answer paper.};
+% arrows
+\foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6} \draw[edge] ([xshift=-0.6cm]\a.south) -- ([xshift=-0.6cm]\b.north);
+\draw[edge, draw=newc!80!black] (s5.west) -- ++(-0.35,0) |- node[pos=0.25, left, font=\tiny, text=newc!50!black, rotate=90, anchor=south] {$\hat c_t<0.8$} (s4.west);
+\end{tikzpicture}

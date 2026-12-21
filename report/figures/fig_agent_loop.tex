@@ -1,0 +1,44 @@
+% Figure 4, draft B: the agent drawn as a search loop.
+\begin{tikzpicture}[
+  font=\scriptsize,
+  st/.style={rounded corners=2pt, align=center, inner sep=3pt, text width=#1, minimum height=1.15cm},
+  same/.style={st=#1, draw=black!60, fill=black!6},
+  chg/.style={st=#1, draw=llmc!75!black, fill=llmc!13},
+  new/.style={st=#1, draw=newc!80!black, fill=newc!18},
+  data/.style={st=#1, draw=toolc!70!black, fill=toolc!10},
+  edge/.style={draw=black!65, line width=0.6pt, -{Latex[length=1.8mm]}},
+  lab/.style={font=\tiny, inner sep=1.5pt, text=black!80},
+  num/.style={circle, fill=black!70, text=white, font=\tiny\bfseries, inner sep=1.2pt},
+]
+% loop frame
+\draw[dashed, draw=black!40, rounded corners=4pt, fill=black!2] (2.65,-2.6) rectangle (12.2,1.1);
+\node[lab, anchor=north east, text=black!60] at (12.1,1.05) {\textbf{Search round} $t = 1, 2, \dots$};
+% top row
+\node[same=1.75cm] (u) at (1.25,0) {\textbf{Understand}\\[1pt]{\tiny LLM: type and conditions $c_1..c_k$, $k\le4$}};
+\node[chg=1.85cm]  (s) at (4.0,0) {\textbf{Search}\\[1pt]{\tiny one flow per type; topic: $q$ + 4 rewrites}};
+\node[data=1.75cm] (c) at (6.5,0) {\textbf{Candidates} $C_t$\\[1pt]{\tiny every paper seen so far (Eq.~2)}};
+\node[chg=1.85cm]  (j) at (9.0,0) {\textbf{Judge}\\[1pt]{\tiny LLM: score $j(p)$ 0--3 against $c_1..c_k$}};
+\node[data=1.45cm] (r) at (11.3,0) {\textbf{Relevant} $R_t$\\[1pt]{\tiny $j(p)\ge 2$ (Eq.~3)}};
+% bottom row
+\node[new=1.85cm]  (e) at (10.85,-1.8) {\textbf{Enough found?}\\[1pt]{\tiny $\hat c_t = |R_t|/\hat N_t$ (Eq.~4)}};
+\node[chg=3.6cm]  (d) at (6.6,-1.8) {\textbf{Dig deeper}\\[1pt]{\tiny adds citations of the 5 best papers and up to 3 new queries $Q_t$ for what is still missing}};
+\node[chg=1.75cm]  (k) at (14.45,-1.8) {\textbf{Rank, answer}\\[1pt]{\tiny LLM rates the best 30 from 0 to 10}};
+% arrows
+\draw[edge] (-0.75,0) -- node[lab, above] {request $q$} (u.west);
+\draw[edge] (u) -- (s); \draw[edge] (s) -- (c); \draw[edge] (c) -- (j); \draw[edge] (j) -- (r);
+\draw[edge] (r.south) -- (r.south |- e.north);
+\draw[edge, draw=newc!80!black] (e.west) -- node[lab, above, text=newc!50!black] {$\hat c_t < 0.8$} node[lab, below, text=newc!50!black] {another round} (d.east);
+\draw[edge] (d.west) -| (s.south);
+\draw[edge, draw=newc!80!black] (e.east) -- node[lab, above, text=newc!50!black] {$\hat c_t \ge 0.8$} node[lab, below, text=newc!50!black] {or $t=5$} (k.west);
+\draw[edge] (k.north) -- ++(0,0.9) node[lab, above] {ranked list with reasons};
+% numbers
+\foreach \n/\i in {u/1,s/2,j/3,e/5,d/4,k/6} \node[num] at ([xshift=1pt,yshift=-1pt]\n.north west) {\i};
+% example
+\node[lab, anchor=north west, align=left, text width=15.9cm] at (-0.75,-2.75) {\textbf{Example} ($q$ = ``studies on post-hoc hallucination detection at token and sentence level in neural sequence generation''): type = topic, 4 conditions.\\
+\textbf{Round 1:} 5 queries, $|C_1|=122$, 58 judged, $|R_1|=24$.\quad
+\textbf{Round 2:} $+86$ by citations, $+58$ by 3 new queries, $|R_2|=53$, $\hat N_2\approx 96$, $\hat c_2=0.55<0.8$: go on.\\
+\textbf{Round 3:} $+72$ and $+25$, $|R_3|=83$, $\hat N_3\approx104$, $\hat c_3=0.80$: stop.\quad
+\textbf{Answer:} 93 papers; the benchmark's answer paper is at rank 1.};
+% legend
+\node[lab, anchor=south west] at (-0.75,1.25) {\tikz{\node[draw=black!60, fill=black!6, minimum width=3mm, minimum height=2mm]{};} as in Find Papers \quad \tikz{\node[draw=llmc!75!black, fill=llmc!13, minimum width=3mm, minimum height=2mm]{};} changed by us \quad \tikz{\node[draw=newc!80!black, fill=newc!18, minimum width=3mm, minimum height=2mm]{};} new (O3) \quad \tikz{\node[draw=toolc!70!black, fill=toolc!10, minimum width=3mm, minimum height=2mm]{};} data kept between rounds};
+\end{tikzpicture}

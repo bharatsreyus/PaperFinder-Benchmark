@@ -1,0 +1,12 @@
+% Plot: estimated coverage against the share actually found, by search round (20 broad questions).
+\begin{tikzpicture}
+\begin{axis}[small plot, xlabel={Search round $t$}, ylabel={Share found}, ymin=0.3, ymax=1.0, xmin=1.7, xmax=4.3,
+  xtick={2,3,4}, ytick={0.4,0.6,0.8,1.0}, legend pos=south east]
+\addplot[color=newc!85!black, mark=*] coordinates {(2,0.65)(3,0.82)(4,0.88)};
+\addplot[color=black!70, mark=square*] coordinates {(2,0.50)(3,0.69)(4,0.86)};
+\addplot[color=black!45, dashed, line width=0.6pt, mark=none] coordinates {(1.7,0.8)(4.3,0.8)};
+\node[font=\tiny, anchor=south west, text=black!60] at (axis cs:1.72,0.8) {stop line $\theta=0.8$};
+\draw[{Latex[length=1.2mm]}-{Latex[length=1.2mm]}, black!55, line width=0.4pt] (axis cs:2,0.515) -- node[right, font=\tiny, inner sep=1.5pt] {15 points} (axis cs:2,0.635);
+\legend{What the agent estimates ($\hat c_t$), What was really found}
+\end{axis}
+\end{tikzpicture}

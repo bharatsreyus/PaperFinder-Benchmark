@@ -1,0 +1,60 @@
+% Appendix figure: the flow of five other LLM search systems, one row each.
+% Blue = LLM step, grey = code or search step, orange outline = the idea we took.
+\begin{tikzpicture}[
+  font=\tiny, node distance=3.2mm,
+  b/.style={draw=black!55, fill=black!5, rounded corners=1.5pt, align=center, inner sep=2.5pt, text width=1.9cm, minimum height=0.85cm},
+  l/.style={b, draw=llmc!75!black, fill=llmc!12},
+  take/.style={draw=newc!85!black, line width=1.1pt},
+  sysname/.style={align=left, text width=2.2cm, font=\scriptsize, anchor=west},
+  e/.style={draw=black!65, line width=0.5pt, -{Latex[length=1.5mm]}},
+  back/.style={e, dashed},
+]
+% ---- PaSa
+\node[sysname] (n1) at (0,0) {\textbf{PaSa}\\{\tiny trained agent}};
+\node[l, right=2mm of n1] (a1) {Crawler LLM reads one paper};
+\node[b, right=of a1] (a2) {Search: writes a query (Google, arXiv)};
+\node[l, take, right=of a2] (a3) {Expand: follows the references of one section};
+\node[b, right=of a3] (a4) {Paper queue};
+\node[l, right=of a4] (a5) {Selector LLM: relevant, yes or no};
+\node[b, right=of a5] (a6) {Results};
+\foreach \x/\y in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6} \draw[e] (\x) -- (\y);
+\draw[back] (a4.south) -- ++(0,-0.22) -| node[pos=0.25, fill=white, inner sep=1.5pt, font=\tiny] {next paper} (a1.south);
+% ---- PaperQA2
+\node[sysname] (n2) at (0,-1.75) {\textbf{PaperQA2}\\{\tiny LLM picks tools}};
+\node[l, right=2mm of n2] (b1) {Agent LLM picks the next tool};
+\node[b, right=of b1] (b2) {Paper search, parse full text};
+\node[l, right=of b2] (b3) {Gather evidence: summarise and score each passage 0--10};
+\node[b, take, right=of b3] (b4) {Citation traversal, only from papers scoring 8+};
+\node[l, right=of b4] (b5) {Enough evidence?};
+\node[b, right=of b5] (b6) {Answer, or ``cannot answer''};
+\foreach \x/\y in {b1/b2,b2/b3,b3/b4,b4/b5,b5/b6} \draw[e] (\x) -- (\y);
+\draw[back] (b5.south) -- ++(0,-0.22) -| node[pos=0.25, fill=white, inner sep=1.5pt, font=\tiny] {no: choose again} (b1.south);
+% ---- OpenScholar
+\node[sysname] (n3) at (0,-3.5) {\textbf{OpenScholar}\\{\tiny pipeline with feedback}};
+\node[b, right=2mm of n3] (c1) {Dense, keyword and web search};
+\node[b, right=of c1] (c2) {Reranker};
+\node[l, right=of c2] (c3) {Draft answer};
+\node[l, take, right=of c3] (c4) {Self-feedback: what is missing?};
+\node[b, right=of c4] (c5) {Verify every citation};
+\node[b, right=of c5] (c6) {Final answer};
+\foreach \x/\y in {c1/c2,c2/c3,c3/c4,c4/c5,c5/c6} \draw[e] (\x) -- (\y);
+\draw[back] (c4.south) -- ++(0,-0.22) -| node[pos=0.25, fill=white, inner sep=1.5pt, font=\tiny] {new query} (c1.south);
+% ---- Undermind
+\node[sysname] (n4) at (0,-5.25) {\textbf{Undermind}\\{\tiny adaptive rounds}};
+\node[b, right=2mm of n4] (d1) {Detailed topic from the user};
+\node[b, right=of d1] (d2) {Search: embeddings and citations};
+\node[l, right=of d2] (d3) {LLM sorts papers: highly, closely, not relevant};
+\node[b, take, right=of d3] (d4) {Discovery curve: are new relevant papers still appearing?};
+\node[b, right=of d4] (d5) {Report: ``about 90\% found''};
+\foreach \x/\y in {d1/d2,d2/d3,d3/d4,d4/d5} \draw[e] (\x) -- (\y);
+\draw[back] (d4.south) -- ++(0,-0.22) -| node[pos=0.25, fill=white, inner sep=1.5pt, font=\tiny] {still finding: search again} (d2.south);
+% ---- Elicit
+\node[sysname] (n5) at (0,-7.0) {\textbf{Elicit}\\{\tiny user-steered}};
+\node[b, right=2mm of n5] (f1) {Search, up to 1{,}000 papers};
+\node[l, take, right=of f1] (f2) {Screening criteria, written by the LLM, edited by the user};
+\node[l, right=of f2] (f3) {LLM checks each paper per criterion, with a quote};
+\node[b, right=of f3] (f4) {User sets the score threshold};
+\node[l, right=of f4] (f5) {Extract data into table columns};
+\node[b, right=of f5] (f6) {Report};
+\foreach \x/\y in {f1/f2,f2/f3,f3/f4,f4/f5,f5/f6} \draw[e] (\x) -- (\y);
+\end{tikzpicture}

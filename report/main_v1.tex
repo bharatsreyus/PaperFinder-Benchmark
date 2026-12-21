@@ -1,0 +1,384 @@
+% =====================================================================
+%  Paper Finder report  --  ACL format
+%  Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%  See README_EDITING.md for how to edit numbers, tables and figures.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[final]{acl}          % "final" = no line numbers, author names shown
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\IfFileExists{inconsolata.sty}{\usepackage{inconsolata}}{}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+% ---------- colours used in the figures ----------
+\definecolor{llmc}{HTML}{2F6DB5}   % LLM steps / changed parts
+\definecolor{toolc}{HTML}{2E8B57}  % search tools
+\definecolor{newc}{HTML}{E08A1E}   % Part 3 (new)
+\definecolor{nav}{HTML}{2F6DB5}
+\definecolor{meta}{HTML}{8E5BB5}
+\definecolor{sem}{HTML}{2E8B57}
+\definecolor{oursc}{HTML}{2F6DB5}
+\definecolor{astac}{HTML}{C0392B}
+\definecolor{gsc}{HTML}{7F8C8D}
+\definecolor{critc}{HTML}{8B1A1A}
+
+% ---------- EDIT HERE: numbers that may still change ----------
+% Semantic PaperFindingBench score of our agent (exp_011: 0.3313 on 20 questions).
+% Used in the abstract, Table 4 and the text.
+\newcommand{\semanticScore}{0.331}
+
+% ---------- small helpers ----------
+% \crit{C1.1} prints a small tag that links a paragraph to the professor's evaluation criterion.
+\newcommand{\crit}[1]{{\footnotesize\textsf{\textbf{\textcolor{critc}{[#1]}}}}}
+\newcommand{\best}[1]{\textbf{#1}}        % highest score in a table row
+\newcommand{\ours}{our agent}
+\newcommand{\Ours}{Our agent}
+\newcommand{\FP}{Find Papers}
+\newcommand{\GS}{Google Scholar}
+\setlist{nosep, leftmargin=*}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\raggedbottom
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\-\do\/}\makeatother  % let long URLs break
+
+\title{Finding Papers Like an Expert: Studying Asta Find Papers, Building a Paper Finder Agent, and Teaching It When to Stop}
+
+\author{Bharat Sreyus Anandhavalli Vetrivel \\
+  University of Illinois Urbana-Champaign}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+We study Ai2's Asta \FP{}, an LLM agent that finds research papers from a plain-language request, and compare it with \GS{} on 100 benchmark questions.
+\FP{} is a fixed pipeline: an LLM reads the request, code picks one of three search flows, an LLM judges every candidate, and a formula sorts them.
+It beats \GS{} on every question type, but it often ranks the right paper low: the right paper is first in only 30\% of LitSearch questions, although it is in the top 20 in 86\%.
+We then build our own agent on one open model (Qwen3.8-27B) and public search tools. It scores 0.820 on LitSearch (\FP{} 0.740, \GS{} 0.380) and 0.911 on finding one known paper (\FP{} 0.434), but only 0.083 on exact metadata filters (\FP{} 0.580).
+On topic questions of PaperFindingBench it scores \semanticScore{} (\FP{} 0.387).
+Finally, we add a new feature: the agent estimates what share of the relevant papers it has found, using capture--recapture, and keeps searching until that share reaches 80\%.
+This finds 46\% more relevant papers than a fixed two-round search, but the estimate is about 15 points too optimistic.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+A researcher often knows what a paper should be about but not its title.
+A keyword engine such as \GS{} needs the right words.
+An LLM agent can read a full sentence, try several searches, and decide which papers fit.
+Ai2's Asta \FP{} \citep{ai2paperfinder2025,bragg2026astabench} is such an agent.
+
+\textbf{Problem:} Can we build an agent that finds papers as well as an expert system does, and then improve on it?
+
+\textbf{Why it is important:} Missing a key paper can mean repeating existing work. A search tool helps only if the right paper is near the top and the user knows when the search is complete.
+
+\textbf{What we did.} The report follows the three parts of the task. Tags in dark red, such as \crit{C1.1}, mark where each evaluation criterion is answered.
+\textbf{Part 1 (O1):} Section~\ref{sec:related} surveys the state of the art \crit{C1.4}, Section~\ref{sec:taxonomy} gives our taxonomy of requests, and Section~\ref{sec:part1} compares \FP{} with \GS{} \crit{C1.1--C1.3}.
+\textbf{Part 2 (O2):} Section~\ref{sec:part2} presents our agent and its evaluation \crit{C2.1--C2.3}.
+\textbf{Part 3 (O3):} Section~\ref{sec:part3} adds a search that stops when it is probably complete \crit{C3.1--C3.3}.
+Section~\ref{sec:ai} explains how AI tools were used.
+
+\textbf{What is new.} (1) A scripted comparison of \FP{} and \GS{} on the same 100 questions, showing that the main weakness of \FP{} is ranking, not retrieval. (2) A working open-model agent that is ahead of \FP{} on specific and navigational questions and behind it on metadata filters and PFB topic questions. (3) A coverage estimate that controls how long the agent searches, with a test of how accurate the estimate is.
+
+% =====================================================================
+\section{Related Work and State of the Art \crit{C1.4}}
+\label{sec:related}
+
+\textbf{Classic search.} Keyword search scores a paper by word overlap with the query, as in BM25 \citep{robertson2009bm25}. Dense retrieval compares meaning by embedding the query and the paper as vectors \citep{karpukhin2020dpr}; SPECTER trains such embeddings from citations \citep{cohan2020specter}. \GS{} belongs to the classic family: it matches words in the full text and gives high weight to citation counts \citep{beel2009scholar}. \citet{gusenbauer2020systems} found it unsuitable as the main tool for systematic reviews.
+
+\textbf{LLM pipelines.} Newer systems place an LLM inside a fixed sequence of steps. \FP{} rewrites the query, searches the Semantic Scholar corpus \citep{kinney2023s2}, follows citations, and lets an LLM judge each paper \citep{ai2paperfinder2025}. OpenScholar drafts an answer from 45 million papers, criticises its own draft, and searches again for what is missing \citep{asai2026openscholar}. Ai2 Scholar QA searches full-text snippets with a hybrid of embedding and BM25 scores \citep{singh2025scholarqa}. Two products add ideas: Undermind shows an estimate of how many relevant papers it has found \citep{undermind2024whitepaper,tay2024undermind}, and Elicit shows its screening criteria and lets the user edit them \citep{elicit2024systematic}.
+
+\textbf{LLM agents.} In an agent, the LLM also decides the next step, as in ReAct \citep{yao2023react}. PaperQA2 lets the LLM choose between searching, gathering evidence, and following citations, and reports that this beats a fixed order \citep{skarlinski2024paperqa2}. PaSa trains one small model to search and expand citations and another to select papers \citep{he2025pasa}.
+
+\textbf{Benchmarks.} LitSearch has 597 realistic questions with known answers and shows that LLM-based reranking helps beyond dense retrieval \citep{ajith2024litsearch}. PaperFindingBench (PFB), part of AstaBench, has 267 test questions of three kinds and uses an LLM judge for topic questions \citep{bragg2026astabench}; LLM relevance judges agree well with human labels \citep{thomas2024llmjudge}.
+
+\textbf{Where the two systems sit.} \GS{} is a classic keyword and citation ranker. \FP{} is an LLM pipeline with fixed flows. \textbf{Gap:} no open system tells the user how complete the result is, and all stop after a fixed amount of work. Undermind reports an estimate, but its method is closed. Part~3 addresses this gap.
+
+% =====================================================================
+\section{Taxonomy of Paper-Search Requests}
+\label{sec:taxonomy}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_taxonomy}
+\caption{Taxonomy of requests and the benchmark slice that tests each class. PFB = PaperFindingBench; ``q.'' = questions in our sample.}
+\label{fig:taxonomy}
+\end{figure}
+
+We group paper-search requests into three classes by what the user already knows (Figure~\ref{fig:taxonomy}). A \textbf{navigational} request looks for one known paper. A \textbf{metadata} request is an exact filter on authors, venue, year, or citations. A \textbf{semantic} request describes a topic; it is \emph{specific} when about one paper fits and \emph{broad} when several do. The two benchmarks cover all classes (Table~\ref{tab:taxonomy}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+\textbf{Class} & \textbf{Benchmark} & \textbf{Full} & \textbf{Ours} & \textbf{Metric} \\
+\midrule
+Navigational & PFB & 38 & 15 & $F_1$ \\
+Metadata & PFB & 35 & 15 & $F_1$ \\
+Semantic & PFB & 194 & 20 & LLM-judged \\
+Semantic, specific & LitSearch & 442 & 37 & Recall@5 \\
+Semantic, broad & LitSearch & 155 & 13 & Recall@20 \\
+\bottomrule
+\end{tabular}
+\caption{Taxonomy classes, the full benchmark size, and our fixed random sample (50 questions per benchmark).}
+\label{tab:taxonomy}
+\end{table}
+
+\textbf{Metrics.} A system returns a ranked list $L(q)=(p_1,p_2,\dots)$ for a request $q$. Let $G(q)$ be the set of right papers. With $L_k$ the first $k$ papers,
+\begin{equation}
+\mathrm{Recall@}k=\frac{|L_k\cap G|}{|G|},\qquad
+F_1=\frac{2PR}{P+R},
+\end{equation}
+where $P=|L\cap G|/|L|$ and $R=|L\cap G|/|G|$. LitSearch uses Recall@5 for specific and Recall@20 for broad questions. PFB uses $F_1$ for navigational and metadata questions, so extra wrong papers lower the score. PFB semantic questions have no fixed answer list: a judge gives each returned paper a level from 0 to 3, and the official scorer combines estimated recall with nDCG \citep{jarvelin2002ndcg}.
+
+% =====================================================================
+\section{Part 1: Observe and Compare (O1)}
+\label{sec:part1}
+
+\subsection{Method \crit{C1.1}}
+\textbf{Same questions for every system.} We drew 50 LitSearch and 50 PFB questions with a fixed random seed and used them for \FP{}, \GS{}, and later \ours{}.
+\textbf{Same output format.} Every result list is converted to ranked Semantic Scholar corpus IDs and scored by one script.
+\textbf{Collection.} \GS{} was queried in a signed-out browser and the top 20 results were kept. It shows titles, not IDs, so each title was matched to the answer list at a title similarity of at least 0.90. \FP{} was run on its live website in Standard mode for LitSearch, keeping the top 20. For PFB we rescored Ai2's own published run of \FP{}.
+\textbf{Checks.} Our scorer reproduces Ai2's official score on all 73 exact-answer PFB test questions (0 mismatches). For semantic questions, the official judge is GPT-4o; we use Qwen3.8-27B \citep{qwen38} with the same prompt, served with vLLM \citep{kwon2023vllm}. On 1{,}000 of GPT-4o's logged judgements it gives the same ``perfectly relevant or not'' verdict in 94.7\% of cases (Cohen's $\kappa=0.62$; \citealp{cohen1960kappa}) and is stricter (6.6\% judged perfect against 8.5\%). All systems are graded by this same judge. Two systems are compared question by question with an exact sign test \citep{mcnemar1947}.
+
+\subsection{How \FP{} Works \crit{C1.2}}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_findpapers}
+\caption{\FP{} is a fixed pipeline. Blue steps are LLM calls; grey steps are plain code; green boxes are search flows.}
+\label{fig:fp}
+\end{figure}
+
+Figure~\ref{fig:fp} shows the pipeline. Our evidence is Ai2's description \citep{ai2paperfinder2025,bragg2026astabench}, the released source code \citep{ai2paperfindercode2025}, and 53 live runs.
+\textbf{(1) Analyze.} One LLM call turns the request into a small form: one paper or many, authors, venues, years, and the topic split into sub-criteria.
+\textbf{(2) Plan.} Ordinary code reads the form and picks one flow. The LLM does not choose tools, and no step keeps a chat history.
+\textbf{(3) Search.} The topic flow rewrites the query several ways, runs keyword, dense, and full-text snippet search, and follows citations of relevant papers in both directions.
+\textbf{(4) Judge.} An LLM scores each candidate against the sub-criteria, one call per paper.
+\textbf{(5) Rank.} A formula sorts by judge score, with recency or citation count added when the user asks for ``recent'' or ``classic'' work.
+In the released code, the short LLM steps use Gemini 2.0 Flash, metadata planning uses GPT-4o, and a Cohere cross-encoder reranks citation results.
+The live runs agree with this picture: each query took a median of 52\,s (range 46--163\,s), returned a median of 70 papers (range 9--192), each with a written reason, and cost 250 Asta credits.
+
+\subsection{Findings \crit{C1.3}}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Observation} & \textbf{Asta FP} & \textbf{Scholar} \\
+\midrule
+Median time per query & 52\,s & $<$1\,s \\
+Queries with no result (of 50) & \best{0} & 3 \\
+Right paper at rank 1 & \best{0.30} & 0.28 \\
+Right paper in top 20 & \best{0.86} & 0.38 \\
+Navigational precision $P$ & \best{0.367} & 0.147 \\
+Navigational recall $R$ & \best{0.700} & 0.400 \\
+Metadata $F_1$ & \best{0.580} & 0.032 \\
+\bottomrule
+\end{tabular}
+\caption{Part 1 observations on our samples (50 LitSearch questions; 15 navigational and 15 metadata PFB questions). FP = \FP{}. The better value is in bold.}
+\label{tab:obs}
+\end{table}
+
+Table~\ref{tab:obs} and Figure~\ref{fig:curves}a give the evidence.
+
+\textbf{F1. \FP{} finds the paper but ranks it low.} The right paper is in its top 20 for 86\% of questions, but at rank 1 for only 30\%, almost the same as \GS{} (28\%). A likely cause is the ranker: a coarse judge score leaves many ties, and a formula breaks them.
+
+\textbf{F2. \GS{} either finds the paper at once or not at all.} Its recall is 0.38 at rank 5 and still 0.38 at rank 20, and 3 of the 50 long questions returned nothing.
+
+\textbf{F3. \FP{} loses points by returning too much.} On navigational questions it finds the right paper 70\% of the time, but its precision is 0.367, so its $F_1$ is only 0.434.
+
+\textbf{F4. Structure matters most for metadata.} \FP{} scores 0.580 and \GS{} 0.032, because \GS{} cannot filter by exact author, venue, or citation rules.
+
+\textbf{F5. Overall.} \FP{} beats \GS{} on every class (Table~\ref{tab:main}); on LitSearch it wins 22 questions and loses 4 ($p<0.001$). It costs time and credits and gives no signal of completeness.
+
+\textbf{F6. The benchmark is not neutral.} The answer-set sizes of PFB semantic questions were estimated with Ai2's own tool, which favours \FP{}; LitSearch is the independent check.
+
+% =====================================================================
+\section{Part 2: Our Paper Finder Agent (O2)}
+\label{sec:part2}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_agent}}
+\caption{Our agent. Each box is one tool: a plain function that reads and updates one shared search state.}
+\label{fig:agent}
+\end{figure*}
+
+\subsection{Design \crit{C2.1}}
+We keep what works in \FP{} (a fixed router, three flows, an LLM judge) and change the parts that Part~1 and the literature point to (Figure~\ref{fig:agent}).
+
+\textbf{State and rounds.} The agent keeps a pool of candidates $C_t$ and a set of relevant papers $R_t$ after round $t$:
+\begin{align}
+C_t &= C_{t-1}\cup \mathrm{Search}(Q_t)\cup \mathrm{Cite}(R_{t-1}), \\
+R_t &= \{\,p\in C_t : j(p)\ge 2\,\},
+\end{align}
+where $j(p)\in\{0,1,2,3\}$ is the judge score, $Q_1$ holds four LLM rewrites of the request plus the request itself, and for $t>1$, $Q_t$ holds up to three new queries from the gap check. The default is $T=2$ rounds, with at most 100 judged papers per round and 300 per question.
+
+\textbf{Design choices and their source.}
+\begin{itemize}
+\item \emph{Public search only.} Keyword search and full-text snippet search from the Asta Scientific Corpus tools \citep{ai2astatools2025} replace Ai2's private dense indices.
+\item \emph{Follow citations only from the best papers,} as in PaperQA2 \citep{skarlinski2024paperqa2}. From the top 5 relevant papers we fetch citing and cited papers and keep those whose citing sentence fits the request.
+\item \emph{Gap check,} from OpenScholar \citep{asai2026openscholar}. The LLM names what the papers found so far do not cover and writes new queries.
+\item \emph{A second, finer ranking} (answer to F1). An LLM rates the top 30 candidates from 0 to 10 side by side, so ties from the 0--3 judge are broken by reading, not by a formula.
+\item \emph{Short list for navigational requests} (answer to F3). The agent returns only papers rated 9 or 10, at most 3.
+\item \emph{Recalled titles.} The LLM may name up to 5 papers it already knows; each title is looked up and judged like any other candidate.
+\item \emph{One open model.} Qwen3.8-27B does every LLM step at temperature~0 with JSON-schema output.
+\end{itemize}
+
+\subsection{Working System \crit{C2.2}}
+The agent is about 600 lines of Python (\texttt{tools.py}, \texttt{agent.py}). It runs as a local web service (\texttt{python scripts/serve.py}): a page with a question box, live agent steps, and the ranked papers. A command-line runner does whole benchmarks from a JSON config file. Every search and LLM answer is cached, so a run can be repeated exactly. An LLM-driven mode that picks the next tool \citep{yao2023react} is implemented but not evaluated. The model ran on NCSA DeltaAI and later on Hugging Face Inference Providers. Code, configs, and run instructions are in our repository \citep{vetrivel2026code}.
+
+\subsection{Evaluation \crit{C2.3}}
+
+\textbf{Protocol.} All tuning used 30 separate LitSearch practice questions. The 50 report questions of each benchmark were run once with the final agent. Because the benchmarks predate our run, the agent only uses papers published before July 2024.
+
+\textbf{Tuning.} Figure~\ref{fig:curves}b and Table~\ref{tab:tuning} show six versions. Two changes were kept and two were reverted; tuning stopped after two rounds without gain. One question is worth 0.033, so small steps can be luck.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{Ver.} & \textbf{Change} & \textbf{Score} & \textbf{Kept} \\
+\midrule
+v1 & First working pipeline & 0.552 & -- \\
+v2 & Judge sees passages; LLM picks top 10 & 0.517 & base \\
+R1 & Rate top papers 0--10 instead & 0.600 & yes \\
+R2 & Judge may use prior knowledge; titles & \best{0.700} & final \\
+R3 & Read passages before ranking & \best{0.700} & no \\
+R4 & New wording for follow-up queries & 0.667 & no \\
+\bottomrule
+\end{tabular}
+\caption{Tuning on the 30 practice questions (v1 on 29). Highest score in bold.}
+\label{tab:tuning}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Class (metric)} & $n$ & \textbf{Ours} & \textbf{Asta FP} & \textbf{Scholar} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{LitSearch}} \\
+Specific (R@5) & 37 & \best{0.892} & 0.757 & 0.459 \\
+Broad (R@20) & 13 & 0.615 & \best{0.692} & 0.154 \\
+Overall & 50 & \best{0.820} & 0.740 & 0.380 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{PaperFindingBench}} \\
+Navigational ($F_1$) & 15 & \best{0.911} & 0.434 & 0.159 \\
+Metadata ($F_1$) & 15 & 0.083 & \best{0.580} & 0.032 \\
+Semantic (judged) & 20 & \semanticScore & \best{0.387} & 0.092 \\
+\bottomrule
+\end{tabular}
+\caption{Main results on the same questions for all systems. The highest score in each row is in bold.}
+\label{tab:main}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig_curves}
+\caption{(a) Share of the 50 LitSearch questions whose right paper is in the top $k$. (b) Practice-set score across agent versions. (c) Estimated and actual coverage after each search round on 20 broad questions.}
+\label{fig:curves}
+\end{figure*}
+
+\textbf{Results.} Table~\ref{tab:main} gives the main numbers.
+
+\emph{What works.} On LitSearch \ours{} scores 0.820 against 0.740 for \FP{}. Question by question it is better on 9, worse on 5, and tied on 36 (sign test $p=0.42$), so the honest reading is ``equal or slightly ahead''. Against \GS{} it wins 24 and loses 2 ($p<0.001$). The gain comes from ranking: Figure~\ref{fig:curves}a shows the right paper first in 64\% of questions against 30\% for \FP{}, while both reach 0.86 at rank 20. On navigational questions the short list lifts precision to 0.900 at recall 0.967, giving $F_1=0.911$ against 0.434; 11 of 15 answers are perfect.
+
+\emph{What does not work.} On metadata questions \ours{} scores 0.083. These are database lookups, such as ``NeurIPS 2022--23 papers that cite RoBERTa with at least 30 citations'', and the agent has no exact filters. Filter tools added afterwards raise the score only to 0.135, since the citation lookup stops at 1{,}000 citing papers. On broad questions \ours{} is one question behind \FP{} (0.615 against 0.692). On PFB semantic questions it scores \semanticScore{} against 0.387 for \FP{}. The gap comes mostly from list length: \FP{} returns a median of 162 papers per question and \ours{} 64. Cut to the top 20, the scores are 0.203 and 0.220, with 54\% and 53\% of papers judged perfectly relevant. Of the 9 practice questions still lost, 5 never found the right paper, 3 ranked it too low, and 1 had no abstract.
+
+\emph{Cost.} A LitSearch question takes a median of 5.4 minutes and 36 LLM calls, about six times slower than \FP{}; 92\% of the waiting time is search-tool calls, not the model.
+
+% =====================================================================
+\section{Part 3: Search Until It Is Probably Complete (O3)}
+\label{sec:part3}
+
+\subsection{Idea \crit{C3.1}}
+\textbf{Need.} \FP{}, \GS{}, and our Part~2 agent all stop after a fixed amount of work and never say how much they missed.
+
+\textbf{Idea.} The agent estimates its own completeness after every round, and the estimate decides whether to search again. We borrow capture--recapture, which ecologists use to count animals: catch and mark some, catch again, and see how many are already marked. If most are, few animals are left.
+
+\textbf{Estimator.} At round $t$, let $n_1$ be the number of relevant papers known before the round, $n_2$ the number of relevant papers that this round's searches returned, and $m$ the number in both. Chapman's estimator \citep{chapman1951} of the total number of relevant papers is
+\begin{equation}
+\hat N_t=\tfrac{(n_1+1)(n_2+1)}{m+1}-1,
+\quad
+\hat c_t=\min\!\big(1,\tfrac{|R_t|}{\hat N_t}\big).
+\end{equation}
+\textbf{Stopping rule.} The agent stops at the first round with $\hat c_t\ge\theta$, or at $T_{\max}$ rounds. We use $\theta=0.8$ and $T_{\max}=5$. It then reports ``found $|R_t|$ of about $\hat N_t$ relevant papers''.
+
+\textbf{Why it is new.} Capture--recapture has been used by hand to judge whether a systematic review search is complete \citep{spoor1996capture,kastner2009capture}. Stopping rules exist for screening a fixed pool of documents \citep{cormack2016tar,callaghan2020stopping}, and Undermind shows users a completeness estimate \citep{undermind2024whitepaper}. To our knowledge, no open paper-search agent uses such an estimate \emph{inside the loop} to set the search effort for each question, and none reports how accurate the estimate is.
+
+\subsection{Implementation \crit{C3.2}}
+Each candidate records the rounds in which a search returned it, so $n_1$, $n_2$, and $m$ need no extra search or LLM call. The estimator is 20 lines in \texttt{estimate\_coverage}, and the stopping rule is one \texttt{if} in the router (orange box in Figure~\ref{fig:agent}). One config value, \texttt{coverage\_target}, switches it on.
+
+\subsection{Evidence \crit{C3.3}}
+\textbf{Setup.} We use the 20 broad LitSearch questions (13 from the report sample, 7 from the practice set) and compare three settings with the same model and prompts.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Setting} & \textbf{R@20} & \textbf{Rnds} & \textbf{Judged} & \textbf{Rel.} \\
+\midrule
+Fixed 2 rounds & 0.650 & 2.0 & 267 & 54 \\
+Stop at $\hat c_t\ge 0.8$ & 0.700 & 3.1 & 389 & 80 \\
+Fixed 5 rounds & \best{0.750} & 5.0 & 595 & \best{114} \\
+\bottomrule
+\end{tabular}
+\caption{Part 3 on 20 broad questions: score, mean rounds, mean papers judged, and mean relevant papers found per question. Highest score and yield in bold.}
+\label{tab:part3}
+\end{table}
+
+\textbf{Does it help?} Yes, in yield and in adapting effort (Table~\ref{tab:part3}). Compared with the fixed two rounds, the adaptive agent finds 46\% more relevant papers (80 against 54) for 46\% more judging, and gains one more known answer (0.700 against 0.650) without losing any. Effort adapts: 6 questions stopped after 2 rounds, 9 after 3, 2 after 4, and 3 used all 5.
+
+\textbf{Is the estimate right?} Only roughly. In the five-round run we compare $\hat c_t$ with the share of the final relevant set that had been found by round $t$ (Figure~\ref{fig:curves}c). The estimate is too high by 15 points after round 2 (0.65 against 0.50) and by 13 points after round 3 (0.82 against 0.69). So the agent stops early: five fixed rounds find 43\% more relevant papers and one more known answer, at 53\% more judging.
+
+\textbf{Why it is optimistic.} Capture--recapture assumes two independent catches. Our later queries are written from the papers already found, so they find the same papers again; $m$ becomes large and $\hat N_t$ small.
+
+\textbf{Reading.} One question in 20 is not significant; the solid results are the cost--coverage trade-off and the measured bias. Two fixes follow: make the catches more independent (fresh queries that do not see the found papers), or raise the target to 0.9.
+
+% =====================================================================
+\section{Conclusion and Future Scope}
+\FP{} is a well-built fixed pipeline that clearly beats \GS{}; its main weakness is the order of its results. Our open-model agent keeps its structure and changes the ranking. It reaches 0.820 on LitSearch and 0.911 on navigational questions, but trails on PFB topic questions (\semanticScore{}) and fails on metadata filters (0.083). A capture--recapture estimate lets the agent decide how long to search: it finds 46\% more relevant papers, but is about 15 points too optimistic.
+
+\textbf{Future scope.} (1) Evaluate the agent with other and stronger models, tune it further, and aim to beat \FP{} on every class. (2) Build our own benchmark, with answer sets that do not depend on any one system (F6).
+
+\section*{Limitations}
+\textbf{Little testing:} time was short and each question is slow because the search service answers slowly at busy times, so each class has only 13 to 37 questions; the lead over \FP{} on LitSearch is not significant ($p=0.42$).
+\textbf{Open models only:} for cost reasons we used one open model and no paid LLM API.
+\textbf{Unequal conditions:} \ours{} searched papers before July 2024; \FP{} its live index.
+\textbf{Model memory:} the LLM may use what it knows about papers, which could include benchmark papers.
+\textbf{Judge:} our judge is stricter than GPT-4o, so semantic scores are not comparable with Ai2's published numbers.
+\textbf{Tools:} this work uses the Asta Scientific Corpus tools under a non-commercial research key \citep{ai2astatools2025,bragg2026astabench}.
+
+\section{How I Used AI Tools}
+\label{sec:ai}
+% DRAFT: please edit this section so that it matches exactly how you worked.
+I used Claude (Anthropic) as a research and coding assistant throughout.
+\textbf{Reading:} Claude summarised papers, blog posts, and the \FP{} source code into short notes with links; I read the primary sources behind the claims in this report.
+\textbf{Planning:} I compared several proposed designs; the benchmarks, the sample size, and the Part~3 idea were my decisions.
+\textbf{Coding:} Claude wrote most of the scoring pipeline and the agent under my direction.
+\textbf{Data:} browser automation collected the result pages; I checked samples by hand.
+\textbf{Writing:} Claude drafted this report from my result logs, and I edited it.
+
+\textbf{Staying in charge.} I set the rules: tune only on practice questions, run the report questions once, and log every run with its config. I checked outputs instead of trusting them: the scorer against Ai2's official scores (73 of 73 match), the judge against 1{,}000 GPT-4o judgements, and every reference against a bibliographic database. I reverted two tuning rounds that did not help.
+
+\bibliography{references}
+
+\end{document}
