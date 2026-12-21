@@ -1,0 +1,28 @@
+{
+  "benchmark": "paperfinding",
+  "system": "paperfinder_router",
+  "overall": {
+    "n": 30,
+    "mean": 0.49707370588792843,
+    "stderr": 0.0821312514507351,
+    "n_zero": 9,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "metadata": {
+      "n": 15,
+      "mean": 0.0830363006647458,
+      "stderr": 0.04363740372374255,
+      "n_zero": 9,
+      "n_unanswered": 0
+    },
+    "specific": {
+      "n": 15,
+      "mean": 0.9111111111111111,
+      "stderr": 0.039395789352351926,
+      "n_zero": 0,
+      "n_unanswered": 0
+    }
+  },
+  "skipped_semantic_queries": 20
+}

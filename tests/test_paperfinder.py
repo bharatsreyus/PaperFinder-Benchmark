@@ -74,6 +74,16 @@ class PaperFinderTest(unittest.TestCase):
         _, state = self.run_with("metadata")
         self.assertIn("author", state.papers["1"]["sources"])
 
+    def test_coverage_estimate(self):
+        state = tools.State("q")
+        for corpus_id, rounds in [("1", [1, 2]), ("2", [1, 2]), ("3", [1]), ("4", [2])]:
+            state.papers[corpus_id] = {"corpus_id": corpus_id, "score": 3, "rank_score": 0, "rounds": rounds}
+        state.round = 2
+        estimate = tools.estimate_coverage(state)  # 3 before, 3 now, 2 in both: about 4.3 exist, 4 found
+        self.assertEqual(estimate["found"], 4)
+        self.assertAlmostEqual(estimate["estimated_total"], 4.3)
+        self.assertEqual(estimate["coverage"], 0.92)
+
     def test_agent_follows_the_llm_choices_and_stops(self):
         results, state = self.run_with("topic", "agent", ["search_topic", "expand_citations", "finish"])
         self.assertEqual([s["tool"] for s in state.trace if s["tool"] == "agent"], ["agent", "agent"])

@@ -1,0 +1,24 @@
+{
+  "run_id": "part3_fixed5_litsearch_broad20",
+  "created_utc": "2026-12-21T06:14:54+00:00",
+  "git": {
+    "commit": "3de4937232296b9b8f6366f340f0d5f9a9f8c5a5",
+    "dirty": true
+  },
+  "config_path": "configs/part3_score_fixed5.json",
+  "config": {
+    "run_id": "part3_fixed5_litsearch_broad20",
+    "benchmark": "litsearch",
+    "system": "paperfinder_router_fixed5",
+    "results": "data/converted/part3_fixed5_litsearch_broad20.jsonl",
+    "dataset": "litsearch-data/litsearch_queries.jsonl",
+    "only_answered": true,
+    "notes": "Part 3 ablation (fixed5) on the 20 broad LitSearch questions of the dev set and the sample"
+  },
+  "data_sha256": {
+    "data/converted/part3_fixed5_litsearch_broad20.jsonl": "b753beeb46607953a9969a5387d34fa2429220373000d29efa9ea22b98b3064a",
+    "litsearch-data/litsearch_queries.jsonl": "3061b1e849612ef81559b179cef911341861ca5c4046e6dc37f1c4fe25c9141b"
+  },
+  "python": "3.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

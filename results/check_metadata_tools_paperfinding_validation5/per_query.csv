@@ -1,0 +1,6 @@
+query_id,type,answered,score,precision,recall,n_returned,n_relevant,n_gold
+metadata_4,metadata,True,1.0,1.0,1.0,3,3,3
+metadata_26,metadata,True,0.0,0.0,0.0,10,0,10
+metadata_31,metadata,True,0.0,0.0,0.0,13,0,16
+metadata_33,metadata,True,0.0,0.0,0.0,0,0,1
+metadata_42,metadata,True,0.0,0.0,0.0,4,0,70

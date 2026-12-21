@@ -1,0 +1,15 @@
+{
+  "run_id": "part3_coverage_litsearch_broad20",
+  "system": "paperfinder_router_coverage",
+  "queries": "data/manual/litsearch_broad20.csv",
+  "output": "data/converted/part3_coverage_litsearch_broad20.jsonl",
+  "agent": {
+    "orchestrator": "router",
+    "use_citations": true,
+    "use_gap_check": true,
+    "published_before": "2024-07-01",
+    "max_judged": 600,
+    "rounds": 5,
+    "coverage_target": 0.8
+  }
+}

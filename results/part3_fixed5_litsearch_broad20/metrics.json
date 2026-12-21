@@ -1,0 +1,20 @@
+{
+  "benchmark": "litsearch",
+  "system": "paperfinder_router_fixed5",
+  "overall": {
+    "n": 20,
+    "mean": 0.75,
+    "stderr": 0.09933992677987827,
+    "n_zero": 5,
+    "n_unanswered": 0
+  },
+  "by_type": {
+    "broad": {
+      "n": 20,
+      "mean": 0.75,
+      "stderr": 0.09933992677987827,
+      "n_zero": 5,
+      "n_unanswered": 0
+    }
+  }
+}

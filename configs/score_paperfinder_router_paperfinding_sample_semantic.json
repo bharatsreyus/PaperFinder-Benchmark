@@ -1,0 +1,11 @@
+{
+  "run_id": "exp_011_paperfinder_router_paperfinding_sample_semantic",
+  "benchmark": "paperfinding",
+  "system": "paperfinder_router",
+  "results": "data/converted/paperfinder_router_paperfinding_sample.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "judgements": "data/converted/judgements_paperfinder_router_paperfinding_sample_qwen38_27b.jsonl",
+  "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+  "notes": "Our Paper Finder agent on the 20 semantic queries of the seeded sample, graded with the same open judge as Asta and Google Scholar"
+}

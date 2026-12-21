@@ -1,0 +1,14 @@
+{
+  "run_id": "exp_010_paperfinder_router_paperfinding_sample",
+  "system": "paperfinder_router",
+  "queries": "data/manual/paperfinding_sample.csv",
+  "output": "data/converted/paperfinder_router_paperfinding_sample.jsonl",
+  "agent": {
+    "orchestrator": "router",
+    "rounds": 2,
+    "use_citations": true,
+    "use_gap_check": true,
+    "published_before": "2025-06-01",
+    "short_list_for_known_paper": true
+  }
+}

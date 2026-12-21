@@ -1,0 +1,10 @@
+{
+  "run_id": "check_paperfinder_router_paperfinding_validation10",
+  "benchmark": "paperfinding",
+  "system": "paperfinder_router",
+  "results": "data/converted/paperfinder_router_paperfinding_validation10.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/validation_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "restrict_to_queries_in": "data/manual/paperfinding_validation10.csv",
+  "notes": "Check of the two PaperFindingBench fixes on 10 official validation (practice) questions; not a reported result"
+}

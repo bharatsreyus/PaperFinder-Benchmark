@@ -1,0 +1,9 @@
+{
+  "run_id": "part3_fixed5_litsearch_broad20",
+  "benchmark": "litsearch",
+  "system": "paperfinder_router_fixed5",
+  "results": "data/converted/part3_fixed5_litsearch_broad20.jsonl",
+  "dataset": "litsearch-data/litsearch_queries.jsonl",
+  "only_answered": true,
+  "notes": "Part 3 ablation (fixed5) on the 20 broad LitSearch questions of the dev set and the sample"
+}

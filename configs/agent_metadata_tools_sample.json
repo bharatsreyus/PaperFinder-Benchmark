@@ -1,0 +1,17 @@
+{
+  "run_id": "exp_012_metadata_tools_paperfinding_sample",
+  "system": "paperfinder_router_metadata_tools",
+  "queries": "data/manual/paperfinding_sample_metadata15.csv",
+  "output": "data/converted/metadata_tools_paperfinding_sample.jsonl",
+  "agent": {
+    "orchestrator": "router",
+    "rounds": 2,
+    "use_citations": true,
+    "use_gap_check": true,
+    "published_before": "2025-06-01",
+    "short_list_for_known_paper": true,
+    "metadata_tools": true,
+    "max_judged": 1000,
+    "judged_per_round": 1000
+  }
+}

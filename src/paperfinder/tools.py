@@ -27,6 +27,8 @@ DEFAULTS = {
     "results_per_search": 30,   # papers asked from each search call
     "citation_seeds": 5,        # how many top papers get their citations followed
     "max_results": 100,         # longest list we return
+    "short_list_for_known_paper": False,
+    "metadata_tools": False,    # exact filters on venue, year, citation count and "cites this paper"  # return only the best few papers when the user wants one paper
     "published_before": "",     # e.g. "2024-06": ignore newer papers (benchmark fairness)
 }
 
@@ -38,6 +40,7 @@ class State:
     analysis: dict = field(default_factory=dict)
     papers: dict = field(default_factory=dict)   # corpus ID -> paper record
     trace: list = field(default_factory=list)    # what each tool did, for the demo and for debugging
+    round: int = 1                               # search round, for the coverage estimate
 
     def setting(self, name):
         return self.config.get(name, DEFAULTS[name])
@@ -64,7 +67,9 @@ def _add(state: State, paper: dict, source: str, rank: int = 0, snippet: str = "
     corpus_id = str(paper["corpusId"])
     record = state.papers.setdefault(corpus_id, {
         "corpus_id": corpus_id, "title": "", "abstract": "", "year": None, "venue": "", "authors": [],
-        "citations": 0, "sources": [], "snippets": [], "rank_score": 0.0, "score": None, "reason": ""})
+        "citations": 0, "sources": [], "snippets": [], "rank_score": 0.0, "score": None, "reason": "", "rounds": []})
+    if state.round not in record["rounds"]:
+        record["rounds"].append(state.round)
     record["title"] = record["title"] or paper.get("title") or ""
     record["abstract"] = record["abstract"] or paper.get("abstract") or ""
     record["year"] = record["year"] or paper.get("year")
@@ -199,6 +204,84 @@ def search_by_metadata(state: State) -> None:
         for corpus_id in chosen & set(papers):
             _add(state, papers[corpus_id], "author")
     state.log("search_by_metadata", f"{len(chosen)} papers by {state.analysis['authors']}")
+
+
+FILTERS_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "venues": {"type": "array", "items": {"type": "string"}},
+        "cited_titles": {"type": "array", "items": {"type": "string"}},
+        "min_citations": {"type": ["integer", "null"]},
+        "min_authors": {"type": ["integer", "null"]},
+        "topic": {"type": "string"},
+    },
+    "required": ["venues", "cited_titles", "min_citations", "min_authors", "topic"],
+}
+FILTER_FIELDS = PAPER_FIELDS + ",publicationVenue"
+
+
+def search_with_filters(state: State) -> bool:
+    """Questions that are really database lookups: papers citing given papers, by given authors,
+    in given venues, with enough citations. Candidates come from citation lists and author lists,
+    then exact filters keep only the papers that meet every condition. Returns False if the
+    question has no such conditions, so the normal search runs instead."""
+    wanted = state.analysis["filters"] = chat_json(f"""A user is looking for research papers. Fill in this form.
+
+venues: venues the papers must be published in, each written both as its short name and its full
+        name (for example "NeurIPS" and "Neural Information Processing Systems"), else [].
+cited_titles: exact titles of papers that the wanted papers must cite, else [].
+min_citations: the least number of citations the papers must have, else null.
+min_authors: the least number of authors the papers must have, else null.
+topic: what the papers must be about, if the user names a subject, else "".
+
+Request: {state.query}""", FILTERS_SCHEMA)
+    if not (wanted["cited_titles"] or wanted["venues"] or wanted["min_citations"]):
+        return False
+    pools = []
+    for title in wanted["cited_titles"]:
+        try:
+            cited = asta("search_paper_by_title", title=title, fields="corpusId,title")
+            citing = asta("get_citations", paper_id=f"CorpusId:{cited['corpusId']}", fields=FILTER_FIELDS,
+                          limit=1000, publication_date_range=_date_range(state))
+            pools.append({str(c["citingPaper"]["corpusId"]): c["citingPaper"] for c in citing if c["citingPaper"].get("corpusId")})
+        except RuntimeError as error:
+            state.log("search_with_filters", f"could not list papers citing {title!r}: {str(error)[:80]}")
+    for name in state.analysis.get("authors", []):
+        papers = {}
+        for person in asta("search_authors_by_name", name=name, fields="name,paperCount", limit=3):
+            for paper in asta("get_author_papers", author_id=person["authorId"], paper_fields=FILTER_FIELDS,
+                              limit=1000, publication_date_range=_date_range(state)):
+                papers[str(paper.get("corpusId"))] = paper
+        pools.append(papers)
+    if not pools and wanted["venues"]:  # only a venue (and a topic): search inside that venue
+        hits = asta("search_papers_by_relevance", keyword=wanted["topic"] or state.analysis["keyword_query"],
+                    fields=FILTER_FIELDS, limit=100, venues=",".join(wanted["venues"]),
+                    publication_date_range=_date_range(state))
+        pools.append({str(p["corpusId"]): p for p in hits if p.get("corpusId")})
+    if not pools:
+        return False
+    candidates = {k: v for k, v in pools[0].items() if all(k in pool for pool in pools[1:])}
+
+    def keep(paper):
+        names = [paper.get("venue") or ""] + [(paper.get("publicationVenue") or {}).get("name") or ""]
+        names += (paper.get("publicationVenue") or {}).get("alternate_names") or []
+        names = [n.lower() for n in names if n]
+        venue_ok = not wanted["venues"] or any(v.lower() in n or n == v.lower() for v in wanted["venues"] for n in names)
+        cited_ok = (paper.get("citationCount") or 0) >= (wanted["min_citations"] or 0)
+        authors_ok = len(paper.get("authors") or []) >= (wanted["min_authors"] or 0)
+        return venue_ok and cited_ok and authors_ok
+
+    matches = [p for p in candidates.values() if keep(p)]
+    for paper in matches:
+        _add(state, paper, "exact filters")
+    state.analysis["type"] = "metadata"
+    if wanted["topic"]:  # the filters are exact; only the subject still needs the judge
+        judge_relevance(state)
+    else:
+        for paper in state.papers.values():
+            paper.update(score=3, reason="meets every condition of the request")
+    state.log("search_with_filters", f"{len(candidates)} candidates, {len(matches)} meet {wanted}")
+    return True
 
 
 QUERIES_SCHEMA = {"type": "object", "properties": {"queries": {"type": "array", "items": {"type": "string"}}},
@@ -362,6 +445,27 @@ RATE_SCHEMA = {
 }
 
 
+def estimate_coverage(state: State) -> dict:
+    """Capture-recapture: how complete is the set of relevant papers after the latest search round?
+
+    The papers found before this round are a first "catch", the relevant papers this round found
+    are a second one. If the second catch is mostly papers we already had, few are left to find.
+    Chapman's estimator gives the total number of relevant papers; coverage = found / estimated total.
+    """
+    relevant = state.relevant()
+    before = {p["corpus_id"] for p in relevant if min(p["rounds"]) < state.round}
+    now = {p["corpus_id"] for p in relevant if state.round in p["rounds"]}
+    both = len(before & now)
+    found = len(before | now)
+    total = (len(before) + 1) * (len(now) + 1) / (both + 1) - 1
+    coverage = min(1.0, found / total) if total > 0 else 1.0
+    result = {"round": state.round, "found": found, "estimated_total": round(total, 1), "coverage": round(coverage, 2)}
+    state.analysis.setdefault("coverage", []).append(result)
+    state.log("estimate_coverage", f"round {state.round}: {found} relevant found, about {total:.0f} exist, "
+                                   f"coverage {coverage:.0%}")
+    return result
+
+
 def finish(state: State) -> list[dict]:
     """The final ranked list: the LLM compares the best candidates side by side, the rest follow by score."""
     if state.analysis.get("type") == "metadata":
@@ -383,8 +487,13 @@ For each paper give its number, a reason of at most 8 words, and the score. Rate
 
 {listing}""", RATE_SCHEMA)
             ratings = {j["number"]: j["score"] for j in answer["judgements"]}
+            for n, paper in enumerate(top):
+                paper["rating"] = ratings.get(n, 0)
             order = sorted(range(len(top)), key=lambda n: -ratings.get(n, 0))  # ties keep the earlier order
             results = [top[n] for n in order] + results[20:]
+    if state.setting("short_list_for_known_paper") and state.analysis.get("type") == "known_paper":
+        # Benchmarks like PaperFindingBench count every extra paper against us: keep only the clear matches.
+        results = [p for p in results[:3] if p.get("rating", 0) >= 9] or results[:1]
     results = results[:state.setting("max_results")]
     state.log("finish", f"{len(results)} papers returned out of {len(state.papers)} candidates")
     return results

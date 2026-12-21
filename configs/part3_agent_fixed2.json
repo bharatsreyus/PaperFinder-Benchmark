@@ -1,0 +1,14 @@
+{
+  "run_id": "part3_fixed2_litsearch_broad20",
+  "system": "paperfinder_router_fixed2",
+  "queries": "data/manual/litsearch_broad20.csv",
+  "output": "data/converted/part3_fixed2_litsearch_broad20.jsonl",
+  "agent": {
+    "orchestrator": "router",
+    "use_citations": true,
+    "use_gap_check": true,
+    "published_before": "2024-07-01",
+    "max_judged": 300,
+    "rounds": 2
+  }
+}

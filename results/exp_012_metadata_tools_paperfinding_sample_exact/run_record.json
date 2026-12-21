@@ -1,0 +1,27 @@
+{
+  "run_id": "exp_012_metadata_tools_paperfinding_sample_exact",
+  "created_utc": "2026-12-21T05:48:00+00:00",
+  "git": {
+    "commit": "3de4937232296b9b8f6366f340f0d5f9a9f8c5a5",
+    "dirty": true
+  },
+  "config_path": "configs/score_metadata_tools_sample.json",
+  "config": {
+    "run_id": "exp_012_metadata_tools_paperfinding_sample_exact",
+    "benchmark": "paperfinding",
+    "system": "paperfinder_router_metadata_tools",
+    "results": "data/converted/metadata_tools_paperfinding_sample.jsonl",
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "restrict_to_queries_in": "data/manual/paperfinding_sample_metadata15.csv",
+    "notes": "EXTRA result: our agent with the venue/year/citation tools added overnight (checked on 5 validation questions), on the 15 metadata questions of the sample only. The main result is exp_010."
+  },
+  "data_sha256": {
+    "data/converted/metadata_tools_paperfinding_sample.jsonl": "215b246d5227c1e1a17756552cc472a3025a788866b4e1c279e50dc71e08a3a7",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json": "85b9e8084edc90fe88616d8eb4bb0a56d9d0e9d6c8b3647af53f2a8db70134ea",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json": "63d2e10859ae29222bf1a698183ef334514358b06f8e032be60126a248576200",
+    "data/manual/paperfinding_sample_metadata15.csv": "c8175648bf46ac1a6640ad199dd6ff8d41a61ba7ea0b60880fb8229d0d9a266d"
+  },
+  "python": "3.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "exp_010_paperfinder_router_paperfinding_sample_exact",
+  "benchmark": "paperfinding",
+  "system": "paperfinder_router",
+  "results": "data/converted/paperfinder_router_paperfinding_sample.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+  "notes": "Our Paper Finder agent, fixed router, Qwen3.8-27B through the Hugging Face router, exact-answer queries of the seeded sample"
+}

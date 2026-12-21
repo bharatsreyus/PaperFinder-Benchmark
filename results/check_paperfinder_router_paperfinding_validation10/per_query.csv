@@ -1,0 +1,11 @@
+query_id,type,answered,score,precision,recall,n_returned,n_relevant,n_gold
+specific_9,specific,True,0.0,0.0,0.0,1,0,1
+specific_11,specific,True,0.6666666666666666,0.5,1.0,2,1,1
+specific_24,specific,True,1.0,1.0,1.0,1,1,1
+specific_33,specific,True,1.0,1.0,1.0,1,1,1
+specific_44,specific,True,0.5,0.3333333333333333,1.0,3,1,1
+metadata_4,metadata,True,0.0,0.0,0.0,1,0,3
+metadata_26,metadata,True,0.0,0.0,0.0,93,0,10
+metadata_31,metadata,True,0.0,0.0,0.0,3,0,16
+metadata_33,metadata,True,0.0,0.0,0.0,1,0,1
+metadata_42,metadata,True,0.0,0.0,0.0,9,0,70

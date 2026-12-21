@@ -1,0 +1,10 @@
+{
+  "run_id": "check_metadata_tools_paperfinding_validation5",
+  "benchmark": "paperfinding",
+  "system": "paperfinder_router_metadata_tools",
+  "results": "data/converted/metadata_tools_paperfinding_validation5.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/validation_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "restrict_to_queries_in": "data/manual/paperfinding_validation_metadata5.csv",
+  "notes": "Check of the extra venue/year/citation tools on the 5 metadata validation questions; not a reported result"
+}

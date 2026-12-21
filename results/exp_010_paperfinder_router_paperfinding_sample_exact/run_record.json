@@ -1,0 +1,27 @@
+{
+  "run_id": "exp_010_paperfinder_router_paperfinding_sample_exact",
+  "created_utc": "2026-12-21T06:42:35+00:00",
+  "git": {
+    "commit": "3de4937232296b9b8f6366f340f0d5f9a9f8c5a5",
+    "dirty": true
+  },
+  "config_path": "configs/score_paperfinder_router_paperfinding_sample.json",
+  "config": {
+    "run_id": "exp_010_paperfinder_router_paperfinding_sample_exact",
+    "benchmark": "paperfinding",
+    "system": "paperfinder_router",
+    "results": "data/converted/paperfinder_router_paperfinding_sample.jsonl",
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "restrict_to_queries_in": "data/manual/paperfinding_sample.csv",
+    "notes": "Our Paper Finder agent, fixed router, Qwen3.8-27B through the Hugging Face router, exact-answer queries of the seeded sample"
+  },
+  "data_sha256": {
+    "data/converted/paperfinder_router_paperfinding_sample.jsonl": "245e57f8ba8949204b319e1030defb9d6a117148d65dc6709b3c685f37c6f6ba",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json": "85b9e8084edc90fe88616d8eb4bb0a56d9d0e9d6c8b3647af53f2a8db70134ea",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json": "63d2e10859ae29222bf1a698183ef334514358b06f8e032be60126a248576200",
+    "data/manual/paperfinding_sample.csv": "f2f2fa789417621f24d7bf236db882714e6f27609127a2875c3241e02b2d251e"
+  },
+  "python": "3.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

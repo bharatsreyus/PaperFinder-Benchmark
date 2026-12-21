@@ -15,6 +15,8 @@ from .tools import State
 def run_router(query: str, config: dict) -> tuple[list[dict], State]:
     state = State(query, config)
     tools.analyze(state)
+    if state.setting("metadata_tools") and tools.search_with_filters(state):
+        return tools.finish(state), state
     kind = state.analysis["type"]
     if kind == "known_paper":
         tools.find_known_paper(state)
@@ -26,6 +28,7 @@ def run_router(query: str, config: dict) -> tuple[list[dict], State]:
         tools.search_topic(state)
         tools.judge_relevance(state)
         for _ in range(config.get("rounds", 2) - 1):
+            state.round += 1
             if config.get("use_citations", True):
                 tools.expand_citations(state)
             if config.get("use_gap_check", True):
@@ -33,6 +36,10 @@ def run_router(query: str, config: dict) -> tuple[list[dict], State]:
                 if new_queries:
                     tools.search_topic(state, new_queries)
             tools.judge_relevance(state)
+            # Part 3: with a coverage target, keep searching until the estimate says little is left to find.
+            target = config.get("coverage_target")
+            if target and tools.estimate_coverage(state)["coverage"] >= target:
+                break
     return tools.finish(state), state
 
 

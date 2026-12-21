@@ -35,6 +35,11 @@ if args.query:
         print(f"{rank:3}. ({paper['score']}) {paper['title']} ({paper['year']})  id={paper['corpus_id']}\n       {paper['reason']}")
     print("calls:", stats)
 else:
+    def evidence(paper):
+        """The paper's own text, for benchmarks whose judge reads it (PaperFindingBench semantic questions)."""
+        passages = " ... ".join(paper["snippets"])
+        return f"{paper['title']}\n{paper['abstract']}" + (f"\nPassages: {passages}" if passages else "")
+
     with open(rel(config["queries"]), encoding="utf-8", newline="") as f:
         questions = list(csv.DictReader(f))[:args.limit]
     output = rel(config["output"])
@@ -51,7 +56,7 @@ else:
                 print(f"{question['query_id']}: FAILED {str(error)[:200]}", flush=True)
                 continue
             row = {"query_id": question["query_id"], "system": config["system"],
-                   "results": [{"paper_id": p["corpus_id"], "evidence": p["reason"]} for p in results],
+                   "results": [{"paper_id": p["corpus_id"], "evidence": evidence(p)} for p in results],
                    "seconds": round(time.time() - started, 1),
                    **{name: round(stats[name] - calls_before[name], 1) for name in
                       ("llm_calls", "asta_calls", "llm_seconds", "asta_seconds")},

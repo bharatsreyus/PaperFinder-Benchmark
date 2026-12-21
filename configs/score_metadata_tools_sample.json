@@ -1,0 +1,10 @@
+{
+  "run_id": "exp_012_metadata_tools_paperfinding_sample_exact",
+  "benchmark": "paperfinding",
+  "system": "paperfinder_router_metadata_tools",
+  "results": "data/converted/metadata_tools_paperfinding_sample.jsonl",
+  "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/test_2025_05.json",
+  "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+  "restrict_to_queries_in": "data/manual/paperfinding_sample_metadata15.csv",
+  "notes": "EXTRA result: our agent with the venue/year/citation tools added overnight (checked on 5 validation questions), on the 15 metadata questions of the sample only. The main result is exp_010."
+}

@@ -1,0 +1,21 @@
+query_id,query
+litsearch_002,Are there any studies that explore post-hoc techniques for hallucination detection at both the token- and sentence-level in neural sequence generation tasks?
+litsearch_011,"Can you point me to studies discussing methods for evaluating text generation models on various dimensions? I'm particularly interested in models like T5 and FLAN-T5, and how to assess their performance on summary-level and turn-level tasks."
+litsearch_086,Where can I find guidelines on standard practices for probing machine learning models to discern what information the models have captured without training them on a new task?
+litsearch_324,What research has been conducted on the impact of intervening at intermediate layers in pretrained language models to alter the resulting text?
+litsearch_356,Give me a paper proposing to circumvent a single-truth target in training generative language models.
+litsearch_399,"Is there any paper that investigates backdoor attacks across various types of tasks, not limited to classification, in language models?"
+litsearch_466,Which paper first used structural information for coherence modeling?
+litsearch_021,Can you suggest any literature that explores the idea of training neural networks to translate text passages into related questions?
+litsearch_087,"Where can I find information on self-attentive parsers that have been trained in a few-shot learning setting, including their official code and hyperparameters?"
+litsearch_165,Could you recommend research that has introduced a dual-phase method for sentence paraphrasing?
+litsearch_185,Could you recommend studies which explore how to optimally select demonstrations for few-shot in-context learning?
+litsearch_194,Could you suggest a study that explores data annotation paradigms that help assuage concerns in lack of annotator expertise when using crowdsourcing?
+litsearch_224,Could you suggest research that explores generating synthetic labels for sentences within a vast text collection to pre-train models for few-shot learning applications?
+litsearch_264,"Have any research papers examined the efficacy of multilingual text-to-text transformers across various languages, particularly those less represented in pretraining corpora?"
+litsearch_282,Is there a comprehensive dataset available for summarizing broad-spectrum conversational dialogues?
+litsearch_303,"What difficulties do neural conversational models face, particularly concerning the decoder's ability to produce precise and fact-based replies?"
+litsearch_337,"Where can I read about the using soft embeddings to elicit knowledge from large pre-trained models, at small tuning cost?"
+litsearch_363,Is there a dataset that allows to perform aspect-based sentiment classification on French news?
+litsearch_468,"Which paper highlights the need for leveraging all available resources, including dictionaries, machine translation systems, and language learners, to construct NLP data in low-resource languages?"
+litsearch_521,Is there a paper which proposes a general data selection method based on information theory?

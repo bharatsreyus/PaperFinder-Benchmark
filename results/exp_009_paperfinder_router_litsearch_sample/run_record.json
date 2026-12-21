@@ -1,0 +1,24 @@
+{
+  "run_id": "exp_009_paperfinder_router_litsearch_sample",
+  "created_utc": "2026-12-21T00:43:20+00:00",
+  "git": {
+    "commit": "3de4937232296b9b8f6366f340f0d5f9a9f8c5a5",
+    "dirty": true
+  },
+  "config_path": "configs/score_paperfinder_router_litsearch_sample.json",
+  "config": {
+    "run_id": "exp_009_paperfinder_router_litsearch_sample",
+    "benchmark": "litsearch",
+    "system": "paperfinder_router",
+    "results": "data/converted/paperfinder_router_litsearch_sample.jsonl",
+    "dataset": "litsearch-data/litsearch_queries.jsonl",
+    "only_answered": true,
+    "notes": "Our Paper Finder agent, fixed router, Qwen3.8-27B through the Hugging Face router, on the seeded 50-query LitSearch sample; score = recall@5 (specific) / recall@20 (broad)"
+  },
+  "data_sha256": {
+    "data/converted/paperfinder_router_litsearch_sample.jsonl": "80e075a9629d3d8a3d64605cdd84d967ac716ad99f49d2d90926070a6fc65d92",
+    "litsearch-data/litsearch_queries.jsonl": "3061b1e849612ef81559b179cef911341861ca5c4046e6dc37f1c4fe25c9141b"
+  },
+  "python": "3.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

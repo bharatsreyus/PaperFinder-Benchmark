@@ -1,0 +1,27 @@
+{
+  "run_id": "check_metadata_tools_paperfinding_validation5",
+  "created_utc": "2026-12-21T04:58:22+00:00",
+  "git": {
+    "commit": "3de4937232296b9b8f6366f340f0d5f9a9f8c5a5",
+    "dirty": true
+  },
+  "config_path": "configs/score_metadata_tools_validation5.json",
+  "config": {
+    "run_id": "check_metadata_tools_paperfinding_validation5",
+    "benchmark": "paperfinding",
+    "system": "paperfinder_router_metadata_tools",
+    "results": "data/converted/metadata_tools_paperfinding_validation5.jsonl",
+    "dataset": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/validation_2025_05.json",
+    "normalizer": "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json",
+    "restrict_to_queries_in": "data/manual/paperfinding_validation_metadata5.csv",
+    "notes": "Check of the extra venue/year/citation tools on the 5 metadata validation questions; not a reported result"
+  },
+  "data_sha256": {
+    "data/converted/metadata_tools_paperfinding_validation5.jsonl": "2d4fdec01d331633ecf1f71e620141eb3b1dc76b6d17e15b296a1f0282725ae4",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/validation_2025_05.json": "379abc532fa8aa1173e376eef76656cbd346ad8bfc3a479b5e6df1c68ca6b1b1",
+    "astabench-data/astabenc-data/benchmark/tasks/paper_finder_bench/normalizer_reference.json": "63d2e10859ae29222bf1a698183ef334514358b06f8e032be60126a248576200",
+    "data/manual/paperfinding_validation_metadata5.csv": "baa660f6b2fb7140903e094736d4c5c7c832e2af4543c6422edfeaf2ce7fcdc2"
+  },
+  "python": "3.15.3",
+  "platform": "Windows-11-10.0.26300-SP0"
+}
