@@ -29,28 +29,40 @@ Part 3, on the 20 broad LitSearch questions: stopping at 80% estimated coverage 
 
 ## How to run
 
-Python 3.10 or newer, no extra packages. Set these environment variables (names only; never put
-keys in files):
+Python 3.10 or newer, no extra packages.
 
-| Variable | Value |
-|---|---|
-| `LLM_BASE_URL` | Any OpenAI-compatible endpoint, e.g. `https://router.huggingface.co/v1` |
-| `LLM_MODEL` | e.g. `Qwen/Qwen3.8-27B` |
-| `HF_TOKEN` or `LLM_API_KEY` | Key for that endpoint |
-| `LLM_EXTRA_BODY` | Optional, e.g. `{"reasoning":{"enabled":false}}` to switch thinking off |
-| `ASTA_API_KEY` | Optional key for the Asta corpus tools (higher rate limits) |
+### Run the web page
+
+1. Open a terminal in the project folder (after cloning: `cd PaperFinder-Benchmark`).
+2. Set the LLM settings (needed every time you open a new terminal). Use the lines for your terminal:
+
+   | Windows Command Prompt | Windows PowerShell | Mac / Linux |
+   |---|---|---|
+   | `set LLM_BASE_URL=https://router.huggingface.co/v1` | `$env:LLM_BASE_URL="https://router.huggingface.co/v1"` | `export LLM_BASE_URL=https://router.huggingface.co/v1` |
+   | `set LLM_MODEL=Qwen/Qwen3.8-27B` | `$env:LLM_MODEL="Qwen/Qwen3.8-27B"` | `export LLM_MODEL=Qwen/Qwen3.8-27B` |
+   | `set LLM_EXTRA_BODY={"reasoning":{"enabled":false}}` | `$env:LLM_EXTRA_BODY='{"reasoning":{"enabled":false}}'` | `export LLM_EXTRA_BODY='{"reasoning":{"enabled":false}}'` |
+   | `set HF_TOKEN=<your token>` | `$env:HF_TOKEN="<your token>"` | `export HF_TOKEN=<your token>` |
+   | `set ASTA_API_KEY=<your key>` | `$env:ASTA_API_KEY="<your key>"` | `export ASTA_API_KEY=<your key>` |
+
+   The first three are required. `HF_TOKEN` (or `LLM_API_KEY` for another provider) is needed only for
+   new questions. `ASTA_API_KEY` is optional (higher rate limits). Never put keys in files.
+3. Optional check of the LLM settings (needs `HF_TOKEN`, costs a fraction of a cent): `python scripts/check_llm.py`
+4. Start the page: `python scripts/serve.py`, then open **http://127.0.0.1:8000** in a browser
+   (only this computer can reach it).
+5. Stop it with `Ctrl+C` in the terminal.
+
+A new question takes about 5 minutes and a few cents, mostly waiting for the search service.
+A question asked before returns in about a second from the cache in `.cache/`, but only if its text
+and the three LLM settings are exactly the same as in the earlier run.
+
+### Other commands
 
 ```
-python scripts/check_llm.py                                   # check the LLM endpoint
-python scripts/serve.py                                       # web page: open http://127.0.0.1:8000
 python scripts/run_agent.py --query "papers on ..."           # one question on the command line
 python scripts/run_agent.py --config configs/agent_litsearch_sample.json             # a benchmark sample
 python scripts/score.py --config configs/score_paperfinder_router_litsearch_sample.json
 python scripts/run_agent.py --config configs/part3_agent_coverage.json                # Part 3
 ```
-
-A new question takes a few minutes, mostly waiting for the search service. Every search and LLM
-answer is cached in `.cache/`, so a repeated question returns in seconds.
 
 **Benchmark data** (needed only to run or score the benchmarks; not stored here because of its
 license). Accept the terms for `allenai/asta-bench` and `allenai/asta-bench-submissions` on Hugging
