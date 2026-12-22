@@ -490,6 +490,8 @@ For each paper give its number, a reason of at most 8 words, and the score. Rate
             for n, paper in enumerate(top):
                 paper["rating"] = ratings.get(n, 0)
             order = sorted(range(len(top)), key=lambda n: -ratings.get(n, 0))  # ties keep the earlier order
+            state.log("rank", f"LLM rated the best {len(top)} candidates side by side (0-10); top 5: "
+                              + "; ".join(f"{top[n]['rating']}/10 {top[n]['title'][:50]}" for n in order[:5]))
             results = [top[n] for n in order] + results[20:]
     if state.setting("short_list_for_known_paper") and state.analysis.get("type") == "known_paper":
         # Benchmarks like PaperFindingBench count every extra paper against us: keep only the clear matches.

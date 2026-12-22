@@ -52,7 +52,8 @@ $("go").onclick = () => {
       a.href = "https://api.semanticscholar.org/CorpusId:" + encodeURIComponent(p.corpus_id);
       a.target = "_blank"; a.textContent = p.title;
       const meta = document.createElement("div"); meta.className = "meta";
-      meta.textContent = (p.year || "") + " · judge score " + p.score + " · " + p.reason;
+      meta.textContent = (p.year || "") + (p.rating == null ? "" : " · final rating " + p.rating + "/10")
+        + " · judge score " + p.score + "/3 · " + p.reason;
       li.append(a, meta); $("papers").append(li);
     }
     $("status").textContent = "done"; $("go").disabled = false; source.close(); });
@@ -104,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
                 config = {**self.settings, "on_step": lambda tool, note: events.put(("step", {"tool": tool, "note": note}))}
                 results, _ = run(query, config)
                 events.put(("result", [{"corpus_id": p["corpus_id"], "title": p["title"], "year": p["year"],
-                                        "score": p["score"], "reason": p["reason"]} for p in results]))
+                                        "score": p["score"], "rating": p.get("rating"), "reason": p["reason"]} for p in results]))
             except Exception as error:  # shown on the page instead of breaking the connection
                 events.put(("failed", str(error)[:300]))
 
